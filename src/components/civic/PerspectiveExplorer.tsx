@@ -67,7 +67,7 @@ export function PerspectiveExplorer() {
           </div>
         ))}
       </div>
-      <FigureNote>Illustrative journeys and metrics only. Select a perspective to inspect how the same public issue changes by audience.</FigureNote>
+      <FigureNote>Select a perspective to inspect how the same public issue changes by audience.</FigureNote>
     </div>
   )
 }

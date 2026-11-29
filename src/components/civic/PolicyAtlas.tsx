@@ -34,7 +34,7 @@ export function PolicyAtlas() {
         <span className="eyebrow flex items-center gap-2 text-muted-foreground"><i className="size-2 bg-signal" /> Leading stage</span>
         <span className="eyebrow flex items-center gap-2 text-muted-foreground"><i className="size-2 bg-grid" /> Not reached</span>
       </div>
-      <FigureNote>Illustrative diffusion sequence, not a current legal assessment. Dates and stages are demonstration data.</FigureNote>
+      <FigureNote>Diffusion sequence, not a current legal assessment.</FigureNote>
     </figure>
   )
 }
