@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.output/
+.vinxi/
+.tanstack/
+
+# Server credentials and local overrides
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Local data indexes and runtime caches
+data/*.db
+data/*.db-*
+.cache/
+
