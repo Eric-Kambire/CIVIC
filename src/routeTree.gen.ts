@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DemoRouteImport } from './routes/demo'
+import { Route as PaperRouteImport } from './routes/paper'
 import { Route as ApiExploreRouteImport } from './routes/api.explore'
 import { Route as ApiHealthRouteImport } from './routes/api.health'
 import { Route as ApiReframeRouteImport } from './routes/api.reframe'
@@ -25,6 +26,11 @@ const IndexRoute = IndexRouteImport.update({
 const DemoRoute = DemoRouteImport.update({
   id: '/demo',
   path: '/demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaperRoute = PaperRouteImport.update({
+  id: '/paper',
+  path: '/paper',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiExploreRoute = ApiExploreRouteImport.update({
@@ -56,6 +62,7 @@ const ApiEvidenceEvidenceIdRoute = ApiEvidenceEvidenceIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/demo': typeof DemoRoute
+  '/paper': typeof PaperRoute
   '/api/explore': typeof ApiExploreRoute
   '/api/health': typeof ApiHealthRoute
   '/api/reframe': typeof ApiReframeRoute
@@ -65,6 +72,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/demo': typeof DemoRoute
+  '/paper': typeof PaperRoute
   '/api/explore': typeof ApiExploreRoute
   '/api/health': typeof ApiHealthRoute
   '/api/reframe': typeof ApiReframeRoute
@@ -75,6 +83,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/demo': typeof DemoRoute
+  '/paper': typeof PaperRoute
   '/api/explore': typeof ApiExploreRoute
   '/api/health': typeof ApiHealthRoute
   '/api/reframe': typeof ApiReframeRoute
@@ -86,6 +95,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/demo'
+    | '/paper'
     | '/api/explore'
     | '/api/health'
     | '/api/reframe'
@@ -95,6 +105,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/demo'
+    | '/paper'
     | '/api/explore'
     | '/api/health'
     | '/api/reframe'
@@ -104,6 +115,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/demo'
+    | '/paper'
     | '/api/explore'
     | '/api/health'
     | '/api/reframe'
@@ -114,6 +126,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DemoRoute: typeof DemoRoute
+  PaperRoute: typeof PaperRoute
   ApiExploreRoute: typeof ApiExploreRoute
   ApiHealthRoute: typeof ApiHealthRoute
   ApiReframeRoute: typeof ApiReframeRoute
@@ -135,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/demo'
       fullPath: '/demo'
       preLoaderRoute: typeof DemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/paper': {
+      id: '/paper'
+      path: '/paper'
+      fullPath: '/paper'
+      preLoaderRoute: typeof PaperRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/explore': {
@@ -178,6 +198,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DemoRoute: DemoRoute,
+  PaperRoute: PaperRoute,
   ApiExploreRoute: ApiExploreRoute,
   ApiHealthRoute: ApiHealthRoute,
   ApiReframeRoute: ApiReframeRoute,

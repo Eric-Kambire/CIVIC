@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { useEffect } from 'react'
 import { BlindSpotsChart, TrendChart } from '@/components/civic/CivicCharts'
 import { FigureNote } from '@/components/civic/FigureNote'
 import { PerspectiveExplorer } from '@/components/civic/PerspectiveExplorer'
@@ -26,8 +27,65 @@ function Arrow() {
 }
 
 function Home() {
+  useEffect(() => {
+    const main = document.querySelector<HTMLElement>('main.home-snap')
+    if (!main) return
+
+    const sections = Array.from(main.children).filter(
+      (element): element is HTMLElement => element instanceof HTMLElement && element.tagName === 'SECTION',
+    )
+    const header = main.querySelector<HTMLElement>(':scope > header')
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    const scrollToSection = (index: number) => {
+      const target = sections[Math.max(0, Math.min(index, sections.length - 1))]
+      if (!target) return
+      const headerHeight = header?.offsetHeight ?? 0
+      const top = target.getBoundingClientRect().top + window.scrollY - headerHeight
+      window.scrollTo({ top, behavior: reducedMotion ? 'auto' : 'smooth' })
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const target = event.target
+      if (
+        event.defaultPrevented ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.repeat ||
+        (target instanceof HTMLElement &&
+          (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)))
+      ) return
+
+      const supportedKeys = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End']
+      if (!supportedKeys.includes(event.key)) return
+
+      const headerHeight = header?.offsetHeight ?? 0
+      let currentIndex = 0
+      sections.forEach((section, index) => {
+        if (section.getBoundingClientRect().top <= headerHeight + 2) currentIndex = index
+      })
+
+      let nextIndex = currentIndex
+      if (event.key === 'ArrowDown' || event.key === 'PageDown') nextIndex += 1
+      if (event.key === 'ArrowUp' || event.key === 'PageUp') {
+        const currentTop = sections[currentIndex]?.getBoundingClientRect().top ?? headerHeight
+        nextIndex = currentTop < headerHeight - 24 ? currentIndex : currentIndex - 1
+      }
+      if (event.key === 'Home') nextIndex = 0
+      if (event.key === 'End') nextIndex = sections.length - 1
+
+      event.preventDefault()
+      scrollToSection(nextIndex)
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [])
+
   return (
-    <main className="overflow-hidden">
+    <main className="home-snap">
       <header className="sticky inset-x-0 top-0 z-30 border-b border-border bg-background/85 backdrop-blur-md">
         <div className="flex h-16 w-full items-center justify-between px-6">
           <CivicLaunchLink className="flex items-center gap-3" />
@@ -47,14 +105,19 @@ function Home() {
               ))}
             </NavigationMenuList>
           </NavigationMenu>
-          <a href="/demo" className="eyebrow group flex items-center gap-2 border-b border-foreground pb-1 text-foreground transition-colors hover:border-signal hover:text-signal">
-            Launch demo <Arrow />
-          </a>
+          <div className="flex items-center gap-5">
+            <a href="/paper" className="eyebrow hidden text-muted-foreground transition-colors hover:text-foreground min-[460px]:inline-flex">
+              Paper
+            </a>
+            <CivicLaunchLink className="eyebrow group flex items-center gap-2 border-b border-foreground pb-1 text-foreground transition-colors hover:border-signal hover:text-signal">
+              Launch demo <Arrow />
+            </CivicLaunchLink>
+          </div>
         </div>
       </header>
 
-      <section id="top" className="hero-grid relative min-h-[calc(100svh-4rem)] border-b border-border lg:min-h-[680px]">
-        <div className="grid min-h-[calc(100svh-4rem)] w-full px-6 lg:min-h-[680px] lg:grid-cols-[1.06fr_0.94fr]">
+      <section id="top" className="hero-grid relative min-h-[calc(100svh-4rem)] border-b border-border">
+        <div className="grid min-h-[calc(100svh-4rem)] w-full px-6 lg:grid-cols-[1.06fr_0.94fr]">
           <div className="flex flex-col justify-between py-12 pr-0 lg:py-16 lg:pr-14">
             <div className="fade-up">
               <div className="eyebrow mb-8 flex items-center gap-3 text-muted-foreground">
@@ -69,9 +132,9 @@ function Home() {
                 Civic Twin turns fragmented policy signals into traceable questions for citizens, public institutions, and responsible industry.
               </p>
               <div className="fade-up fade-up-delay-2 mt-10 flex flex-wrap items-center gap-5">
-                <a href="/demo" className="group inline-flex h-11 items-center gap-6 rounded-sm bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-signal">
+                <CivicLaunchLink className="group inline-flex h-11 items-center gap-6 rounded-sm bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-signal">
                   Launch Civic Twin <Arrow />
-                </a>
+                </CivicLaunchLink>
                 <a href="#blind-spots" className="eyebrow border-b border-border pb-1 text-muted-foreground transition-colors hover:border-foreground hover:text-foreground">
                   Inspect the signals
                 </a>
@@ -137,14 +200,20 @@ function Home() {
             <BlindSpotsChart />
           </div>
 
-          <div className="mt-20 border-t border-border pt-14">
-            <div className="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-              <div>
-                <p className="eyebrow text-muted-foreground">Issue signals / 2019–2026</p>
-                <h3 className="mt-3 text-3xl font-semibold tracking-tight">Attention changes over time.</h3>
-              </div>
-              <p className="max-w-md text-sm leading-6 text-muted-foreground">A timeline helps distinguish a temporary spike from a persistent shift in public and regulatory focus.</p>
+        </div>
+      </section>
+
+      <section id="attention" className="border-t border-border bg-card py-20">
+        <div className="w-full px-6">
+          <SectionLabel index="02B">Attention timeline</SectionLabel>
+          <div className="mt-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+            <div>
+              <p className="eyebrow text-muted-foreground">Issue signals / 2019–2026</p>
+              <h2 className="mt-3 text-4xl font-semibold leading-[1.04] tracking-[-0.04em] sm:text-5xl">Attention changes over time.</h2>
             </div>
+            <p className="max-w-md text-sm leading-6 text-muted-foreground">A timeline helps distinguish a temporary spike from a persistent shift in public and regulatory focus.</p>
+          </div>
+          <div className="mt-12">
             <TrendChart />
           </div>
         </div>
@@ -268,7 +337,7 @@ function Home() {
               <span className="relative block size-4 border border-white/60"><span className="absolute -bottom-px -right-px size-2 bg-signal" /></span>
               <span className="text-sm font-semibold">CIVIC TWIN</span>
             </CivicLaunchLink>
-            <p className="eyebrow text-white/35 sm:text-center">Illustrative data throughout</p>
+            <a href="/paper" className="eyebrow text-white/35 transition-colors hover:text-white sm:text-center">Read the research paper</a>
             <p className="eyebrow text-white/35 sm:text-right">Evidence · context · accountability</p>
           </footer>
         </div>

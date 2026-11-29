@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">HACE-Deep architecture</title>
+  <desc id="desc">A corpus-trained hierarchical encoder preserves token and segment order before axis-specific constrained document heads.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#236fe8"/></marker>
+    <style>
+      .box{fill:#fff;stroke:#d9d8d4;stroke-width:1.5}.ink{fill:#19191d}.blue{fill:#236fe8}.muted{fill:#66666f}
+      .line{fill:none;stroke:#236fe8;stroke-width:2;marker-end:url(#arrow)}.label{font:500 12px 'JetBrains Mono',monospace;letter-spacing:1.6px}
+      .title{font:600 21px 'Inter Tight',sans-serif}.body{font:400 14px 'Inter Tight',sans-serif}
+    </style>
+  </defs>
+  <rect width="1200" height="650" fill="#faf9f6"/>
+  <text x="54" y="60" class="label blue">HACE-DEEP · HIERARCHICAL CONTEXT WITH DISTRIBUTIONAL CONSTRAINTS</text>
+  <text x="54" y="98" class="title ink">Token order is retained locally; every segment contributes to the document state.</text>
+
+  <g transform="translate(54 162)">
+    <text y="-18" class="label muted">01 · CORPUS-NATIVE ENCODER</text>
+    <rect class="box" width="168" height="94"/><text x="18" y="38" class="title ink">Tokens</text><text x="18" y="64" class="body muted">32,768 vocab</text>
+    <rect class="box" x="210" width="168" height="94"/><text x="228" y="38" class="title ink">Dilated CNN</text><text x="228" y="64" class="body muted">rates 1 · 2 · 4</text>
+    <rect class="box" x="420" width="168" height="94"/><text x="438" y="38" class="title ink">Local BiGRU</text><text x="438" y="64" class="body muted">ordered tokens</text>
+    <path class="line" d="M168 47H210"/><path class="line" d="M378 47H420"/>
+  </g>
+
+  <g transform="translate(54 326)">
+    <text y="-18" class="label muted">02 · HIERARCHY</text>
+    <rect class="box" width="168" height="112"/><text x="18" y="40" class="title ink">Segments</text><text x="18" y="67" class="body muted">contiguous · complete</text><text x="18" y="90" class="body muted">boundary variation</text>
+    <rect class="box" x="210" width="168" height="112"/><text x="228" y="40" class="title ink">Context</text><text x="228" y="67" class="body muted">neighbour states</text><text x="228" y="90" class="body muted">document mean</text>
+    <rect class="box" x="420" width="168" height="112"/><text x="438" y="40" class="title ink">Pooling</text><text x="438" y="67" class="body muted">mean · max · spread</text><text x="438" y="90" class="body muted">multi-scale</text>
+    <path class="line" d="M168 56H210"/><path class="line" d="M378 56H420"/>
+  </g>
+  <path class="line" d="M558 256V326"/>
+
+  <g transform="translate(700 178)">
+    <text y="-34" class="label muted">03 · AXIS-SPECIFIC HEADS</text>
+    <rect class="box" width="214" height="136"/><rect class="blue" width="5" height="136"/>
+    <text x="26" y="39" class="title ink">Valence head</text><text x="26" y="67" class="body muted">local scores</text><text x="26" y="91" class="body muted">document aggregates</text><text x="26" y="115" class="body muted">masked-token regularizer</text>
+    <rect class="box" y="174" width="214" height="136"/><rect class="blue" y="174" width="5" height="136"/>
+    <text x="26" y="213" class="title ink">Arousal head</text><text x="26" y="241" class="body muted">separate optimization</text><text x="26" y="265" class="body muted">distribution constraints</text><text x="26" y="289" class="body muted">source probe audit</text>
+  </g>
+  <path class="line" d="M642 382H670V246H700"/><path class="line" d="M670 382V420H700"/>
+
+  <g transform="translate(990 240)">
+    <text y="-96" class="label muted">04 · CONSTRAINTS</text>
+    <circle cx="78" cy="0" r="74" fill="#236fe8" opacity=".12"/><circle cx="78" cy="0" r="44" fill="#236fe8" opacity=".18"/>
+    <text x="78" y="-7" text-anchor="middle" class="title blue">7</text><text x="78" y="18" text-anchor="middle" class="body muted">aggregates</text>
+    <rect class="box" y="112" width="156" height="158"/>
+    <text x="18" y="143" class="body ink">mean · std</text><text x="18" y="168" class="body ink">q10 · q90</text><text x="18" y="193" class="body ink">low · high fraction</text><text x="18" y="218" class="body ink">adjacent variation</text><text x="18" y="247" class="label blue">GLOBAL + DIST + CCC</text>
+  </g>
+  <path class="line" d="M914 246H990"/><path class="line" d="M914 420H960V408H990"/>
+  <text x="54" y="590" class="label muted">PRETRAINING: MASKED TOKEN PREDICTION · TESTED CONFIGURATION IS SMALLER THAN THE PROPOSED FULL RUN</text>
+</svg>

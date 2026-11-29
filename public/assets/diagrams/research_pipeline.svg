@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+  <title id="title">Group 29 scientific workflow</title>
+  <desc id="desc">The project moves from data audit through signal diagnostics and multi-view modelling to validation, HACE architectures and Civic Twin.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#236fe8"/></marker>
+    <style>
+      .box{fill:#fff;stroke:#d9d8d4;stroke-width:1.5}.ink{fill:#19191d}.blue{fill:#236fe8}.muted{fill:#66666f}
+      .line{fill:none;stroke:#236fe8;stroke-width:2;marker-end:url(#arrow)}
+      .label{font:500 11px 'JetBrains Mono',monospace;letter-spacing:1.5px}.title{font:600 20px 'Inter Tight',sans-serif}.body{font:400 14px 'Inter Tight',sans-serif}
+    </style>
+  </defs>
+  <rect width="1200" height="430" fill="#faf9f6"/>
+  <text x="54" y="58" class="label blue">GROUP 29 · SCIENTIFIC WORKFLOW</text>
+  <text x="54" y="94" class="title ink">Every modelling step returns to evidence quality and validation scope.</text>
+
+  <g transform="translate(54 156)">
+    <rect class="box" width="182" height="144"/><text x="20" y="34" class="label blue">01</text><text x="20" y="70" class="title ink">Audit</text><text x="20" y="98" class="body muted">coverage · sources</text><text x="20" y="121" class="body muted">length · feature shift</text>
+    <rect class="box" x="222" width="182" height="144"/><text x="242" y="34" class="label blue">02</text><text x="242" y="70" class="title ink">Diagnose</text><text x="242" y="98" class="body muted">lexical reliability</text><text x="242" y="121" class="body muted">translation · rhetoric</text>
+    <rect class="box" x="444" width="182" height="144"/><text x="464" y="34" class="label blue">03</text><text x="464" y="70" class="title ink">Represent</text><text x="464" y="98" class="body muted">PCA · CCA · GCCA</text><text x="464" y="121" class="body muted">shared + private views</text>
+    <rect class="box" x="666" width="182" height="144"/><text x="686" y="34" class="label blue">04</text><text x="686" y="70" class="title ink">Validate</text><text x="686" y="98" class="body muted">gates · probes</text><text x="686" y="121" class="body muted">held-out diagnostics</text>
+    <rect x="888" width="204" height="144" fill="#19191d"/><text x="908" y="34" class="label blue">05</text><text x="908" y="70" class="title" fill="#fff">Translate</text><text x="908" y="98" class="body" fill="#a8a8af">HACE · Civic Twin</text><text x="908" y="121" class="body" fill="#a8a8af">evidence-first use</text>
+    <path class="line" d="M182 72H222"/><path class="line" d="M404 72H444"/><path class="line" d="M626 72H666"/><path class="line" d="M848 72H888"/>
+  </g>
+  <path d="M812 330C690 396 336 396 182 330" fill="none" stroke="#b8b7b3" stroke-width="1.5" stroke-dasharray="6 7" marker-end="url(#arrow)"/>
+  <text x="452" y="388" class="label muted">FAILED GATES RETURN TO SIGNAL AUDIT</text>
+</svg>

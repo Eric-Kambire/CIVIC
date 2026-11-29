@@ -1,4 +1,5 @@
 import { useEffect, useState, type MouseEvent, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { CivicWordmark } from '@/components/civic/CivicWordmark'
 import { cn } from '@/lib/utils'
@@ -23,8 +24,13 @@ export function CivicLaunchLink({
 
   useEffect(() => {
     if (!launching) return
-    const timer = window.setTimeout(() => window.location.assign('/demo'), 5_800)
-    return () => window.clearTimeout(timer)
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const timer = window.setTimeout(() => window.location.assign('/demo'), 6_800)
+    return () => {
+      window.clearTimeout(timer)
+      document.body.style.overflow = previousOverflow
+    }
   }, [launching])
 
   const launch = (event: MouseEvent<HTMLAnchorElement>) => {
@@ -41,9 +47,12 @@ export function CivicLaunchLink({
       <a href="/demo" onClick={launch} className={cn('inline-flex items-center', className)} aria-label="Launch Civic Twin demo">
         {children ?? <CivicWordmark height={25} tagline />}
       </a>
-      <AnimatePresence>
-        {launching && <CivicLaunchScreen inverse={inverse} />}
-      </AnimatePresence>
+      {typeof document !== 'undefined' && createPortal(
+        <AnimatePresence>
+          {launching && <CivicLaunchScreen inverse={inverse} />}
+        </AnimatePresence>,
+        document.body,
+      )}
     </>
   )
 }
@@ -72,26 +81,35 @@ function CivicLaunchScreen({ inverse }: { inverse: boolean }) {
           Communicate to citizens
         </motion.p>
 
-        <div className="mt-12 flex items-start justify-center gap-7 sm:gap-12" aria-label="Communicate, measure, contribute">
+        <div className="mt-12 grid w-full max-w-4xl grid-cols-3 gap-2 sm:gap-8" aria-label="Communicate, measure, contribute">
           {[
-            ['C', 'Communicate'],
-            ['M', 'Measure'],
-            ['C', 'Contribute'],
-          ].map(([letter, label], index) => (
-            <motion.div key={label} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05 + index * 0.18, duration: 0.55 }}>
-              <motion.span className="block text-5xl font-semibold tracking-[-0.07em] text-signal sm:text-7xl" animate={{ opacity: [0.25, 1, 0.55] }} transition={{ delay: 1.35 + index * 0.3, duration: 1.25 }}>{letter}</motion.span>
-              <span className="mt-3 block font-mono text-[8px] uppercase tracking-[0.14em] opacity-50">{label}</span>
+            ['C', 'ommunicate'],
+            ['M', 'easure'],
+            ['C', 'ontribute'],
+          ].map(([initial, remainder], index) => (
+            <motion.div
+              key={remainder}
+              className="flex min-w-0 items-baseline justify-center whitespace-nowrap"
+              initial={{ opacity: 0, y: 20, scale: 0.88 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ delay: 1.25 + index * 0.34, duration: 0.78, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <motion.span
+                className="text-4xl font-semibold tracking-[-0.07em] text-signal sm:text-6xl"
+                initial={{ color: 'var(--foreground)' }}
+                animate={{ color: 'var(--signal)' }}
+                transition={{ delay: 1.7 + index * 0.34, duration: 0.75 }}
+              >
+                {initial}
+              </motion.span>
+              <span className="text-[11px] font-medium tracking-[-0.02em] min-[430px]:text-sm sm:text-xl">{remainder}</span>
             </motion.div>
           ))}
         </div>
 
-        <motion.div className="mt-9 flex items-center gap-4 font-mono text-[9px] uppercase tracking-[0.14em] opacity-45" initial={{ opacity: 0 }} animate={{ opacity: 0.45 }} transition={{ delay: 1.85 }}>
-          <span>Lin’s CCC</span><span className="h-px w-8 bg-current/30" /><span>Concordance = agreement + precision</span>
+        <motion.div className="mt-10 flex items-center gap-4 font-mono text-[9px] uppercase tracking-[0.14em] opacity-65" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 0.65, y: 0 }} transition={{ delay: 2.45, duration: 0.7 }}>
+          <span>Lin’s CCC</span><motion.span className="h-px w-9 origin-left bg-current/40" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 2.7, duration: 0.8 }} /><span>Concordance = agreement + precision</span>
         </motion.div>
-
-        <motion.p className="mt-3 max-w-lg font-mono text-[8px] uppercase leading-4 tracking-[0.1em] opacity-30" initial={{ opacity: 0 }} animate={{ opacity: 0.3 }} transition={{ delay: 2.05 }}>
-          C–M–C is a brand metaphor inspired by concordance—not a computed model score.
-        </motion.p>
 
         <div className="relative mt-12 h-14 w-full max-w-2xl">
           {audiences.map(([audience, promise], index) => (
@@ -100,7 +118,7 @@ function CivicLaunchScreen({ inverse }: { inverse: boolean }) {
               className="absolute inset-0 text-lg font-medium tracking-tight sm:text-2xl"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: [0, 1, 1, 0], y: [12, 0, 0, -10] }}
-              transition={{ delay: 2.15 + index * 1.05, duration: 1.35, times: [0, 0.2, 0.74, 1] }}
+              transition={{ delay: 2.95 + index * 1.12, duration: 1.55, times: [0, 0.22, 0.75, 1] }}
             >
               <span className="text-signal">{audience}:</span> {promise}
             </motion.p>
@@ -108,7 +126,7 @@ function CivicLaunchScreen({ inverse }: { inverse: boolean }) {
         </div>
       </div>
 
-      <div className="h-1 bg-current/10"><motion.div className="h-full origin-left bg-signal" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 5.65, ease: 'linear' }} /></div>
+      <div className="h-1 bg-current/10"><motion.div className="h-full origin-left bg-signal" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 6.65, ease: 'linear' }} /></div>
     </motion.div>
   )
 }

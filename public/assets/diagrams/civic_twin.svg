@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">Civic Twin architecture</title>
+  <desc id="desc">Shared provenance links public questions to verified evidence and three role-specific explanations without changing facts.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#236fe8"/></marker>
+    <style>
+      .box{fill:#fff;stroke:#d9d8d4;stroke-width:1.5}.ink{fill:#19191d}.blue{fill:#236fe8}.muted{fill:#66666f}
+      .line{fill:none;stroke:#236fe8;stroke-width:2;marker-end:url(#arrow)}.thin{fill:none;stroke:#c9c8c4;stroke-width:1.5}
+      .label{font:500 12px 'JetBrains Mono',monospace;letter-spacing:1.7px}.title{font:600 22px 'Inter Tight',sans-serif}.body{font:400 15px 'Inter Tight',sans-serif}
+    </style>
+  </defs>
+  <rect width="1200" height="620" fill="#faf9f6"/>
+  <text x="56" y="62" class="label blue">CIVIC TWIN · ONE EVIDENCE LAYER, THREE RESPONSIBLE INTERFACES</text>
+  <text x="56" y="101" class="title ink">Personalize the explanation—not the facts.</text>
+
+  <g transform="translate(56 178)">
+    <text y="-22" class="label muted">01 · DOCUMENTS</text>
+    <rect class="box" width="210" height="70"/><text x="20" y="30" class="title ink">Parliament</text><text x="20" y="52" class="body muted">speeches + debates</text>
+    <rect class="box" y="88" width="210" height="70"/><text x="20" y="118" class="title ink">Policy</text><text x="20" y="140" class="body muted">proposals + legislation</text>
+    <rect class="box" y="176" width="210" height="70"/><text x="20" y="206" class="title ink">Public signals</text><text x="20" y="228" class="body muted">representative sources</text>
+  </g>
+
+  <g transform="translate(352 222)">
+    <text y="-66" class="label muted">02 · PROVENANCE</text>
+    <rect class="box" width="214" height="160"/>
+    <circle cx="52" cy="52" r="18" fill="#236fe8"/><circle cx="106" cy="44" r="12" fill="#19191d"/><circle cx="155" cy="72" r="16" fill="#236fe8" opacity=".38"/>
+    <path class="thin" d="M68 49L94 46M118 49L142 66M62 67L91 108M152 88L122 114M91 108L122 114"/>
+    <text x="24" y="136" class="title ink">Evidence graph</text><text x="24" y="158" class="body muted">source · date · coverage</text>
+  </g>
+  <path class="line" d="M266 213H315V302H352"/><path class="line" d="M266 301H352"/><path class="line" d="M266 389H315V302"/>
+
+  <g transform="translate(648 198)">
+    <text y="-42" class="label muted">03 · SHARED REASONING</text>
+    <rect class="box" width="220" height="212"/><rect class="blue" width="220" height="6"/>
+    <text x="24" y="46" class="title ink">Civic backbone</text>
+    <text x="24" y="82" class="body muted">retrieve evidence</text><text x="24" y="110" class="body muted">separate claim / framing</text><text x="24" y="138" class="body muted">expose uncertainty</text><text x="24" y="166" class="body muted">validate citations</text>
+    <text x="24" y="198" class="label blue">FACTS STAY FIXED</text>
+  </g>
+  <path class="line" d="M566 302H648"/>
+
+  <g transform="translate(968 156)">
+    <text y="-1" class="label muted">04 · WORKSPACES</text>
+    <rect width="176" height="100" fill="#19191d"/><text x="22" y="42" class="title" fill="#fff">Citizen</text><text x="22" y="69" class="body" fill="#a8a8af">Be heard.</text>
+    <rect class="box" y="120" width="176" height="100"/><text x="22" y="162" class="title ink">Government</text><text x="22" y="189" class="body muted">Listen better.</text>
+    <rect class="box" y="240" width="176" height="100"/><text x="22" y="282" class="title ink">Industry</text><text x="22" y="309" class="body muted">Adapt responsibly.</text>
+  </g>
+  <path class="line" d="M868 304H920V206H968"/><path class="line" d="M920 304H968"/><path class="line" d="M920 304V446H968"/>
+  <text x="56" y="572" class="label muted">NO PERSONAL POLITICAL PROFILES · NO PERSUASION TARGETING · DISCREPANCIES ARE FLAGS FOR INVESTIGATION</text>
+</svg>

@@ -5,7 +5,7 @@
 
 Eric Kambiré · Eric Xu · Vittoria Hu · Serge Duriez · Xiao Zhou
 
-![Démarche scientifique du projet](assets/diagrams/research_pipeline.svg)
+![Démarche scientifique du projet](public/assets/diagrams/research_pipeline.svg)
 
 Notre point de départ était assez simple : peut-on estimer la valence et l'activation émotionnelle d'un discours politique sans disposer des annotations de la compétition ? La difficulté s'est révélée moins algorithmique que statistique. Un discours de douze mots au Sénat ne présente pas les mêmes caractéristiques qu'une intervention de plusieurs minutes à la Chambre des communes. Une formule de procédure peut contenir un mot fortement chargé sans que le locuteur exprime cette émotion. Et un même discours, mesuré dans sa langue originale ou en anglais, ne produit pas toujours les mêmes signaux rhétoriques.
 
@@ -30,7 +30,7 @@ Ce README retrace nos expériences dans l'ordre logique de la recherche. Les gra
 - [11. Résultats et validation](#11-résultats-et-validation)
 - [12. Innovation : Civic Twin](#12-innovation--civic-twin)
 - [13. Reproductibilité et limites](#13-reproductibilité-et-limites)
-- [Atlas de toutes les figures](assets/GALLERY.md)
+- [Atlas de toutes les figures](public/assets/GALLERY.md)
 
 ## 1. Formulation du problème
 
@@ -60,7 +60,7 @@ Avant d'entraîner un modèle, nous avons vérifié le schéma des données, les
 | US Congress | 217 474 | 93 203 | 37 |
 | Total | 869 896 | 372 812 | — |
 
-![Cartographie du corpus](assets/figures/01_EDA/01_corpus_map.webp)
+![Cartographie du corpus](public/assets/figures/01_EDA/01_corpus_map.png)
 
 *Figure 1 — Composition et couverture du corpus. [Rapport EDA](evidence/Group29_EDA_Report/report.json).*
 
@@ -78,7 +78,7 @@ Le dictionnaire annonçait 342 variables. Nous n'en avons retrouvé que 214 dans
 
 L'audit EDA ne signalait ni valeurs manquantes ni infinies dans les variables numériques contrôlées. Cela ne veut pas dire que les mesures sont toutes informatives : une valeur de repli, une feature presque toujours nulle et une variable calculée à partir de trois mots sont autant de formes de manque d'information qui ne produisent pas de `NaN`.
 
-![Décalage des distributions train-test](assets/figures/01_EDA/03_feature_shift.webp)
+![Décalage des distributions train-test](public/assets/figures/01_EDA/03_feature_shift.png)
 
 *Figure 2 — Contrôle des distributions des mesures entre train et test. Une stabilité marginale ne garantit pas une stabilité conditionnelle. [Table des shifts](evidence/Group29_EDA_Report/feature_shift.csv).*
 
@@ -88,13 +88,13 @@ L'audit EDA ne signalait ni valeurs manquantes ni infinies dans les variables nu
 
 La première différence visible était la longueur des interventions. Les corpus français contiennent beaucoup d'interventions courtes ; les distributions britanniques et américaines sont différentes. Si l'on compare naïvement des nombres de mots expressifs ou de connecteurs, on risque d'apprendre la longueur et l'institution plutôt que l'affect.
 
-![Distributions des longueurs par parlement](assets/figures/02_Full_Corpus_Review/01_length_distribution.webp)
+![Distributions des longueurs par parlement](public/assets/figures/02_Full_Corpus_Review/01_length_distribution.png)
 
 *Figure 3 — Distribution des longueurs. [Statistiques](evidence/group29_review_bundle/03_length_by_source.csv).*
 
 Nous avons ensuite étudié les ponctuations à longueur comparable. Dans la classe de 16 à 30 mots, la proportion de discours avec exclamation atteint 9,54 % à l'Assemblée nationale et 12,79 % au Sénat, contre 0,12 % aux Communes et 0,00 % au Congrès (valeurs arrondies). Ce contraste subsiste après stratification sur la longueur. Il serait donc hasardeux d'interpréter le point d'exclamation comme un thermomètre universel de l'arousal.
 
-![Ponctuation à longueur comparable](assets/figures/02_Full_Corpus_Review/02_punctuation_by_length.webp)
+![Ponctuation à longueur comparable](public/assets/figures/02_Full_Corpus_Review/02_punctuation_by_length.png)
 
 *Figure 4 — Fréquences de ponctuation par classe de longueur et institution. [Table](evidence/group29_review_bundle/03_punctuation_by_length.csv).*
 
@@ -106,7 +106,7 @@ Nous avons ensuite comparé les indicateurs rhétoriques calculés dans la langu
 
 $$J(A,B)=\frac{|A\cap B|}{|A\cup B|}.$$
 
-![Accord natif et anglais](assets/figures/02_Full_Corpus_Review/04_jaccard.webp)
+![Accord natif et anglais](public/assets/figures/02_Full_Corpus_Review/04_jaccard.png)
 
 | Institution | Jaccard du cadrage positif |
 |---|---:|
@@ -119,7 +119,7 @@ $$J(A,B)=\frac{|A\cap B|}{|A\cup B|}.$$
 
 La faible intersection des deux indicateurs en français nous a poussés à regarder également les variations de longueur après traduction. Les deux représentations ne peuvent pas être supposées interchangeables. Nous avons privilégié le texte natif pour les traitements contextuels, tout en gardant des mesures anglaises disponibles comme information complémentaire selon l'expérience.
 
-![Distorsion de longueur après traduction](assets/figures/02_Full_Corpus_Review/09_translation_ratio.webp)
+![Distorsion de longueur après traduction](public/assets/figures/02_Full_Corpus_Review/09_translation_ratio.png)
 
 *Figure 6 — Comparaison des longueurs entre versions natives et anglaises. L'anglais constitue une autre vue de mesure, pas une vérité de référence.*
 
@@ -127,7 +127,7 @@ La faible intersection des deux indicateurs en français nous a poussés à rega
 
 La baseline naturelle consiste à utiliser les moyennes NRC VAD fournies. Mais une moyenne lexicale ne possède pas le même pouvoir informatif lorsqu'elle repose sur deux mots reconnus ou sur cent mots. Le nombre de hits et la couverture lexicale sont donc devenus centraux.
 
-![Nombre de mots reconnus](assets/figures/02_Full_Corpus_Review/05_nrc_hit_distributions.webp)
+![Nombre de mots reconnus](public/assets/figures/02_Full_Corpus_Review/05_nrc_hit_distributions.png)
 
 *Figure 7 — Support des mesures NRC. Les discours courts sont particulièrement exposés à une estimation peu soutenue.*
 
@@ -135,7 +135,7 @@ La baseline naturelle consiste à utiliser les moyennes NRC VAD fournies. Mais u
 
 Dans les strates de nombre de hits, nous avons comparé la variance entre discours à un proxy de variance d'échantillonnage, $s_i^2/n_i$, où $s_i^2$ est la dispersion lexicale interne. Pour deux mots reconnus, le rapport bruit/variance observée atteint 92,8 % en valence et 105,5 % en arousal dans le rapport d'exploration.
 
-![Bruit lexical et variance entre discours](assets/figures/02_Full_Corpus_Review/06_nrc_variance_noise.webp)
+![Bruit lexical et variance entre discours](public/assets/figures/02_Full_Corpus_Review/06_nrc_variance_noise.png)
 
 *Figure 8 — Diagnostic de bruit. [Table source](evidence/group29_review_bundle/05_variance_noise.csv). Le ratio peut dépasser un : ce n'est ni une variance négative ni une preuve que le texte ne contient aucune émotion. Les hypothèses d'indépendance des mots sont approximatives.*
 
@@ -143,7 +143,7 @@ Cette observation explique notre intérêt pour la pondération par la fiabilit�
 
 $$R_{a,s,b}=\operatorname{clip}\left(1-\frac{\mathbb E[s_i^2/n_i\mid a,s,b]}{\operatorname{Var}(m_i\mid a,s,b)},0,1\right).$$
 
-![Fiabilité estimée par source](assets/figures/02_Full_Corpus_Review/07_reliability_by_source.webp)
+![Fiabilité estimée par source](public/assets/figures/02_Full_Corpus_Review/07_reliability_by_source.png)
 
 *Figure 9 — Fiabilité empirique par support et institution. Ce proxy sert à pondérer les mesures ; il n'est pas un intervalle de confiance de la cible officielle.*
 
@@ -151,7 +151,7 @@ $$R_{a,s,b}=\operatorname{clip}\left(1-\frac{\mathbb E[s_i^2/n_i\mid a,s,b]}{\op
 
 Une moyenne peut masquer l'ambivalence : une succession de passages fortement positifs et négatifs peut produire la même moyenne qu'un discours uniformément modéré. Nous avons donc examiné les quantiles, les fractions au-dessus et en dessous de seuils, la dispersion et les changements adjacents. Pour l'arousal, les queues haute et basse doivent être traitées dans leur direction propre ; prendre seulement une valeur absolue de la valence confond deux construits distincts.
 
-![Forme des distributions NRC](assets/figures/02_Full_Corpus_Review/08_nrc_shape.webp)
+![Forme des distributions NRC](public/assets/figures/02_Full_Corpus_Review/08_nrc_shape.png)
 
 *Figure 10 — Diagnostic de forme des mesures. La dispersion est informative, mais dépend aussi du nombre de mots et de leur couverture.*
 
@@ -163,9 +163,9 @@ Les 50 dimensions GloVe fournies dans le jeu de données constituent une représ
 
 Nous avons commencé par une ACP. Dans le protocole historique, les deux premières composantes expliquent 42,3 % de la variance ; les dix premières, 75,0 %. La variance expliquée n'est pas un indice de qualité émotionnelle. L'observation des projections et des associations par source montre pourquoi.
 
-![Variance expliquée par les composantes](assets/figures/02_Full_Corpus_Review/11_glove_scree.webp)
+![Variance expliquée par les composantes](public/assets/figures/02_Full_Corpus_Review/11_glove_scree.png)
 
-![Géométrie de l'espace sémantique](assets/figures/02_Full_Corpus_Review/12b_glove_pca_density_full.webp)
+![Géométrie de l'espace sémantique](public/assets/figures/02_Full_Corpus_Review/12b_glove_pca_density_full.png)
 
 *Figures 11–12 — ACP et densités. [Variance par composante](evidence/group29_review_bundle/07_glove_pca_variance.csv). Les composantes peuvent capter le thème, la langue, le registre et des conventions institutionnelles.*
 
@@ -181,7 +181,7 @@ Nous avons estimé les effets associés à la structure des discours, puis à le
 | Corpus complet | Structure retirée | 0,583 |
 | Corpus complet | Structure + source retirées | 0,250 |
 
-![Compromis résidualisation et signal](assets/figures/02_Full_Corpus_Review/16_residualization_tradeoff.webp)
+![Compromis résidualisation et signal](public/assets/figures/02_Full_Corpus_Review/16_residualization_tradeoff.png)
 
 *Figure 13 — [Résultats détaillés](evidence/group29_review_bundle/07_residualization_tradeoff.csv). Le hasard équilibré est à 0,25 pour quatre sources. Ce test mesure la prédictibilité institutionnelle sous le probe choisi, pas l'absence de toute information de source.*
 
@@ -191,7 +191,7 @@ La résidualisation retire aussi une partie du signal corrélé aux moyennes NRC
 
 Pour donner un sens aux axes sémantiques, nous avons construit des ensembles de référence à partir d'expressions linguistiques. Une direction contrastive peut être définie comme la différence des moyennes de deux groupes, puis normalisée. Nous avons vérifié la cohérence des directions entre parlements et leur discrimination sur des références non utilisées pour l'ajustement.
 
-![Accord des directions sémantiques](assets/figures/02_Full_Corpus_Review/18_approval_cosine.webp)
+![Accord des directions sémantiques](public/assets/figures/02_Full_Corpus_Review/18_approval_cosine.png)
 
 | Représentation / lecture | AUC macro approbation |
 |---|---:|
@@ -199,7 +199,7 @@ Pour donner un sens aux axes sémantiques, nous avons construit des ensembles de
 | Direction commune brute | 0,802 |
 | Direction commune résidualisée (ajustement complet) | 0,827 |
 
-![Discrimination après résidualisation](assets/figures/02_Full_Corpus_Review/20_residual_approval.webp)
+![Discrimination après résidualisation](public/assets/figures/02_Full_Corpus_Review/20_residual_approval.png)
 
 *Figures 14–15 — [Références brutes](evidence/group29_review_bundle/08_approval_auc_raw.csv) et [résidualisées](evidence/group29_review_bundle/08_approval_auc_residual.csv). Les labels de ce test sont des ancres linguistiques, pas des annotations officielles. La classe positive est beaucoup plus représentée que la négative dans certaines sources.*
 
@@ -209,9 +209,9 @@ L'expérience suggérait que l'on pouvait conserver une information commune apr�
 
 Nous avons tenté de construire des directions d'activation positive et négative séparément. Leur accord et leur transfert inter-institutionnel étaient beaucoup moins simples. Le run de reconstruction du corpus complet compte 38 070 références restantes, dont 36 722 expressions de procédure classées `low_fit` ; il ne valide aucun nouvel axe d'activation. Une autre exploration a mesuré un angle de 96,67° entre deux directions d'activation, résultat descriptif propre à sa construction et non une contrainte physique à imposer au modèle.
 
-![Support des références d'activation](assets/figures/02_Full_Corpus_Review/21_activation_counts.webp)
+![Support des références d'activation](public/assets/figures/02_Full_Corpus_Review/21_activation_counts.png)
 
-![Accord entre directions d'activation](assets/figures/07_Individually_Shared_Plots/36_activation_direction_agreement.webp)
+![Accord entre directions d'activation](public/assets/figures/07_Individually_Shared_Plots/36_activation_direction_agreement.png)
 
 *Figures 16–17 — Le déséquilibre des références rend les conclusions fragiles. [Comptages](evidence/group29_review_bundle/09_activation_counts.csv).*
 
@@ -223,9 +223,9 @@ Nous avons poursuivi l'analyse du texte natif au-delà de la moyenne lexicale. L
 
 Un mot positif n'exprime pas nécessairement une opinion positive lorsqu'il est sous la portée d'une négation. Des formulations telles que « ce n'est pas satisfaisant » ou « not a good solution » illustrent ce problème. Dans le run complet, les taux d'activation de l'indicateur de négation diffèrent selon les sources (0,310 AN, 0,339 Sénat, 0,521 UK, 0,316 US). Nous avons étudié la portée lexicale de ces marqueurs et la composition locale autour des connecteurs de contraste.
 
-![Négation et contraste](assets/figures/02_Full_Corpus_Review/10_negation_contrast.webp)
+![Négation et contraste](public/assets/figures/02_Full_Corpus_Review/10_negation_contrast.png)
 
-![Structure locale des contrastes](assets/figures/07_Individually_Shared_Plots/58_contrast_structure_and_connector_positions.webp)
+![Structure locale des contrastes](public/assets/figures/07_Individually_Shared_Plots/58_contrast_structure_and_connector_positions.png)
 
 *Figures 18–19 — Dans une exploration de 24 000 discours, 6 559 connecteurs de contraste et 6 209 fenêtres locales exploitables ont été rapportés. Une fenêtre de tokens n'est pas nécessairement une proposition grammaticale. Le contexte peut aussi être cité, ironique ou rapporté.*
 
@@ -233,9 +233,9 @@ Un mot positif n'exprime pas nécessairement une opinion positive lorsqu'il est 
 
 Nous avons regardé la dispersion des mesures locales, les transitions entre régions adjacentes du discours, la présence simultanée de signaux opposés et les corrélations conditionnelles à la longueur. Ces diagnostics motivent la conservation d'informations temporelles au niveau token/segment.
 
-![Dynamique locale des mesures](assets/figures/07_Individually_Shared_Plots/48_local_emotion_dynamics.webp)
+![Dynamique locale des mesures](public/assets/figures/07_Individually_Shared_Plots/48_local_emotion_dynamics.png)
 
-![Associations après contrôle de longueur](assets/figures/07_Individually_Shared_Plots/49_feature_correlations_and_length_control.webp)
+![Associations après contrôle de longueur](public/assets/figures/07_Individually_Shared_Plots/49_feature_correlations_and_length_control.png)
 
 *Figures 20–21 — Associations descriptives de l'exploration. Elles ne constituent pas une validation indépendante des scores émotionnels locaux.*
 
@@ -243,11 +243,11 @@ Nous avons regardé la dispersion des mesures locales, les transitions entre ré
 
 Un discours de procédure, un exposé technique, une prise de position et une interpellation ne doivent pas être traités comme des manifestations identiques de l'émotion. Nous avons exploré les gabarits récurrents, la diversité des mots, l'entropie et la surprise via des modèles de langue simples construits sur le corpus, ainsi que des explorations thématiques. La surprise d'un token dans un contexte est liée à $-\log p(w_t\mid w_{<t})$ ; elle n'est pas, en elle-même, une mesure d'arousal. Une rareté lexicale ou un nom propre peut produire une surprise élevée sans émotion.
 
-![Régimes discursifs et longueur](assets/figures/07_Individually_Shared_Plots/51_discourse_regime_by_length.webp)
+![Régimes discursifs et longueur](public/assets/figures/07_Individually_Shared_Plots/51_discourse_regime_by_length.png)
 
-![Surprise et longueur](assets/figures/07_Individually_Shared_Plots/53_discourse_surprise_by_length.webp)
+![Surprise et longueur](public/assets/figures/07_Individually_Shared_Plots/53_discourse_surprise_by_length.png)
 
-![Information résiduelle des régimes](assets/figures/07_Individually_Shared_Plots/55_unique_information_of_discourse_regime.webp)
+![Information résiduelle des régimes](public/assets/figures/07_Individually_Shared_Plots/55_unique_information_of_discourse_regime.png)
 
 *Figures 22–24 — Diagnostics exploratoires. Les scores de surprise et de régime sont conservés comme candidats/contextes, non comme substituts des cibles.*
 
@@ -255,9 +255,9 @@ Un discours de procédure, un exposé technique, une prise de position et une in
 
 Enfin, les indications d'applaudissements, de rires ou de protestations peuvent sembler des signaux utiles. L'extracteur exploratoire en a détecté dans 3 427 discours de développement, dont 3 373 à l'Assemblée nationale. Une forte concentration institutionnelle nous a conduits à vérifier la fréquence par année.
 
-![Réactions de l'auditoire selon l'institution et la longueur](assets/figures/07_Individually_Shared_Plots/56_audience_reactions_by_parliament_and_length.webp)
+![Réactions de l'auditoire selon l'institution et la longueur](public/assets/figures/07_Individually_Shared_Plots/56_audience_reactions_by_parliament_and_length.png)
 
-![Évolution annuelle des réactions détectées](assets/figures/07_Individually_Shared_Plots/57_audience_reactions_by_year.webp)
+![Évolution annuelle des réactions détectées](public/assets/figures/07_Individually_Shared_Plots/57_audience_reactions_by_year.png)
 
 *Figures 25–26 — À l'Assemblée, les taux rapportés passent de 5,9802 % en 2012 à 2,7613 % en 2013 puis 0,2236 % en 2014. Une discontinuité de cette ampleur nous impose d'examiner la transcription, la couverture et l'extracteur avant toute interprétation politique. Nous ne disposons pas ici de la preuve de sa cause.*
 
@@ -271,9 +271,9 @@ Le premier candidat utilise les moyennes lexicales comme estimation directe. Les
 
 Nous avons aussi exploré une voie distincte utilisant des données externes annotées et des modèles entraînés de zéro. Le benchmark v2 documente 9 868 exemples EmoBank, 1 013 textes du domaine parlementaire canadien et 1 800 lignes de bridge. Une première étape était de vérifier que les features que nous reconstruisions étaient compatibles avec celles du challenge. Treize features passent le filtre de compatibilité rapporté.
 
-![Compatibilité entre les espaces de features](assets/figures/03_Independent_Benchmark/01_feature_bridge.webp)
+![Compatibilité entre les espaces de features](public/assets/figures/03_Independent_Benchmark/01_feature_bridge.png)
 
-![Benchmark externe](assets/figures/03_Independent_Benchmark/02_benchmark_ccc.webp)
+![Benchmark externe](public/assets/figures/03_Independent_Benchmark/02_benchmark_ccc.png)
 
 | Sur le test EmoBank (980 textes) | V CCC | A CCC |
 |---|---:|---:|
@@ -285,9 +285,9 @@ Nous avons aussi exploré une voie distincte utilisant des données externes ann
 
 Une autre branche a utilisé 304 évaluations continues silver d'origine LLM, des modèles tabulaires (Ridge, ExtraTrees, histogram boosting), du texte haché et, pour certains candidats, des données externes. Le rapport CPU a choisi `extra_num` pour V et un mélange fixe pour A. En validation groupée sur les 304 références, `extra_num` donne un CCC V de 0,660, contre 0,169 pour NRC brut. Ce gain mesure l'accord avec la grille silver, pas avec les annotateurs officiels.
 
-![Comparaison des candidats CPU](assets/figures/04_CPU_Experiments/04_model_comparison.webp)
+![Comparaison des candidats CPU](public/assets/figures/04_CPU_Experiments/04_model_comparison.png)
 
-![Performances selon la source](assets/figures/04_CPU_Experiments/06_source_performance.webp)
+![Performances selon la source](public/assets/figures/04_CPU_Experiments/06_source_performance.png)
 
 *Figures 29–30 — [Métriques silver](evidence/Group29_03_CPU_Report/silver_metrics.csv). Le lot est petit, stratifié et déjà utilisé pour sélectionner des modèles. Risque d'optimisme. Le run a produit des prédictions pour les 372 812 lignes de test, mais son score officiel n'est pas établi dans son rapport.*
 
@@ -299,9 +299,9 @@ Nous avons ensuite privilégié un apprentissage sur le corpus complet sans anno
 
 Le rapport FullCorpus a sélectionné `Balanced_fusion` pour la valence et `Native_chunks` pour l'arousal. La première franchit son gate interne sur 20 strates. Le deuxième affiche une AUC élevée, mais échoue au gate, avec seulement trois strates admissibles et un faible support d'exemples de forte activation. Le score élevé ne suffisait pas à justifier le remplacement d'un meilleur candidat historique.
 
-![Comparaison sur les ancres internes](assets/figures/05_Final_Model_Report/proxy_comparison.webp)
+![Comparaison sur les ancres internes](public/assets/figures/05_Final_Model_Report/proxy_comparison.png)
 
-![Fiabilité des prédictions de test](assets/figures/05_Final_Model_Report/test_reliability.webp)
+![Fiabilité des prédictions de test](public/assets/figures/05_Final_Model_Report/test_reliability.png)
 
 *Figures 31–32 — [Sélection](evidence/Group29_FINAL_Report/proxy_model_selection.csv), [bootstrap](evidence/Group29_FINAL_Report/proxy_bootstrap.csv) et [support des ancres](evidence/Group29_FINAL_Report/anchor_support_audit.csv). Le bootstrap V indique un delta d'AUC de 0,0903, IC 95 % [0,0778 ; 0,1033] contre NRC, pour ce protocole interne uniquement.*
 
@@ -321,9 +321,9 @@ $$\min_{G,\{W_k\}}\sum_k\|G-X_kW_k\|_F^2,\qquad G^\top G=I.$$
 
 L'expérience Deep GCCA remplace les projections linéaires par des réseaux et apprend un alignement non linéaire. Nous avons comparé ces trois approches sur 869 896 discours, avec 678 830 lignes de fit et 191 066 held-out, cinq vues, une régularisation de 0,1 et huit dimensions latentes. Le Deep GCCA a été entraîné pendant huit epochs CPU.
 
-![Corrélations partagées entre vues](assets/figures/06_CCA_GCCA_DeepGCCA/shared_correlation.webp)
+![Corrélations partagées entre vues](public/assets/figures/06_CCA_GCCA_DeepGCCA/shared_correlation.png)
 
-![Apprentissage Deep GCCA](assets/figures/06_CCA_GCCA_DeepGCCA/deep_gcca_learning_curve.webp)
+![Apprentissage Deep GCCA](public/assets/figures/06_CCA_GCCA_DeepGCCA/deep_gcca_learning_curve.png)
 
 *Figures 33–34 — Alignement et apprentissage. [Rapport CCA](evidence/Group29_CCA_Report/cca_report.json). Les vues lexicale et contextuelle partagent une partie de leur extraction, donc leur accord n'est pas une preuve de confirmation indépendante.*
 
@@ -336,7 +336,7 @@ L'expérience Deep GCCA remplace les projections linéaires par des réseaux et 
 | GCCA | 0,8507 | 0,7484 | 0,2592 |
 | Deep GCCA | 0,6466 | 0,5332 | 0,5004 |
 
-![Comparaison multi-vues](assets/figures/06_CCA_GCCA_DeepGCCA/model_comparison.webp)
+![Comparaison multi-vues](public/assets/figures/06_CCA_GCCA_DeepGCCA/model_comparison.png)
 
 *Figure 35 — [AUC macro](evidence/Group29_CCA_Report/proxy_macro_auc.csv) et [probe source](evidence/Group29_CCA_Report/source_predictability.csv). Aucune ligne de ce tableau n'est un CCC officiel.*
 
@@ -348,7 +348,7 @@ Nous avons conservé les projections linéaires et privées parmi les candidats 
 
 **Hierarchical Affective Context Experts.** L'architecture a été développée pour répondre à trois problèmes identifiés : bruit lexical variable, perte d'information lors de la fusion multi-vues et manque de contexte local. Elle apprend à reconstruire des mesures observables ; elle n'apprend pas directement les labels cachés.
 
-![Architecture HACE](assets/diagrams/hace.svg)
+![Architecture HACE](public/assets/diagrams/hace.svg)
 
 ### 9.1. Trois familles de candidats
 
@@ -374,7 +374,7 @@ Le [test HACE](evidence/Group29_HACE_Test.txt) documente une exécution CPU sur 
 
 L'étape suivante visait à corriger deux limites de HACE : l'échantillonnage des segments et l'absence de modélisation de l'ordre des tokens à l'intérieur des segments. Nous avons conçu HACE-Deep comme un modèle hiérarchique contextuel à contraintes distributionnelles.
 
-![Architecture HACE-Deep](assets/diagrams/hace_deep.svg)
+![Architecture HACE-Deep](public/assets/diagrams/hace_deep.svg)
 
 ### 10.1. Apprentissage du contexte sur le corpus
 
@@ -444,7 +444,7 @@ La question sociétale est née de l'exploration. Si des comparaisons naïves de
 
 Civic Twin est conçu comme une interface reliant une préoccupation à des débats documentés, aux propositions concurrentes et aux réponses politiques vérifiables. L'innovation n'est pas une nouvelle cible de prédiction officielle : elle utilise le corpus et les analyses comme un premier socle de données.
 
-![Concept Civic Twin](assets/diagrams/civic_twin.svg)
+![Concept Civic Twin](public/assets/diagrams/civic_twin.svg)
 
 Prenons l'exemple du prix de l'énergie. Un citoyen souhaite savoir si ses préoccupations sont présentes dans le débat. Une institution veut examiner les écarts possibles entre préoccupations mesurées et attention parlementaire. Une entreprise doit comprendre les évolutions réglementaires pertinentes pour son activité. Ces trois usages ne doivent pas produire trois versions contradictoires des faits. Ils utilisent la même provenance documentaire et des explications adaptées à chaque besoin.
 
@@ -454,7 +454,7 @@ Notre principe est de personnaliser l'explication, pas les faits. L'accès publi
 
 ## 13. Reproductibilité et limites
 
-Les fichiers joints à ce README contiennent les figures expérimentales récupérées, leurs références, des schémas d'architecture et des extraits de rapports agrégés. Ils ne contiennent ni le corpus original, ni des poids entraînés, ni les annotations silver ligne par ligne. Les tableaux et figures originales sont identifiables via le [manifest](assets/figure_manifest.csv). Les figures raster sont des versions WebP pour affichage GitHub ; les originaux haute résolution restent dans les archives expérimentales. Les chemins de machine ont été retirés des JSON publiés.
+Les fichiers actuellement joints à ce README contiennent les figures expérimentales récupérées, leur manifest et des schémas d'architecture. Les liens vers les rapports agrégés identifient les chemins attendus des bundles de preuve ; tous ces rapports ne sont pas présents dans ce dépôt. Le dépôt ne contient ni le corpus original, ni des poids entraînés, ni les annotations silver ligne par ligne. Les figures originales sont identifiables via le [manifest](public/assets/figure_manifest.csv). Les figures raster citées sont conservées en PNG pour GitHub et pour le lecteur web ; les autres formats restent dans les archives expérimentales.
 
 ### Code de recherche à conserver dans le dépôt
 
@@ -494,4 +494,4 @@ Cet extrait illustre les invariants, indépendamment des détails d'implémentat
 
 La principale leçon est que la qualité du signal compte autant que la sophistication du modèle. Une représentation fortement alignée entre plusieurs vues peut apprendre des conventions institutionnelles ; une mesure lexicale peut paraître précise alors qu'elle est calculée sur deux mots ; une AUC élevée peut reposer sur quelques ancres mal réparties. L'arousal reste notre problème le plus difficile. Les architectures hiérarchiques ont été développées pour aller au-delà de ces limites, mais leur intérêt pour le challenge doit encore être établi par un run complet et une évaluation officielle.
 
-[Consulter l'ensemble des figures](assets/GALLERY.md) · [Provenance des graphiques](assets/figure_manifest.csv) · [Rapports agrégés](evidence/)
+[Consulter l'ensemble des figures](public/assets/GALLERY.md) · [Provenance des graphiques](public/assets/figure_manifest.csv) · [Rapports agrégés](evidence/)

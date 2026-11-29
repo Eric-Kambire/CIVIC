@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">HACE architecture</title>
+  <desc id="desc">Three feature views feed reliability-aware statistical, variation and contextual experts before axis-specific fusion.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#236fe8"/>
+    </marker>
+    <style>
+      .box{fill:#fff;stroke:#d9d8d4;stroke-width:1.5}.blue{fill:#236fe8}.ink{fill:#19191d}.muted{fill:#66666f}
+      .line{fill:none;stroke:#236fe8;stroke-width:2;marker-end:url(#arrow)}.dash{fill:none;stroke:#b8b7b3;stroke-width:1.5;stroke-dasharray:5 6}
+      .label{font:500 13px 'JetBrains Mono',monospace;letter-spacing:1.8px}.title{font:600 23px 'Inter Tight',sans-serif}.body{font:400 15px 'Inter Tight',sans-serif}
+    </style>
+  </defs>
+  <rect width="1200" height="620" fill="#faf9f6"/>
+  <text x="60" y="64" class="label blue">HIERARCHICAL AFFECTIVE CONTEXT EXPERTS</text>
+  <text x="60" y="102" class="title ink">Observable views remain distinct until reliability-aware fusion.</text>
+
+  <g transform="translate(60 158)">
+    <text x="0" y="-18" class="label muted">01 · INPUT VIEWS</text>
+    <rect class="box" width="220" height="82"/><text x="22" y="34" class="title ink">Lexical</text><text x="22" y="59" class="body muted">NRC + context support</text>
+    <rect class="box" y="104" width="220" height="82"/><text x="22" y="138" class="title ink">Semantic</text><text x="22" y="163" class="body muted">GloVe projections</text>
+    <rect class="box" y="208" width="220" height="82"/><text x="22" y="242" class="title ink">Rhetorical</text><text x="22" y="267" class="body muted">Native filtered features</text>
+  </g>
+
+  <g transform="translate(350 190)">
+    <text x="0" y="-50" class="label muted">02 · EXPERTS</text>
+    <rect class="box" width="260" height="92"/><rect class="blue" width="5" height="92"/>
+    <text x="26" y="38" class="title ink">Statistical expert</text><text x="26" y="64" class="body muted">rCCA · GCCA · private views</text>
+    <rect class="box" y="122" width="260" height="92"/><rect class="blue" y="122" width="5" height="92"/>
+    <text x="26" y="160" class="title ink">Masked VAE</text><text x="26" y="186" class="body muted">Robust reconstruction + KL</text>
+    <rect class="box" y="244" width="260" height="92"/><rect class="blue" y="244" width="5" height="92"/>
+    <text x="26" y="282" class="title ink">Context expert</text><text x="26" y="308" class="body muted">Segments · BiGRU · soft gates</text>
+  </g>
+
+  <path class="line" d="M280 199H350"/><path class="line" d="M280 303H350"/><path class="line" d="M280 407H350"/>
+  <path class="dash" d="M315 174V467"/>
+
+  <g transform="translate(690 245)">
+    <text x="0" y="-105" class="label muted">03 · RELIABILITY FUSION</text>
+    <rect class="box" width="240" height="150"/>
+    <circle cx="55" cy="75" r="29" fill="#236fe8" opacity=".14"/><circle cx="55" cy="75" r="10" class="blue"/>
+    <text x="100" y="58" class="title ink">Axis gate</text><text x="100" y="84" class="body muted">support × noise</text><text x="100" y="108" class="body muted">× source stratum</text>
+  </g>
+  <path class="line" d="M610 358H690"/>
+
+  <g transform="translate(1000 214)">
+    <text x="0" y="-74" class="label muted">04 · OUTPUT</text>
+    <rect width="140" height="96" rx="48" fill="#19191d"/><text x="70" y="43" text-anchor="middle" class="title" fill="#fff">Valence</text><text x="70" y="68" text-anchor="middle" class="body" fill="#9fa0a8">0 — 1</text>
+    <rect y="132" width="140" height="96" rx="48" fill="#19191d"/><text x="70" y="175" text-anchor="middle" class="title" fill="#fff">Arousal</text><text x="70" y="200" text-anchor="middle" class="body" fill="#9fa0a8">0 — 1</text>
+  </g>
+  <path class="line" d="M930 320H970V262H1000"/><path class="line" d="M970 320V394H1000"/>
+  <text x="60" y="574" class="label muted">AUXILIARY RECONSTRUCTION IS NOT THE HIDDEN CHALLENGE LABEL · SOURCE PREDICTABILITY IS AUDITED</text>
+</svg>
