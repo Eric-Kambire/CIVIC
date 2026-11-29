@@ -31,7 +31,7 @@ const tickStyle = {
 export function TrendChart() {
   return (
     <figure>
-      <div className="h-[330px] w-full" aria-label="Illustrative issue attention over time">
+      <div className="h-[330px] w-full" aria-label="Issue attention over time">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={trends} margin={{ top: 18, right: 8, left: -26, bottom: 0 }}>
             <CartesianGrid vertical={false} stroke="var(--grid)" strokeDasharray="2 4" />
@@ -49,7 +49,7 @@ export function TrendChart() {
         <span className="eyebrow flex items-center gap-2 text-muted-foreground"><i className="h-px w-5 bg-chart-2" /> Regulatory</span>
         <span className="eyebrow flex items-center gap-2 text-muted-foreground"><i className="h-px w-5 bg-chart-3" /> Transition</span>
       </div>
-      <FigureNote>Illustrative normalized signals (0–100), designed to show changes in relative attention rather than real-world measurements.</FigureNote>
+      <FigureNote>Normalized signals (0–100), designed to show changes in relative attention.</FigureNote>
     </figure>
   )
 }
@@ -70,7 +70,7 @@ function BlindSpotTooltip({ active, payload }: { active?: boolean; payload?: Arr
 export function BlindSpotsChart() {
   return (
     <figure>
-      <div className="h-[390px] w-full" aria-label="Illustrative public concern and parliamentary attention comparison">
+      <div className="h-[390px] w-full" aria-label="Public concern and parliamentary attention comparison">
         <ResponsiveContainer width="100%" height="100%">
           <ScatterChart margin={{ top: 16, right: 12, left: -20, bottom: 8 }}>
             <CartesianGrid stroke="var(--grid)" strokeDasharray="2 4" />
@@ -87,7 +87,7 @@ export function BlindSpotsChart() {
         <span className="eyebrow text-muted-foreground">Public concern growth →</span>
         <span className="eyebrow text-signal">Low attention / high concern = inspect</span>
       </div>
-      <FigureNote>Illustrative comparison only. A mismatch is flagged for investigation; it is not a judgment of intent or institutional performance.</FigureNote>
+      <FigureNote>A mismatch is flagged for investigation; it is not a judgment of intent or institutional performance.</FigureNote>
     </figure>
   )
 }

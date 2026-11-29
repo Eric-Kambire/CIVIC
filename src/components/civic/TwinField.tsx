@@ -14,7 +14,7 @@ const links = [
 export function TwinField() {
   return (
     <figure className="relative h-full min-h-[430px] overflow-hidden border-l border-border bg-card/60 lg:min-h-[560px]">
-      <svg viewBox="0 0 600 400" className="absolute inset-0 h-full w-full" role="img" aria-label="Illustrative civic data topology">
+      <svg viewBox="0 0 600 400" className="absolute inset-0 h-full w-full" role="img" aria-label="Civic data topology">
         <defs>
           <pattern id="fineGrid" width="30" height="30" patternUnits="userSpaceOnUse">
             <path d="M 30 0 L 0 0 0 30" fill="none" stroke="var(--grid)" strokeWidth="0.7" />
