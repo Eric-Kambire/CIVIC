@@ -30,8 +30,8 @@ function ProductConclusion() {
   const motionStyle = { '--conclusion-motion-state': paused ? 'paused' : 'running' } as CSSProperties
 
   return (
-    <main className="h-svh overflow-hidden bg-background text-foreground" style={motionStyle}>
-      <div className="mx-auto flex h-svh max-w-[1320px] flex-col px-4 pb-14 pt-3 sm:px-8 sm:pt-4 lg:px-12">
+    <main className="h-dvh overflow-hidden overscroll-none bg-background text-foreground" style={motionStyle}>
+      <div className="mx-auto flex h-dvh max-w-[1320px] flex-col px-4 pb-[calc(3.5rem+env(safe-area-inset-bottom))] pt-3 sm:px-8 sm:pt-4 lg:px-12">
         <header className="flex shrink-0 items-center justify-between border-b border-border pb-2.5">
           <Link to="/" className="text-xl font-semibold tracking-[-0.04em]">CIVIC</Link>
           <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground">Conclusion · 01 / 02</span>
