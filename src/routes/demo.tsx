@@ -316,7 +316,7 @@ function DemoPage() {
           loading={loading}
           error={error}
           switchRole={switchRole}
-          runExplore={(nextQuery) => { void runExplore(nextQuery) }}
+          runExplore={(nextQuery) => { if (nextQuery && role === 'industry') void runExplore(nextQuery, role, 'verified', true); else void runExplore(nextQuery) }}
           reset={() => { ++requestSequence.current; setLoading(false); setQuery(''); setResult(null); setSelectedEvidence(null); setError('') }}
         />
       ) : (
@@ -453,7 +453,7 @@ function EntryScreen(props: EntryProps) {
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-start">
             <div>
               <p className="eyebrow text-signal">Data currently loaded</p>
-              <p className="mt-3 text-lg font-semibold">4 source excerpts · 354 demo records · official legal snapshot</p>
+              <p className="mt-3 text-lg font-semibold">4 source excerpts · 398 demo records · official legal snapshot</p>
               <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">Source excerpts and simulated records are kept separate.</p>
             </div>
             <span className="shrink-0 bg-muted px-3 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">Preview dataset</span>

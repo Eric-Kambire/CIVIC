@@ -18,7 +18,7 @@ const companyApplications = [
 export function IndustryCharts({query,synthetic=false,onExplore}:{query:string;synthetic?:boolean;onExplore?:(query:string)=>void}){
  const records=useMemo(()=>synthetic?[]:matchPolicies(query),[query,synthetic])
  const counts=useMemo(()=>Array.from(new Set(records.map(r=>r.jurisdiction))).map(jurisdiction=>({jurisdiction,records:records.filter(r=>r.jurisdiction===jurisdiction).length})),[records])
- const sample=samples.find(s=>s.terms.test(query))
+ const sample=samples.find(s=>s.label==='AI governance'&&s.terms.test(query))??samples.find(s=>s.terms.test(query))
  const trend=sample?.values.map((attention,i)=>({period:['Q3 24','Q4 24','Q1 25','Q2 25','Q3 25','Q4 25','Q1 26','Q2 26'][i],attention}))??[]
  return <section className="mt-10 border-y border-border py-5" aria-label="Industry regulatory charts">
  <p className="eyebrow text-industry">Industry · Regulatory radar</p><h2 className="mt-2 text-2xl font-semibold tracking-tight">What is changing around your business?</h2>

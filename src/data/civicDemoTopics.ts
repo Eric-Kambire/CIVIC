@@ -1,6 +1,91 @@
 // Deterministic fictional demonstration series; never observed polling or parliamentary data.
 export const civicDemoTopics = [
   {
+    "id": "building-energy",
+    "label": "Building energy",
+    "terms": [
+      "building",
+      "buildings",
+      "renovation",
+      "renovate",
+      "energy performance",
+      "insulation"
+    ],
+    "statements": [
+      "Building renovation support could reduce energy demand.",
+      "Energy efficiency standards warrant examination alongside affordability.",
+      "Renovation plans should account for vulnerable households."
+    ],
+    "series": [
+      {
+        "period": "Q1 24",
+        "queries": 30,
+        "attention": 33,
+        "concern": 39
+      },
+      {
+        "period": "Q2 24",
+        "queries": 34,
+        "attention": 36,
+        "concern": 43
+      },
+      {
+        "period": "Q3 24",
+        "queries": 38,
+        "attention": 39,
+        "concern": 47
+      },
+      {
+        "period": "Q4 24",
+        "queries": 42,
+        "attention": 42,
+        "concern": 51
+      },
+      {
+        "period": "Q1 25",
+        "queries": 46,
+        "attention": 45,
+        "concern": 55
+      },
+      {
+        "period": "Q2 25",
+        "queries": 50,
+        "attention": 48,
+        "concern": 59
+      },
+      {
+        "period": "Q3 25",
+        "queries": 54,
+        "attention": 51,
+        "concern": 63
+      },
+      {
+        "period": "Q4 25",
+        "queries": 58,
+        "attention": 54,
+        "concern": 67
+      },
+      {
+        "period": "Q1 26",
+        "queries": 62,
+        "attention": 57,
+        "concern": 71
+      },
+      {
+        "period": "Q2 26",
+        "queries": 66,
+        "attention": 60,
+        "concern": 75
+      },
+      {
+        "period": "Q3 26",
+        "queries": 70,
+        "attention": 63,
+        "concern": 79
+      }
+    ]
+  },
+  {
     "id": "energy-affordability",
     "label": "Energy affordability",
     "terms": [
@@ -344,7 +429,10 @@ export const civicDemoTopics = [
       "employment",
       "automation",
       "work",
-      "emploi"
+      "emploi",
+      "ai transparency",
+      "watermark",
+      "ai act"
     ],
     "statements": [
       "Worker training and AI transparency should be considered.",

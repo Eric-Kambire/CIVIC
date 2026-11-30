@@ -8,6 +8,21 @@ const VERIFIED_ON = '2026-11-30'
 
 export const verifiedLegalEvidenceRecords: VerifiedLegalEvidence[] = [
   {
+    id: 'eu-buildings-2024-1275',
+    kind: 'regulation',
+    source: 'EUR-Lex · Official Journal of the European Union',
+    source_key: 'eu_official',
+    date: '2024-05-08',
+    date_precision: 'day',
+    excerpt: 'Directive (EU) 2024/1275 establishes a framework for building energy performance and renovation. Article 35 sets 29 May 2026 as the transposition deadline for specified provisions. National implementation must be checked separately.',
+    excerpt_truncated: false,
+    url: 'https://eur-lex.europa.eu/eli/dir/2024/1275/oj/eng',
+    dataset_reference: 'Official legal summary / Directive (EU) 2024/1275 / Article 35',
+    topic_ids: ['building-energy'],
+    search_text: 'building buildings energy performance renovation efficiency investment policy directive epbd insulation 2024 1275',
+  },
+
+  {
     id: 'eu-ppwr-2025-40',
     kind: 'regulation',
     source: 'EUR-Lex · Official Journal of the European Union',
@@ -193,6 +208,27 @@ export function getTopicTracking(query: string, role: DemoRole): TopicTracking |
       }],
       perspective: rolePerspective['ai-transparency'][role],
       interpretation_label: role === 'industry' ? 'AI-generated business interpretation · verify with counsel' : 'Role-specific explanation · facts unchanged',
+    }
+  }
+
+  if (/\b(building|buildings|renovation|renovate|epbd|insulation)\b/.test(normalized)) {
+    const source = 'https://eur-lex.europa.eu/eli/dir/2024/1275/oj/eng'
+    return {
+      normalized_topic: 'building-energy',
+      title: 'Building energy performance and renovation',
+      status: 'Directive adopted · national implementation varies',
+      selected_jurisdictions: ['European Union'],
+      legislative_identifiers: ['Directive (EU) 2024/1275', 'Article 35'],
+      last_verified: VERIFIED_ON,
+      currently_discussed: ['Implementation of the recast building energy performance framework.'],
+      officially_proposed_or_adopted: ['Directive (EU) 2024/1275 was adopted on 24 April 2024. Article 35 specifies a 29 May 2026 transposition deadline for listed provisions.'],
+      procedures: [{ jurisdiction: 'European Union', procedure_type: 'EU directive', current_stage: 'National implementation', note: 'Transposition deadline does not prove implementation in every Member State.', stages: [
+        { id:'adoption', label:'Directive adopted', status:'completed', date:'2024-04-24', document_id:'Directive (EU) 2024/1275', source_url:source },
+        { id:'application', label:'Transposition deadline', status:'current', date:'2026-05-29', document_id:'Article 35', source_url:source },
+      ]}],
+      comparison: [{ jurisdiction:'European Union', status:'National transposition required', identifier:'Directive (EU) 2024/1275', relevant_date:'29 May 2026 for specified provisions', documented_obligations:['Building energy performance and renovation framework'], source_url:source,last_verified:VERIFIED_ON }],
+      perspective: role === 'industry' ? 'Assess affected buildings, renovation activities and national implementing measures before making compliance decisions.' : 'Check national renovation measures and household eligibility separately.',
+      interpretation_label: 'Role-specific interpretation · verify local implementation',
     }
   }
 
