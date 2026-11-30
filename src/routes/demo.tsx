@@ -20,6 +20,7 @@ import {
   X,
 } from 'lucide-react'
 import { ExplorationSequence } from '@/components/demo/ExplorationSequence'
+import { TopicTracker } from '@/components/demo/TopicTracker'
 import { DemocraticGapAnalysis } from '@/components/demo/DemocraticGapAnalysis'
 import { CivicLaunchLink } from '@/components/civic/CivicLaunch'
 import {
@@ -85,6 +86,9 @@ const institutionOptions = [
 ] as const
 
 const presets = [
+  { label: 'Packaging rules', query: 'What packaging and recycling regulations should I track?', status: 'Official legal snapshot', mode: 'verified' as const },
+  { label: 'AI transparency', query: 'What AI transparency and watermarking rules should I track?', status: 'Official legal snapshot', mode: 'verified' as const },
+  { label: 'Building energy', query: 'What building energy and renovation policies should I track?', status: 'Official legal snapshot', mode: 'verified' as const },
   {
     label: 'Energy affordability',
     query: 'My electricity bill is becoming too expensive. What is being done about it?',
@@ -137,6 +141,14 @@ function DemoPage() {
     } catch {
       setHistory([])
     }
+  }, [])
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const incoming = params.get('role')
+    if (incoming === 'citizen' || incoming === 'government' || incoming === 'industry') setRole(incoming)
+    const initialQuery = params.get('query')
+    if (initialQuery) setQuery(initialQuery.slice(0, 500))
   }, [])
 
   const currentRole = roleMeta[role]
@@ -392,7 +404,7 @@ function EntryScreen(props: EntryProps) {
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-start">
             <div>
               <p className="eyebrow text-signal">Data currently loaded</p>
-              <p className="mt-3 text-lg font-semibold">4 verified excerpts · 2 synthetic model-path fixtures</p>
+              <p className="mt-3 text-lg font-semibold">4 approved speech excerpts · separate official legal snapshot · synthetic fixtures</p>
               <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">Verified records come from the Group 29 EDA artifact. Synthetic fixtures are isolated, visibly labelled and used only to exercise retrieval, synthesis and citation validation.</p>
             </div>
             <span className="shrink-0 bg-muted px-3 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">Preview dataset</span>
@@ -678,7 +690,8 @@ function Workspace(props: WorkspaceProps) {
             </div>
           </section>
 
-          {props.role === 'government' && <DemocraticGapAnalysis />}
+          <TopicTracker query={props.result.query} role={props.role} synthetic={props.result.data_mode === 'synthetic_test'} />
+          {props.role === 'government' && <DemocraticGapAnalysis query={props.result.query} />}
 
           <UnavailablePanel unavailable={props.result.unavailable} />
 

@@ -67,7 +67,8 @@ export function PerspectiveExplorer() {
           </div>
         ))}
       </div>
-      <FigureNote>Select a perspective to inspect how the same public issue changes by audience.</FigureNote>
+      <FigureNote>Illustrative KPIs only. Select a perspective to inspect how the same public issue changes by audience.</FigureNote>
+      <a href={'/demo?role='+selected} className="mt-5 inline-flex border border-border px-5 py-3 text-sm font-medium hover:border-signal">Launch {perspective.label} workspace →</a>
     </div>
   )
 }

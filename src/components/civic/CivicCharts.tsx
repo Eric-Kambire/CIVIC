@@ -49,7 +49,7 @@ export function TrendChart() {
         <span className="eyebrow flex items-center gap-2 text-muted-foreground"><i className="h-px w-5 bg-chart-2" /> Regulatory</span>
         <span className="eyebrow flex items-center gap-2 text-muted-foreground"><i className="h-px w-5 bg-chart-3" /> Transition</span>
       </div>
-      <FigureNote>Normalized signals (0–100), designed to show changes in relative attention.</FigureNote>
+      <FigureNote>Synthetic illustration only: normalized signals (0–100), not observed trends.</FigureNote>
     </figure>
   )
 }
@@ -87,7 +87,7 @@ export function BlindSpotsChart() {
         <span className="eyebrow text-muted-foreground">Public concern growth →</span>
         <span className="eyebrow text-signal">Low attention / high concern = inspect</span>
       </div>
-      <FigureNote>A mismatch is flagged for investigation; it is not a judgment of intent or institutional performance.</FigureNote>
+      <FigureNote>Synthetic illustration only. A mismatch is a prompt for investigation, not a judgment of intent or institutional performance.</FigureNote>
     </figure>
   )
 }

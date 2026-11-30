@@ -49,8 +49,8 @@ function GapTooltip({ active, payload, label }: {
   )
 }
 
-export function DemocraticGapAnalysis() {
-  const [topicId, setTopicId] = useState(democraticGapTopics[0].id)
+export function DemocraticGapAnalysis({query = ''}: {query?: string}) {
+  const [topicId, setTopicId] = useState(democraticGapTopics.find(item => query.toLowerCase().includes(item.label.toLowerCase()) || item.id.split('-').some(word => word.length > 3 && query.toLowerCase().includes(word)))?.id ?? democraticGapTopics[0].id)
   const [windowId, setWindowId] = useState<WindowId>('12m')
   const topic = democraticGapTopics.find((item) => item.id === topicId) ?? democraticGapTopics[0]
   const window = windows.find((item) => item.id === windowId) ?? windows[1]
