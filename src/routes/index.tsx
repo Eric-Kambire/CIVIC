@@ -4,6 +4,7 @@ import { BlindSpotsChart, TrendChart } from '@/components/civic/CivicCharts'
 import { FigureNote } from '@/components/civic/FigureNote'
 import { PerspectiveExplorer } from '@/components/civic/PerspectiveExplorer'
 import { PolicyAtlas } from '@/components/civic/PolicyAtlas'
+import { CivicProof } from '@/components/civic/CivicProof'
 import { ResearchFindings } from '@/components/civic/ResearchFindings'
 import { SectionLabel } from '@/components/civic/SectionLabel'
 import { TwinField } from '@/components/civic/TwinField'
@@ -167,6 +168,7 @@ function Home() {
       </section>
 
       <ResearchFindings />
+      <CivicProof />
 
       <section id="perspectives" className="scroll-mt-16 bg-card py-20">
         <div className="w-full px-6">
