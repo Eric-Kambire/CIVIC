@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useEffect } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import { BlindSpotsChart, TrendChart } from '@/components/civic/CivicCharts'
 import { FigureNote } from '@/components/civic/FigureNote'
 import { PerspectiveExplorer } from '@/components/civic/PerspectiveExplorer'
@@ -27,6 +28,23 @@ function Arrow() {
       <path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.2" />
     </svg>
   )
+}
+
+const openingLines = [
+  "Ahead of the 2027 elections, parliamentary speeches are one of the main records of how public issues are debated.",
+  "Emotional framing shapes how those issues are discussed.",
+  "So our question was: can we measure that emotion reliably?",
+  "And can we follow how citizens' concerns become debates, proposals, and real decisions?",
+]
+
+function OpeningSpeech() {
+  const reduced = useReducedMotion()
+  return <div className="space-y-[clamp(0.35rem,1.3vh,0.9rem)]">
+    <motion.p initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .6 }} className="text-[clamp(1.05rem,2.5vh,1.65rem)] font-semibold leading-tight tracking-tight">Hi, we're Team 29 from Hi!ckathon 7…</motion.p>
+    <div className="max-w-2xl space-y-[clamp(0.25rem,0.9vh,0.6rem)] text-[clamp(0.88rem,1.95vh,1.2rem)] leading-[1.4] text-muted-foreground">
+      {openingLines.map((line,i)=><motion.p key={line} initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduced ? 0 : .65, delay: reduced ? 0 : 1.1+i*1.35 }} className={i>=2?'font-medium text-foreground':''}>{line}</motion.p>)}
+    </div>
+  </div>
 }
 
 function Home() {
@@ -125,20 +143,17 @@ function Home() {
 
       <section id="top" className="hero-grid relative min-h-[calc(100svh-4rem)] border-b border-border">
         <div className="grid min-h-[calc(100svh-4rem)] w-full px-6 lg:grid-cols-[1.06fr_0.94fr]">
-          <div className="flex flex-col justify-between py-12 pr-0 lg:py-16 lg:pr-14">
-            <div className="fade-up">
-              <div className="eyebrow mb-8 flex items-center gap-3 text-muted-foreground">
+          <div className="flex flex-col justify-between gap-4 py-6 pr-0 lg:py-[clamp(1rem,3vh,2.5rem)] lg:pr-10">
+            <div>
+              <div className="eyebrow mb-3 flex items-center gap-3 text-muted-foreground">
                 <span className="size-1.5 animate-pulse bg-signal" />
                 Democratic intelligence / alpha 01
               </div>
-              <h1 className="max-w-[760px] text-5xl font-semibold leading-[1.02] tracking-[-0.055em] sm:text-7xl">
-                One public debate.<br />
-                <span className="text-signal">Three ways to see it.</span>
+              <OpeningSpeech />
+              <h1 className="mt-[clamp(0.5rem,1.4vh,1rem)] max-w-[760px] text-[clamp(1.5rem,4vh,3rem)] font-semibold leading-[1.02] tracking-[-0.055em]">
+                One public debate. <span className="text-signal">Three ways to see it.</span>
               </h1>
-              <p className="fade-up fade-up-delay-1 mt-7 max-w-lg text-lg leading-7 text-muted-foreground">
-                Civic Twin turns fragmented policy signals into traceable questions for citizens, public institutions, and responsible industry.
-              </p>
-              <div className="fade-up fade-up-delay-2 mt-10 flex flex-wrap items-center gap-5">
+              <div className="fade-up fade-up-delay-2 mt-4 flex flex-wrap items-center gap-4">
                 <CivicLaunchLink className="group inline-flex h-11 items-center gap-6 rounded-sm bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-signal">
                   Launch Civic Twin <Arrow />
                 </CivicLaunchLink>
@@ -148,20 +163,20 @@ function Home() {
               </div>
             </div>
 
-            <div className="fade-up fade-up-delay-3 mt-16 grid max-w-2xl grid-cols-1 gap-px border-y border-border bg-border min-[520px]:grid-cols-3 lg:mt-10">
+            <div className="fade-up fade-up-delay-3 mt-2 grid max-w-2xl grid-cols-3 gap-px border-y border-border bg-border">
               {[
                 ['For citizens:', 'Be heard.'],
                 ['For governments:', 'Listen better.'],
                 ['For businesses:', 'Adapt responsibly.'],
               ].map(([audience, promise]) => (
-                <div key={audience} className="group bg-background py-5 pr-5 min-[520px]:px-5 min-[520px]:first:pl-0">
+                <div key={audience} className="group bg-background px-2 py-2 sm:px-4 sm:first:pl-0">
                   <p className="eyebrow text-muted-foreground">{audience}</p>
-                  <p className="mt-2 text-base font-semibold tracking-tight text-signal transition-colors group-hover:text-foreground">{promise}</p>
+                  <p className="mt-1 text-sm font-semibold tracking-tight text-signal transition-colors group-hover:text-foreground">{promise}</p>
                 </div>
               ))}
             </div>
           </div>
-          <div className="fade-up fade-up-delay-2 min-h-[420px] lg:min-h-0">
+          <div className="fade-up fade-up-delay-2 min-h-[280px] lg:min-h-0">
             <TwinField />
           </div>
         </div>

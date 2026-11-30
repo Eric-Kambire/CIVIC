@@ -67,8 +67,8 @@ export function ResearchFindings() {
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIndex: number | null = null
-    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = index + 1
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = index - 1
+    if (event.key === 'ArrowRight') nextIndex = index + 1
+    if (event.key === 'ArrowLeft') nextIndex = index - 1
     if (event.key === 'Home') nextIndex = 0
     if (event.key === 'End') nextIndex = featuredFindings.length - 1
     if (nextIndex === null) return
@@ -77,20 +77,20 @@ export function ResearchFindings() {
   }
 
   return (
-    <section id="research-findings" className="border-t border-border bg-card py-14 lg:py-12">
-      <div className="w-full px-6">
+    <section id="research-findings" className="research-presentation border-t border-border bg-card py-5 lg:py-3">
+      <div className="research-layout flex w-full flex-col px-6">
         <SectionLabel index="R/03">Research findings</SectionLabel>
 
-        <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.75fr)] lg:items-end">
+        <div className="mt-3 grid shrink-0 gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(260px,0.65fr)] lg:items-end">
           <div>
-            <h2 className="max-w-4xl text-4xl font-semibold leading-[1.04] tracking-[-0.04em] sm:text-5xl">
+            <h2 className="max-w-4xl text-2xl font-semibold leading-[1.08] tracking-[-0.04em] sm:text-[clamp(1.45rem,3.8vh,2.5rem)]">
               What parliamentary data taught us about measuring emotion.
             </h2>
-            <p className="mt-4 max-w-3xl text-base leading-7 text-muted-foreground">
-              We explored 869,896 development speeches from four institutions before testing models on a separate set of 372,812 speeches. Three findings show why reliable civic intelligence needs context, original evidence and careful interpretation.
+            <p className="mt-2 max-w-3xl text-sm leading-5 text-muted-foreground">
+              869,896 development speeches · 372,812 test speeches · Four institutions. Three findings shaped our approach.
             </p>
           </div>
-          <nav className="flex flex-wrap gap-x-5 gap-y-3 lg:justify-end" aria-label="Research documents">
+          <nav className="flex flex-wrap gap-x-3 gap-y-2 lg:justify-end" aria-label="Research documents">
             {researchLinks.map(([label, href]) => (
               <a
                 key={href}
@@ -105,7 +105,7 @@ export function ResearchFindings() {
           </nav>
         </div>
 
-        <div className="mt-8 border-y border-border lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
+        <div className="research-content mt-3 min-h-0 border-y border-border lg:grid lg:flex-1 lg:grid-cols-[190px_minmax(0,1fr)]">
           <div
             className="flex snap-x gap-px overflow-x-auto border-b border-border bg-border lg:block lg:overflow-visible lg:border-b-0 lg:border-r"
             role="tablist"
@@ -123,7 +123,7 @@ export function ResearchFindings() {
                 onClick={() => choose(index)}
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
                 className={cn(
-                  'group flex min-w-52 snap-start items-center gap-4 bg-card px-4 py-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-signal lg:min-w-0 lg:w-full lg:border-b lg:border-border',
+                  'group flex min-w-44 snap-start items-center gap-2 bg-card px-3 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-signal lg:min-w-0 lg:w-full lg:border-b lg:border-border',
                   selectedIndex === index ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
                 )}
               >
@@ -134,7 +134,7 @@ export function ResearchFindings() {
             ))}
           </div>
 
-          <div className="min-w-0">
+          <div className="min-h-0 min-w-0">
             <AnimatePresence mode="wait" initial={false}>
               <motion.article
                 key={selected.number}
@@ -145,24 +145,24 @@ export function ResearchFindings() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={reducedMotion ? undefined : { opacity: 0, x: -8 }}
                 transition={{ duration: 0.24, ease: 'easeOut' }}
-                className="grid min-w-0 gap-8 px-0 py-8 lg:grid-cols-[minmax(280px,0.72fr)_minmax(0,1.28fr)] lg:px-8 lg:py-6"
+                className="research-panel grid min-h-0 min-w-0 gap-4 px-0 py-3 lg:h-full lg:grid-cols-[minmax(220px,0.7fr)_minmax(0,1.3fr)] lg:px-5"
               >
-                <div className="flex min-w-0 flex-col">
+                <div className="flex min-h-0 min-w-0 flex-col">
                   <div className="flex items-center justify-between gap-5">
                     <span className="eyebrow text-signal">Finding {String(selectedIndex + 1).padStart(2, '0')}</span>
                     <span className="eyebrow tabular text-muted-foreground">{String(selectedIndex + 1).padStart(2, '0')}/03</span>
                   </div>
-                  <h3 className="mt-4 text-3xl font-semibold leading-[1.08] tracking-[-0.035em]">{selected.title}</h3>
-                  <p className="tabular mt-5 text-4xl font-semibold tracking-[-0.045em] text-signal sm:text-5xl">{selected.metric}</p>
-                  <p className="mt-3 text-sm leading-6 text-muted-foreground">{selected.finding}</p>
+                  <h3 className="mt-2 text-[clamp(1.1rem,3.1vh,1.9rem)] font-semibold leading-[1.08] tracking-[-0.035em]">{selected.title}</h3>
+                  <p className="tabular mt-2 text-[clamp(1.5rem,5vh,2.9rem)] font-semibold tracking-[-0.045em] text-signal">{selected.metric}</p>
+                  <p className="mt-2 text-[clamp(0.78rem,1.8vh,0.95rem)] leading-[1.4] text-muted-foreground">{selected.finding}</p>
 
-                  <div className="mt-5 border-y border-border py-3">
+                  <div className="mt-3 border-y border-border py-2">
                     <p className="eyebrow text-muted-foreground">Why it matters</p>
-                    <p className="mt-2 text-sm font-medium leading-6">{selected.matters}</p>
+                    <p className="mt-1 text-[clamp(0.78rem,1.8vh,0.95rem)] font-medium leading-[1.4]">{selected.matters}</p>
                   </div>
 
 
-                  <div className="mt-auto flex items-center justify-between gap-4 pt-5">
+                  <div className="mt-auto flex items-center justify-between gap-3 pt-3">
                     <button
                       type="button"
                       onClick={() => choose(selectedIndex - 1)}
@@ -182,26 +182,26 @@ export function ResearchFindings() {
                   </div>
                 </div>
 
-                <div className={cn('grid min-w-0 content-start gap-7', selected.figures.length > 1 && 'xl:grid-cols-2')}>
+                <div className={cn('research-figures grid min-h-0 min-w-0 gap-3', selected.figures.length > 1 && 'xl:grid-cols-2')}>
                   {selected.figures.map((figure) => (
-                    <figure key={figure.src} className="min-w-0">
+                    <figure key={figure.src} className="research-figure flex min-h-0 min-w-0 flex-col">
                       <button
                         type="button"
                         onClick={() => setZoomedFigure(figure)}
-                        className="group relative block w-full overflow-hidden bg-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
+                        className="group relative block min-h-0 w-full flex-1 overflow-hidden bg-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
                         aria-label={`Enlarge figure: ${figure.alt}`}
                       >
                         <img
                           src={figure.src}
                           alt={figure.alt}
-                          className={cn('max-h-[520px] w-full object-contain transition-transform duration-300 group-hover:scale-[1.01]', selected.figures.length > 1 && 'max-h-[330px]')}
+                          className={cn('research-image max-h-[360px] w-full object-contain transition-transform duration-300 group-hover:scale-[1.01]', selected.figures.length > 1 && 'max-h-[330px]')}
                           loading="lazy"
                         />
                         <span className="absolute right-3 top-3 grid size-8 place-items-center bg-card/90 text-foreground opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true">
                           <Expand className="size-4" />
                         </span>
                       </button>
-                      <figcaption className="mt-3 font-mono text-[9px] leading-4 tracking-[0.06em] text-muted-foreground">
+                      <figcaption className="mt-2 shrink-0 font-mono text-[9px] leading-3 tracking-[0.04em] text-muted-foreground">
                         ※ {figure.caption}
                       </figcaption>
                     </figure>
@@ -212,8 +212,8 @@ export function ResearchFindings() {
           </div>
         </div>
 
-        <div className="mt-5 flex flex-col justify-between gap-4 border-t border-border pt-4 sm:flex-row sm:items-center">
-          <p className="max-w-3xl text-sm leading-6 text-muted-foreground">
+        <div className="mt-2 flex shrink-0 flex-col justify-between gap-2 border-t border-border pt-2 sm:flex-row sm:items-center">
+          <p className="max-w-3xl text-xs leading-4 text-muted-foreground">
             These findings shaped Civic Twin: preserve the evidence, understand the context and distinguish recorded signals from real-world change.
           </p>
           <a href="/demo" className="eyebrow inline-flex shrink-0 items-center gap-2 text-signal hover:text-foreground">
