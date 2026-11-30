@@ -20,6 +20,7 @@ import {
   X,
 } from 'lucide-react'
 import { ExplorationSequence } from '@/components/demo/ExplorationSequence'
+import { IndustryCharts } from '@/components/demo/IndustryCharts'
 import { TopicTracker } from '@/components/demo/TopicTracker'
 import { DemocraticGapAnalysis } from '@/components/demo/DemocraticGapAnalysis'
 import { CivicLaunchLink } from '@/components/civic/CivicLaunch'
@@ -690,6 +691,7 @@ function Workspace(props: WorkspaceProps) {
             </div>
           </section>
 
+          {props.role === 'industry' && <IndustryCharts query={props.result.query} synthetic={props.result.data_mode === 'synthetic_test'} />}
           <TopicTracker query={props.result.query} role={props.role} synthetic={props.result.data_mode === 'synthetic_test'} />
           {props.role === 'government' && <DemocraticGapAnalysis query={props.result.query} />}
 
