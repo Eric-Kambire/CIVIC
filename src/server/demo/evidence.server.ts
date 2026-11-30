@@ -1,11 +1,26 @@
 import { civicDemoTopics } from '@/data/civicDemoTopics'
 import type { DemoEvidence, DemoTopic, ExploreRequest } from '@/lib/demo-schema'
+import { verifiedLegalEvidenceRecords } from '@/data/legislativeTracking'
 
 type EvidenceRecord = Omit<DemoEvidence, 'retrieval'> & {
   search_text: string
 }
 
 export const demoTopics: DemoTopic[] = [
+  {
+    id: 'sustainable-packaging',
+    label: 'Sustainable packaging regulation',
+    description: 'Verified EU and UK legal records with a completed procedure and applicable obligations.',
+    examples: ['Track sustainable packaging regulation across the EU and UK.'],
+    evidence_status: 'available',
+  },
+  {
+    id: 'ai-transparency',
+    label: 'AI transparency and enterprise compliance',
+    description: 'Verified EU AI Act consolidated text and Article 50 application date.',
+    examples: ['What AI transparency obligations now apply to enterprises in the EU?'],
+    evidence_status: 'available',
+  },
   {
     id: 'energy-affordability',
     label: 'Energy affordability',
@@ -148,7 +163,9 @@ for (const topic of civicDemoTopics) {
 }
 
 const topicTerms: Record<string, string[]> = {
-  ...Object.fromEntries(civicDemoTopics.map(t=>[t.id,t.terms])),
+  'sustainable-packaging': ['packaging', 'plastic waste', 'producer responsibility', 'ppwr', 'epr', 'emballage'],
+  'ai-transparency': ['ai transparency', 'artificial intelligence', 'generative ai', 'deepfake', 'article 50', 'enterprise compliance', 'ai act'],
+  ...Object.fromEntries(civicDemoTopics.map((topic) => [topic.id, topic.terms])),
   'energy-affordability': ['energy', 'electricity', 'electric', 'affordability', 'énergie', 'electricite', 'électricité', 'facture'],
   'housing-access': ['housing', 'house', 'rent', 'social housing', 'logement', 'habitat', 'loyer', 'sru', 'mixité'],
   'public-spending': ['public spending', 'budget', 'funding', 'cost', 'tax', 'vat', 'government spending', 'dépense'],
@@ -173,7 +190,7 @@ export function searchEvidence(input: ExploreRequest): DemoEvidence[] {
   const fromYear = input.from ? Number(input.from.slice(0, 4)) : Number.NEGATIVE_INFINITY
   const toYear = input.to ? Number(input.to.slice(0, 4)) : Number.POSITIVE_INFINITY
 
-  const records = input.data_mode === 'synthetic_test' ? syntheticTestRecords : evidenceRecords
+  const records = input.data_mode === 'synthetic_test' ? syntheticTestRecords : [...evidenceRecords, ...verifiedLegalEvidenceRecords]
   const filtered = records.filter((record) => {
     const year = Number(record.date.slice(0, 4))
     if (input.institutions.length && !input.institutions.includes(record.source_key as ExploreRequest['institutions'][number])) return false
@@ -199,8 +216,8 @@ export function searchEvidence(input: ExploreRequest): DemoEvidence[] {
         ...evidence,
         retrieval: {
           method: input.data_mode === 'synthetic_test'
-            ? 'Lexical retrieval · simulated data'
-            : 'Deterministic lexical retrieval over the approved Group 29 excerpt pack',
+            ? 'Lexical retrieval over explicitly labelled simulated data'
+            : 'Deterministic lexical retrieval over separated verified legal records and approved Group 29 excerpts',
           rank: index + 1,
           matched_terms: matchedTerms,
         },
@@ -209,12 +226,12 @@ export function searchEvidence(input: ExploreRequest): DemoEvidence[] {
 }
 
 export function getEvidenceById(id: string) {
-  const record = [...evidenceRecords, ...syntheticTestRecords].find((candidate) => candidate.id === id)
+  const record = [...evidenceRecords, ...verifiedLegalEvidenceRecords, ...syntheticTestRecords].find((candidate) => candidate.id === id)
   if (!record) return null
   const { search_text: _searchText, ...evidence } = record
   return evidence
 }
 
 export function getEvidenceStoreSize(dataMode: ExploreRequest['data_mode'] = 'verified') {
-  return dataMode === 'synthetic_test' ? syntheticTestRecords.length : evidenceRecords.length
+  return dataMode === 'synthetic_test' ? syntheticTestRecords.length : evidenceRecords.length + verifiedLegalEvidenceRecords.length
 }

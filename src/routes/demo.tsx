@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowLeft,
   ArrowRight,
+  BookmarkCheck,
   Building2,
   Check,
   Copy,
@@ -22,7 +23,8 @@ import {
 import { ExplorationSequence } from '@/components/demo/ExplorationSequence'
 import { CitizenCharts } from '@/components/demo/CitizenCharts'
 import { IndustryCharts } from '@/components/demo/IndustryCharts'
-import { TopicTracker } from '@/components/demo/TopicTracker'
+import { TopicTracker, TrackTopicButton } from '@/components/demo/TopicTracker'
+import { WatchlistDrawer } from '@/components/demo/WatchlistDrawer'
 import { DemocraticGapAnalysis } from '@/components/demo/DemocraticGapAnalysis'
 import { CivicLaunchLink } from '@/components/civic/CivicLaunch'
 import {
@@ -31,6 +33,7 @@ import {
   type DemoRole,
   type ExploreResponse,
 } from '@/lib/demo-schema'
+import { loadWatchlist, WATCHLIST_CHANGED_EVENT, type TrackedTopic } from '@/lib/watchlist'
 
 export const Route = createFileRoute('/demo')({
   head: () => ({
@@ -142,6 +145,8 @@ function DemoPage() {
   const [error, setError] = useState('')
   const [history, setHistory] = useState<HistoryEntry[]>([])
   const [historyOpen, setHistoryOpen] = useState(false)
+  const [watchlistOpen, setWatchlistOpen] = useState(false)
+  const [watchlistCount, setWatchlistCount] = useState(0)
   const [dataMode, setDataMode] = useState<'verified' | 'synthetic_test'>('verified')
 
   useEffect(() => {
@@ -164,16 +169,28 @@ function DemoPage() {
     if (initialQuery) setQuery(initialQuery.slice(0, 500))
   }, [])
 
+  useEffect(() => {
+    const update = () => setWatchlistCount(loadWatchlist().length)
+    update()
+    window.addEventListener(WATCHLIST_CHANGED_EVENT, update)
+    return () => window.removeEventListener(WATCHLIST_CHANGED_EVENT, update)
+  }, [])
+
   const currentRole = roleMeta[role]
 
-  const rememberQuery = (value: string) => {
-    const entry: HistoryEntry = { id: crypto.randomUUID(), query: value, role, createdAt: Date.now(), dataMode }
-    const next = [entry, ...history.filter((item) => !(item.query === value && item.role === role))].slice(0, 8)
+  const rememberQuery = (value: string, targetRole: DemoRole, targetMode: 'verified' | 'synthetic_test') => {
+    const entry: HistoryEntry = { id: crypto.randomUUID(), query: value, role: targetRole, createdAt: Date.now(), dataMode: targetMode }
+    const next = [entry, ...history.filter((item) => !(item.query === value && item.role === targetRole))].slice(0, 8)
     setHistory(next)
     sessionStorage.setItem('civic-twin-query-history', JSON.stringify(next))
   }
 
-  const runExplore = async (overrideQuery?: string) => {
+  const runExplore = async (
+    overrideQuery?: string,
+    overrideRole: DemoRole = role,
+    overrideMode: 'verified' | 'synthetic_test' = dataMode,
+    clearScope = false,
+  ) => {
     const nextQuery = (overrideQuery ?? query).trim()
     if (nextQuery.length < 3) {
       setError('Enter a question or choose a demonstration preset.')
@@ -182,6 +199,8 @@ function DemoPage() {
 
     const requestId = ++requestSequence.current
     setQuery(nextQuery)
+    setRole(overrideRole)
+    setDataMode(overrideMode)
     setLoading(true)
     setError('')
     setSelectedEvidence(null)
@@ -194,12 +213,12 @@ function DemoPage() {
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({
             query: nextQuery,
-            role,
-            institutions,
-            from: from || undefined,
-            to: to || undefined,
+            role: overrideRole,
+            institutions: clearScope ? [] : institutions,
+            from: clearScope ? undefined : from || undefined,
+            to: clearScope ? undefined : to || undefined,
             locale: 'en',
-            data_mode: dataMode,
+            data_mode: overrideMode,
           }),
         }),
         new Promise((resolve) => window.setTimeout(resolve, minimumDuration)),
@@ -215,7 +234,7 @@ function DemoPage() {
       if (!parsed.success) throw new Error('The server returned an invalid evidence response.')
       setResult(parsed.data)
       setSelectedEvidence(parsed.data.evidence[0] ?? null)
-      rememberQuery(nextQuery)
+      rememberQuery(nextQuery, overrideRole, overrideMode)
     } catch (requestError) {
       if (requestId === requestSequence.current) setError(requestError instanceof Error ? requestError.message : 'The evidence request failed.')
     } finally {
@@ -258,10 +277,27 @@ function DemoPage() {
     setHistoryOpen(false)
   }
 
+  const openTrackedTopic = (topic: TrackedTopic) => {
+    setInstitutions([])
+    setFrom('')
+    setTo('')
+    setResult(null)
+    setSelectedEvidence(null)
+    setWatchlistOpen(false)
+    void runExplore(topic.query, topic.role, 'verified', true)
+  }
+
   return (
     <main className="demo-shell min-h-svh bg-background text-foreground">
-      <DemoHeader result={result} historyCount={history.length} onHistory={() => setHistoryOpen(true)} />
+      <DemoHeader
+        result={result}
+        historyCount={history.length}
+        watchlistCount={watchlistCount}
+        onHistory={() => { setWatchlistOpen(false); setHistoryOpen(true) }}
+        onWatchlist={() => { setHistoryOpen(false); setWatchlistOpen(true) }}
+      />
       <ConversationHistory open={historyOpen} entries={history} onClose={() => setHistoryOpen(false)} onSelect={restoreHistory} />
+      <WatchlistDrawer open={watchlistOpen} onClose={() => setWatchlistOpen(false)} onOpenTopic={openTrackedTopic} />
       <ExplorationSequence visible={loading && !result} query={query} role={role} />
       {result ? (
         <Workspace
@@ -280,7 +316,7 @@ function DemoPage() {
           loading={loading}
           error={error}
           switchRole={switchRole}
-          runExplore={() => runExplore()}
+          runExplore={(nextQuery) => { void runExplore(nextQuery) }}
           reset={() => { ++requestSequence.current; setLoading(false); setQuery(''); setResult(null); setSelectedEvidence(null); setError('') }}
         />
       ) : (
@@ -307,7 +343,7 @@ function DemoPage() {
   )
 }
 
-function DemoHeader({ result, historyCount, onHistory }: { result: ExploreResponse | null; historyCount: number; onHistory: () => void }) {
+function DemoHeader({ result, historyCount, watchlistCount, onHistory, onWatchlist }: { result: ExploreResponse | null; historyCount: number; watchlistCount: number; onHistory: () => void; onWatchlist: () => void }) {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
       <div className="flex h-16 items-center justify-between px-5 sm:px-7">
@@ -319,6 +355,7 @@ function DemoHeader({ result, historyCount, onHistory }: { result: ExploreRespon
         <div className="flex items-center gap-4">
           {result && <span className="hidden font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground md:block">Data / {result.data_version}</span>}
           <button type="button" onClick={onHistory} className="eyebrow flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"><HistoryIcon className="size-3.5" /> <span className="hidden sm:inline">History</span> <span className="tabular text-foreground">{historyCount}</span></button>
+          <button type="button" onClick={onWatchlist} className="eyebrow flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"><BookmarkCheck className="size-3.5" /> <span className="hidden sm:inline">Watchlist</span> <span className="tabular text-foreground">{watchlistCount}</span></button>
           <Link to="/conclusion" className="eyebrow flex items-center gap-2 border-b border-foreground pb-1 text-foreground transition-colors hover:border-signal hover:text-signal">Conclusion <ArrowRight className="size-3.5" /></Link>
           <Link to="/" aria-label="Back to research" className="eyebrow flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"><ArrowLeft className="size-3.5" /> <span className="hidden md:inline">Back to research</span></Link>
         </div>
@@ -631,7 +668,7 @@ type WorkspaceProps = {
   loading: boolean
   error: string
   switchRole: (role: DemoRole) => void
-  runExplore: () => void
+  runExplore: (query?: string) => void
   reset: () => void
 }
 
@@ -651,7 +688,10 @@ function Workspace(props: WorkspaceProps) {
             </div>
             <p className="mt-2 truncate text-lg font-semibold tracking-tight">{props.result.query}</p>
           </div>
-          <RoleTabs role={props.role} onChange={props.switchRole} compact />
+          <div className="flex flex-wrap items-center gap-3">
+            <TrackTopicButton topic={props.result.topic_tracking} query={props.result.query} role={props.role} />
+            <RoleTabs role={props.role} onChange={props.switchRole} compact />
+          </div>
         </div>
       </div>
 
@@ -668,7 +708,7 @@ function Workspace(props: WorkspaceProps) {
             <textarea value={props.query} onChange={(event) => props.setQuery(event.target.value)} className="mt-5 min-h-28 w-full resize-none border-b border-foreground bg-transparent pb-3 text-base font-medium leading-6 outline-none" />
             <div className="mt-7"><InstitutionFilter selected={props.institutions} toggle={props.toggleInstitution} /></div>
             <div className="mt-7"><DateFilter from={props.from} to={props.to} setFrom={props.setFrom} setTo={props.setTo} /></div>
-            <button type="button" onClick={props.runExplore} disabled={props.loading} className={`mt-7 flex h-10 w-full items-center justify-between px-4 text-sm font-semibold text-white disabled:opacity-60 ${meta.background}`}>Apply scope <Search className="size-4" /></button>
+            <button type="button" onClick={() => props.runExplore()} disabled={props.loading} className={`mt-7 flex h-10 w-full items-center justify-between px-4 text-sm font-semibold text-white disabled:opacity-60 ${meta.background}`}>Apply scope <Search className="size-4" /></button>
           </div>
         </aside>
 
@@ -705,8 +745,8 @@ function Workspace(props: WorkspaceProps) {
           </section>
 
           {props.role === 'citizen' && <CitizenCharts result={props.result} />}
-          {props.role === 'industry' && <IndustryCharts query={props.result.query} synthetic={props.result.data_mode === 'synthetic_test'} />}
-          <TopicTracker query={props.result.query} role={props.role} synthetic={props.result.data_mode === 'synthetic_test'} />
+          {props.role === 'industry' && <IndustryCharts query={props.result.query} synthetic={props.result.data_mode === 'synthetic_test'} onExplore={props.runExplore} />}
+          <TopicTracker query={props.result.query} role={props.role} synthetic={props.result.data_mode === 'synthetic_test'} tracking={props.result.topic_tracking} />
           {props.role === 'government' && <DemocraticGapAnalysis key={props.result.request_id} query={props.result.query} />}
 
           <UnavailablePanel unavailable={props.result.unavailable} />

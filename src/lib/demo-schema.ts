@@ -6,7 +6,7 @@ export type DemoRole = z.infer<typeof demoRoleSchema>
 export const exploreRequestSchema = z.object({
   query: z.string().trim().min(3).max(500),
   role: demoRoleSchema,
-  institutions: z.array(z.enum(['assemblee', 'senat', 'uk_commons', 'us_congress'])).max(4).default([]),
+  institutions: z.array(z.enum(['assemblee', 'senat', 'uk_commons', 'us_congress', 'eu_official', 'uk_legislation'])).max(6).default([]),
   from: z.string().regex(/^\d{4}(?:-\d{2}-\d{2})?$/).optional(),
   to: z.string().regex(/^\d{4}(?:-\d{2}-\d{2})?$/).optional(),
   locale: z.enum(['en', 'fr']).default('en'),
@@ -22,7 +22,7 @@ export const reframeRequestSchema = z.object({
 
 export const evidenceSchema = z.object({
   id: z.string(),
-  kind: z.enum(['speech', 'survey', 'bill', 'aggregate']),
+  kind: z.enum(['speech', 'survey', 'bill', 'regulation', 'procedure', 'aggregate']),
   source: z.string(),
   source_key: z.string(),
   date: z.string(),
@@ -70,6 +70,50 @@ export const briefSchema = z.object({
 
 export type DemoBrief = z.infer<typeof briefSchema>
 
+export const legislativeStageSchema = z.object({
+  id: z.enum(['proposal', 'discussion', 'amendments', 'adoption', 'entry_into_force', 'application']),
+  label: z.string(),
+  status: z.enum(['completed', 'current', 'pending', 'unknown', 'rejected', 'withdrawn', 'not_applicable']),
+  date: z.string().nullable(),
+  document_id: z.string().nullable(),
+  source_url: z.string().url().nullable(),
+})
+
+export const legislativeProcedureSchema = z.object({
+  jurisdiction: z.string(),
+  procedure_type: z.string(),
+  current_stage: z.string(),
+  note: z.string(),
+  stages: z.array(legislativeStageSchema),
+})
+
+export const legislativeComparisonSchema = z.object({
+  jurisdiction: z.string(),
+  status: z.string(),
+  identifier: z.string(),
+  relevant_date: z.string(),
+  documented_obligations: z.array(z.string()),
+  source_url: z.string().url(),
+  last_verified: z.string(),
+})
+
+export const topicTrackingSchema = z.object({
+  normalized_topic: z.string(),
+  title: z.string(),
+  status: z.string(),
+  selected_jurisdictions: z.array(z.string()),
+  legislative_identifiers: z.array(z.string()),
+  last_verified: z.string(),
+  currently_discussed: z.array(z.string()),
+  officially_proposed_or_adopted: z.array(z.string()),
+  procedures: z.array(legislativeProcedureSchema),
+  comparison: z.array(legislativeComparisonSchema),
+  perspective: z.string(),
+  interpretation_label: z.string(),
+})
+
+export type TopicTracking = z.infer<typeof topicTrackingSchema>
+
 export const exploreResponseSchema = z.object({
   request_id: z.string(),
   data_version: z.string(),
@@ -85,6 +129,7 @@ export const exploreResponseSchema = z.object({
   metrics: z.array(metricSchema),
   evidence: z.array(evidenceSchema),
   brief: briefSchema,
+  topic_tracking: topicTrackingSchema.nullable(),
   unavailable: z.array(z.string()),
   synthesis: z.enum(['bedrock', 'deterministic']),
   status: z.enum(['ok', 'empty']),

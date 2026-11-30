@@ -7,6 +7,7 @@ import {
   type ExploreRequest,
   type ExploreResponse,
 } from '@/lib/demo-schema'
+import { getTopicTracking } from '@/data/legislativeTracking'
 import { getDemoServerConfig } from './config.server'
 import { getEvidenceStoreSize, searchEvidence } from './evidence.server'
 import { BedrockConverseProvider } from './provider.server'
@@ -37,14 +38,14 @@ function buildMetrics(evidenceIds: string[], sources: string[], input: ExploreRe
     {
       id: 'retrieved-approved-excerpts',
       type: 'retrieval_count',
-      label: 'Retrieved approved excerpts',
+      label: 'Retrieved verified records',
       unit: 'records',
       value: evidenceIds.length,
       n: evidenceIds.length,
       denominator: getEvidenceStoreSize(input.data_mode),
       method: isTest
-        ? 'Retrieval over simulated data.'
-        : 'Deterministic lexical retrieval over the approved Group 29 diagnostic excerpt pack; not a corpus attention measure.',
+        ? 'Retrieval over explicitly labelled simulated data; not a real-world measure.'
+        : 'Deterministic lexical retrieval over separated verified legal records and approved Group 29 diagnostic excerpts; not a corpus attention measure.',
       evidence_ids: evidenceIds,
       aggregate_source: isTest ? 'Demo dataset' : 'Group29_EDA_Report.zip / speech_examples.csv',
       model_version: null,
@@ -106,6 +107,27 @@ function deterministicBrief(input: ExploreRequest, evidence: DemoEvidence[], sou
     }
   }
 
+  const legalEvidence = evidence.filter((item) => item.kind === 'regulation' || item.kind === 'procedure')
+  if (legalEvidence.length) {
+    const summaries: Record<DemoRole, string> = {
+      citizen: `I found ${legalEvidence.length} verified official legal record${legalEvidence.length === 1 ? '' : 's'}. The dates and formal status below come from the linked source documents; the citizen explanation changes, but the underlying legal record does not.`,
+      government: `The result contains ${legalEvidence.length} verified legal record${legalEvidence.length === 1 ? '' : 's'}. These establish documented institutional action. They remain separate from the synthetic Democratic Gap signals and do not show whether public concerns are representative or fully addressed.`,
+      industry: `The result contains ${legalEvidence.length} verified legal record${legalEvidence.length === 1 ? '' : 's'} with identifiers, dates and source links. The business implications are an AI-generated research aid and must be validated against the applicable text and professional advice.`,
+    }
+    return {
+      summary: summaries[input.role],
+      findings: legalEvidence.map((item) => ({ claim: item.excerpt, evidence_ids: [item.id], kind: 'observed' as const })),
+      next_steps: input.role === 'industry'
+        ? ['Map the verified jurisdiction and date to affected activities.', 'Open each official source and confirm provision-level applicability.', 'Record the compliance owner, evidence and review deadline.']
+        : roleSteps[input.role],
+      limitations: [
+        'The tracker reports only the official records loaded into this demonstration.',
+        'Business implications are interpretations, not legal advice.',
+        'A missing jurisdiction or stage is shown as unavailable or unknown; it is never inferred.',
+      ],
+    }
+  }
+
   const summaries: Record<DemoRole, string> = {
     citizen: `I found ${evidenceIds.length} matching approved excerpt${evidenceIds.length === 1 ? '' : 's'} across ${sources.length} institution${sources.length === 1 ? '' : 's'}. The records show where this concern appears in the supplied material, but this small diagnostic sample cannot tell us how prominent it is across parliament. Open the citations below to inspect the exact wording and context.`,
     government: `The approved pack contains ${evidenceIds.length} matching excerpt${evidenceIds.length === 1 ? '' : 's'} across ${sources.length} institution${sources.length === 1 ? '' : 's'}. This supports a coverage review, not a conclusion about institutional attention. A democratic blind spot should be flagged for investigation only after representative public-concern evidence is compared with a complete parliamentary corpus.`,
@@ -130,6 +152,7 @@ function deterministicBrief(input: ExploreRequest, evidence: DemoEvidence[], sou
 
 export async function explore(input: ExploreRequest): Promise<ExploreResponse> {
   const config = getDemoServerConfig()
+  const topicTracking = input.data_mode === 'verified' ? getTopicTracking(input.query, input.role) : null
   const evidence = searchEvidence(input)
   const evidenceIds = evidence.map((item) => item.id)
   const sources = [...new Set(evidence.map((item) => item.source))]
@@ -140,13 +163,17 @@ export async function explore(input: ExploreRequest): Promise<ExploreResponse> {
     to: years.at(-1) ?? null,
     institutions: sources,
     scope: input.data_mode === 'synthetic_test'
-      ? 'Demo data · simulated'
-      : 'Approved Group 29 diagnostic excerpt pack; not the full parliamentary corpus',
+      ? 'Demo data · simulated; not a real parliamentary corpus'
+      : topicTracking
+        ? 'Verified official legal records; role-specific implications are labelled interpretations'
+        : 'Approved Group 29 diagnostic excerpt pack; not the full parliamentary corpus',
   }
 
   let brief = deterministicBrief(input, evidence, sources)
   let synthesis: ExploreResponse['synthesis'] = 'deterministic'
-  const unavailable = ['population_attention', 'public_concerns', 'legislative_records', 'policy_diffusion', 'verified_emotionality']
+  const unavailable = topicTracking
+    ? ['population_attention', 'public_concerns', 'verified_emotionality']
+    : ['population_attention', 'public_concerns', 'legislative_records', 'policy_diffusion', 'verified_emotionality']
 
   if (evidence.length && config.provider === 'bedrock' && config.bedrockToken) {
     const provider = new BedrockConverseProvider(config)
@@ -171,6 +198,7 @@ export async function explore(input: ExploreRequest): Promise<ExploreResponse> {
     metrics,
     evidence,
     brief,
+    topic_tracking: topicTracking,
     unavailable,
     synthesis,
     status: evidence.length ? 'ok' : 'empty',
@@ -224,6 +252,7 @@ export async function reframe(requestId: string, role: DemoRole): Promise<Explor
     ...existing,
     role,
     brief,
+    topic_tracking: existing.data_mode === 'verified' ? getTopicTracking(existing.query, role) : null,
     synthesis,
     unavailable,
   }
