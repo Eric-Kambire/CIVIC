@@ -70,7 +70,7 @@ export function PresentationControls({
 
   return (
     <footer className="fixed inset-x-0 bottom-0 z-[70] h-[calc(3.5rem+env(safe-area-inset-bottom))] border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-[1440px] items-center px-3 sm:px-6 lg:px-14">
+      <div className="flex h-14 w-full items-center px-3 sm:px-6 lg:px-12">
         <Link to={backHref} className="flex h-full items-center gap-2 border-r border-border px-3 font-mono text-[9px] uppercase tracking-[0.1em] hover:bg-background sm:px-4">
           <ArrowLeft className="size-3.5" /> <span className="hidden sm:inline">{backLabel}</span>
         </Link>

@@ -19,7 +19,7 @@ const audiences = [
 ] as const
 
 const capabilities = [
-  ['01', 'Topic tracking', 'Follow how public concerns, parliamentary attention and policy responses change over time.'],
+  ['01', 'Fact delivery and topic tracking', 'Separate noise from fact and deliver it to users. Follow how public concerns, arguments, attention and policy responses change over time.'],
   ['02', 'Democratic Gap Analysis', 'Compare representative concern with institutional attention and flag differences for investigation.'],
   ['03', 'Civic Proof', 'An independent enterprise opportunity for traceability, provenance and audit of AI-generated content.'],
 ] as const
@@ -31,7 +31,7 @@ function ProductConclusion() {
 
   return (
     <main className="h-dvh overflow-hidden overscroll-none bg-background text-foreground" style={motionStyle}>
-      <div className="mx-auto flex h-dvh max-w-[1320px] flex-col px-4 pb-[calc(3.5rem+env(safe-area-inset-bottom))] pt-3 sm:px-8 sm:pt-4 lg:px-12">
+      <div className="flex h-dvh w-full flex-col px-4 pb-[calc(3.5rem+env(safe-area-inset-bottom))] pt-3 sm:px-8 sm:pt-4 lg:px-12">
         <header className="flex shrink-0 items-center justify-between border-b border-border pb-2.5">
           <Link to="/" className="text-xl font-semibold tracking-[-0.04em]">CIVIC</Link>
           <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground">Conclusion · 01 / 02</span>
