@@ -190,13 +190,13 @@ function Home() {
             <div>
               <h2 className="max-w-md text-4xl font-semibold leading-[1.04] tracking-[-0.04em] sm:text-5xl">What are institutions failing to hear?</h2>
               <p className="mt-6 max-w-md text-base leading-7 text-muted-foreground">
-                Compare growth in public concern with parliamentary attention. Large differences become prompts for human investigation—not automated conclusions.
+                Compare public concern growth with parliamentary attention. Select a topic to inspect possible gaps in attention.
               </p>
               <div className="mt-10 border-y border-border divide-y divide-border">
                 {[
                   ['X axis', 'Growth in public concern'],
                   ['Y axis', 'Parliamentary attention'],
-                  ['Signal', 'Difference worth inspecting'],
+                  ['Signal', 'High concern / low attention'],
                 ].map(([label, value]) => (
                   <div key={label} className="flex items-center justify-between gap-4 py-4">
                     <span className="eyebrow text-muted-foreground">{label}</span>
