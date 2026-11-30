@@ -8,6 +8,57 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@keyframes conclusion-underline-draw {
+  0%, 14% { transform: scaleX(0); transform-origin: left; opacity: 0.2; }
+  36%, 76% { transform: scaleX(1); transform-origin: left; opacity: 0.85; }
+  100% { transform: scaleX(0); transform-origin: right; opacity: 0.2; }
+}
+
+@keyframes conclusion-reveal {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.conclusion-reveal {
+  opacity: 0;
+  animation: conclusion-reveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-play-state: var(--conclusion-motion-state, running);
+}
+
+.conclusion-underline {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.conclusion-underline::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.08em;
+  left: 0;
+  height: 1px;
+  content: "";
+  background: var(--signal);
+  transform: scaleX(0);
+  animation: conclusion-underline-draw 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-delay: inherit;
+  animation-play-state: var(--conclusion-motion-state, running);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conclusion-reveal {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .conclusion-underline::after {
+    transform: scaleX(1);
+    opacity: 0.75;
+    animation: none;
+  }
+}
+
 @theme inline {
   --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;

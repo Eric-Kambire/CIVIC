@@ -662,7 +662,7 @@ function Workspace(props: WorkspaceProps) {
             </div>
           </article>
 
-          <ClaimFramingSplit result={props.result} />
+          {props.role !== 'government' && <ClaimFramingSplit result={props.result} />}
 
           <section className="mt-14">
             <p className="eyebrow text-muted-foreground">What the loaded data shows</p>

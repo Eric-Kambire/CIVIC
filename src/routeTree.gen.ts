@@ -10,17 +10,24 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ConclusionRouteImport } from './routes/conclusion'
 import { Route as DemoRouteImport } from './routes/demo'
 import { Route as PaperRouteImport } from './routes/paper'
 import { Route as ApiExploreRouteImport } from './routes/api.explore'
 import { Route as ApiHealthRouteImport } from './routes/api.health'
 import { Route as ApiReframeRouteImport } from './routes/api.reframe'
 import { Route as ApiTopicsRouteImport } from './routes/api.topics'
+import { Route as ConclusionEndRouteImport } from './routes/conclusion_.end'
 import { Route as ApiEvidenceEvidenceIdRouteImport } from './routes/api.evidence.$evidenceId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConclusionRoute = ConclusionRouteImport.update({
+  id: '/conclusion',
+  path: '/conclusion',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemoRoute = DemoRouteImport.update({
@@ -53,6 +60,11 @@ const ApiTopicsRoute = ApiTopicsRouteImport.update({
   path: '/api/topics',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConclusionEndRoute = ConclusionEndRouteImport.update({
+  id: '/conclusion_/end',
+  path: '/conclusion/end',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiEvidenceEvidenceIdRoute = ApiEvidenceEvidenceIdRouteImport.update({
   id: '/api/evidence/$evidenceId',
   path: '/api/evidence/$evidenceId',
@@ -61,76 +73,90 @@ const ApiEvidenceEvidenceIdRoute = ApiEvidenceEvidenceIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/conclusion': typeof ConclusionRoute
   '/demo': typeof DemoRoute
   '/paper': typeof PaperRoute
   '/api/explore': typeof ApiExploreRoute
   '/api/health': typeof ApiHealthRoute
   '/api/reframe': typeof ApiReframeRoute
   '/api/topics': typeof ApiTopicsRoute
+  '/conclusion/end': typeof ConclusionEndRoute
   '/api/evidence/$evidenceId': typeof ApiEvidenceEvidenceIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/conclusion': typeof ConclusionRoute
   '/demo': typeof DemoRoute
   '/paper': typeof PaperRoute
   '/api/explore': typeof ApiExploreRoute
   '/api/health': typeof ApiHealthRoute
   '/api/reframe': typeof ApiReframeRoute
   '/api/topics': typeof ApiTopicsRoute
+  '/conclusion/end': typeof ConclusionEndRoute
   '/api/evidence/$evidenceId': typeof ApiEvidenceEvidenceIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/conclusion': typeof ConclusionRoute
   '/demo': typeof DemoRoute
   '/paper': typeof PaperRoute
   '/api/explore': typeof ApiExploreRoute
   '/api/health': typeof ApiHealthRoute
   '/api/reframe': typeof ApiReframeRoute
   '/api/topics': typeof ApiTopicsRoute
+  '/conclusion_/end': typeof ConclusionEndRoute
   '/api/evidence/$evidenceId': typeof ApiEvidenceEvidenceIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/conclusion'
     | '/demo'
     | '/paper'
     | '/api/explore'
     | '/api/health'
     | '/api/reframe'
     | '/api/topics'
+    | '/conclusion/end'
     | '/api/evidence/$evidenceId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/conclusion'
     | '/demo'
     | '/paper'
     | '/api/explore'
     | '/api/health'
     | '/api/reframe'
     | '/api/topics'
+    | '/conclusion/end'
     | '/api/evidence/$evidenceId'
   id:
     | '__root__'
     | '/'
+    | '/conclusion'
     | '/demo'
     | '/paper'
     | '/api/explore'
     | '/api/health'
     | '/api/reframe'
     | '/api/topics'
+    | '/conclusion_/end'
     | '/api/evidence/$evidenceId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConclusionRoute: typeof ConclusionRoute
   DemoRoute: typeof DemoRoute
   PaperRoute: typeof PaperRoute
   ApiExploreRoute: typeof ApiExploreRoute
   ApiHealthRoute: typeof ApiHealthRoute
   ApiReframeRoute: typeof ApiReframeRoute
   ApiTopicsRoute: typeof ApiTopicsRoute
+  ConclusionEndRoute: typeof ConclusionEndRoute
   ApiEvidenceEvidenceIdRoute: typeof ApiEvidenceEvidenceIdRoute
 }
 
@@ -141,6 +167,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conclusion': {
+      id: '/conclusion'
+      path: '/conclusion'
+      fullPath: '/conclusion'
+      preLoaderRoute: typeof ConclusionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demo': {
@@ -185,6 +218,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiTopicsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/conclusion_/end': {
+      id: '/conclusion_/end'
+      path: '/conclusion/end'
+      fullPath: '/conclusion/end'
+      preLoaderRoute: typeof ConclusionEndRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/evidence/$evidenceId': {
       id: '/api/evidence/$evidenceId'
       path: '/api/evidence/$evidenceId'
@@ -197,12 +237,14 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConclusionRoute: ConclusionRoute,
   DemoRoute: DemoRoute,
   PaperRoute: PaperRoute,
   ApiExploreRoute: ApiExploreRoute,
   ApiHealthRoute: ApiHealthRoute,
   ApiReframeRoute: ApiReframeRoute,
   ApiTopicsRoute: ApiTopicsRoute,
+  ConclusionEndRoute: ConclusionEndRoute,
   ApiEvidenceEvidenceIdRoute: ApiEvidenceEvidenceIdRoute,
 }
 export const routeTree = rootRouteImport

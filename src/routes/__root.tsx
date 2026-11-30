@@ -5,6 +5,7 @@ import {
   HeadContent,
   Outlet,
   Scripts,
+  useRouterState,
 } from '@tanstack/react-router'
 import { ScrollFan } from '@/components/civic/ScrollFan'
 import styles from '@/styles.css?url'
@@ -39,10 +40,11 @@ export const Route = createRootRoute({
 })
 
 function RootComponent() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname })
   return (
     <RootDocument>
       <Outlet />
-      <ScrollFan />
+      {!pathname.startsWith('/conclusion') && <ScrollFan />}
       <Analytics />
     </RootDocument>
   )
