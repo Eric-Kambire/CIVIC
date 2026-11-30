@@ -7,6 +7,7 @@ import { PolicyAtlas } from '@/components/civic/PolicyAtlas'
 import { ResearchFindings } from '@/components/civic/ResearchFindings'
 import { SectionLabel } from '@/components/civic/SectionLabel'
 import { TwinField } from '@/components/civic/TwinField'
+import { CivicWordmark } from '@/components/civic/CivicWordmark'
 import { CivicLaunchLink } from '@/components/civic/CivicLaunch'
 import {
   NavigationMenu,
@@ -340,10 +341,9 @@ function Home() {
             </div>
           </div>
           <footer className="mt-20 grid gap-5 border-t border-white/15 pt-6 sm:grid-cols-4 sm:items-center">
-            <CivicLaunchLink inverse className="flex items-center gap-3 text-white">
-              <span className="relative block size-4 border border-white/60"><span className="absolute -bottom-px -right-px size-2 bg-signal" /></span>
-              <span className="text-sm font-semibold">CIVIC TWIN</span>
-            </CivicLaunchLink>
+            <Link to="/" hash="top" aria-label="Civic Twin — Home" className="inline-flex w-fit items-center text-white">
+              <CivicWordmark height={25} />
+            </Link>
             <a href="/paper" className="eyebrow text-white/35 transition-colors hover:text-white sm:text-center">Read the research paper</a>
             <Link to="/conclusion" className="eyebrow text-white/35 transition-colors hover:text-white sm:text-center">View conclusion →</Link>
             <p className="eyebrow text-white/35 sm:text-right">Evidence · context · accountability</p>

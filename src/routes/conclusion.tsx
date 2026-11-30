@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
+import { CivicWordmark } from '@/components/civic/CivicWordmark'
 import { AnimatedUnderline, PresentationControls, Reveal, useDirectionalNavigation } from '@/components/presentation/ConclusionPresentation'
 
 export const Route = createFileRoute('/conclusion')({
@@ -33,7 +34,7 @@ function ProductConclusion() {
     <main className="h-dvh overflow-hidden overscroll-none bg-background text-foreground" style={motionStyle}>
       <div className="flex h-dvh w-full flex-col px-4 pb-[calc(3.5rem+env(safe-area-inset-bottom))] pt-3 sm:px-8 sm:pt-4 lg:px-12">
         <header className="flex shrink-0 items-center justify-between border-b border-border pb-2.5">
-          <Link to="/" className="text-xl font-semibold tracking-[-0.04em]">CIVIC</Link>
+          <Link to="/" aria-label="Civic Twin — Home" className="inline-flex items-center"><CivicWordmark height={25} /></Link>
           <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground">Conclusion · 01 / 02</span>
         </header>
 
