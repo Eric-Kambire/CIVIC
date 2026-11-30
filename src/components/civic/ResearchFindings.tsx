@@ -13,12 +13,37 @@ const researchLinks = [
   ['GitHub', 'https://github.com/Eric-Kambire/CIVIC'],
 ] as const
 
+// Keep the full empirical collection in researchFindings.ts; curate only the homepage.
+const featuredFindings = [
+  {
+    ...researchInsights[1]!,
+    shortTitle: 'Punctuation needs a passport',
+    title: 'Apparently, even punctuation needs a passport.',
+    finding: 'Among 16–30-word speeches, exclamations appear in 12.79% at the French Senate, 9.54% at the French Assembly and only 0.12% at UK Commons. The US Congress value rounds to zero.',
+    matters: 'Political language needs institutional context. Punctuation alone is not a universal measure of emotion.',
+  },
+  {
+    ...researchInsights[2]!,
+    shortTitle: 'Same speech, different signal',
+    title: 'Same speech. Different signal.',
+    finding: 'Native-language and English positive-framing indicators overlap by only 7.3% in the French Assembly, compared with 77.7% in US Congress. This measures indicator agreement, not translation accuracy.',
+    matters: 'Preserve the original evidence when comparing political information across languages.',
+  },
+  {
+    ...researchInsights[4]!,
+    shortTitle: 'A sudden silence',
+    title: 'Did parliament suddenly become quieter?',
+    finding: 'Detected audience reactions in the French Assembly fell from 5.98% in 2012 to 0.22% in 2014. The cause is unknown; a recording or extraction change is possible.',
+    matters: 'A change in the recorded signal is not proof of a change in political behaviour.',
+  },
+] as const
+
 export function ResearchFindings() {
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [zoomedFigure, setZoomedFigure] = useState<ResearchFigure | null>(null)
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
   const reducedMotion = useReducedMotion()
-  const selected = researchInsights[selectedIndex]
+  const selected = featuredFindings[selectedIndex]
 
   useEffect(() => {
     if (!zoomedFigure) return
@@ -35,7 +60,7 @@ export function ResearchFindings() {
   }, [zoomedFigure])
 
   const choose = (index: number, focus = false) => {
-    const nextIndex = (index + researchInsights.length) % researchInsights.length
+    const nextIndex = (index + featuredFindings.length) % featuredFindings.length
     setSelectedIndex(nextIndex)
     if (focus) window.requestAnimationFrame(() => tabRefs.current[nextIndex]?.focus())
   }
@@ -45,7 +70,7 @@ export function ResearchFindings() {
     if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = index + 1
     if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = index - 1
     if (event.key === 'Home') nextIndex = 0
-    if (event.key === 'End') nextIndex = researchInsights.length - 1
+    if (event.key === 'End') nextIndex = featuredFindings.length - 1
     if (nextIndex === null) return
     event.preventDefault()
     choose(nextIndex, true)
@@ -54,7 +79,7 @@ export function ResearchFindings() {
   return (
     <section id="research-findings" className="border-t border-border bg-card py-14 lg:py-12">
       <div className="w-full px-6">
-        <SectionLabel index="R/09">Research findings</SectionLabel>
+        <SectionLabel index="R/03">Research findings</SectionLabel>
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.75fr)] lg:items-end">
           <div>
@@ -62,7 +87,7 @@ export function ResearchFindings() {
               What parliamentary data taught us about measuring emotion.
             </h2>
             <p className="mt-4 max-w-3xl text-base leading-7 text-muted-foreground">
-              We explored 869,896 development speeches from four institutions before testing models on a separate set of 372,812 speeches. These nine observations trace the journey from measurement audit to predictive modeling and Civic Twin.
+              We explored 869,896 development speeches from four institutions before testing models on a separate set of 372,812 speeches. Three findings show why reliable civic intelligence needs context, original evidence and careful interpretation.
             </p>
           </div>
           <nav className="flex flex-wrap gap-x-5 gap-y-3 lg:justify-end" aria-label="Research documents">
@@ -84,9 +109,9 @@ export function ResearchFindings() {
           <div
             className="flex snap-x gap-px overflow-x-auto border-b border-border bg-border lg:block lg:overflow-visible lg:border-b-0 lg:border-r"
             role="tablist"
-            aria-label="Nine empirical research findings"
+            aria-label="Three featured empirical research findings"
           >
-            {researchInsights.map((insight, index) => (
+            {featuredFindings.map((insight, index) => (
               <button
                 key={insight.number}
                 ref={(node) => { tabRefs.current[index] = node }}
@@ -102,7 +127,7 @@ export function ResearchFindings() {
                   selectedIndex === index ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
                 )}
               >
-                <span className={cn('eyebrow tabular', selectedIndex === index ? 'text-signal' : 'text-muted-foreground')}>{insight.number}</span>
+                <span className={cn('eyebrow tabular', selectedIndex === index ? 'text-signal' : 'text-muted-foreground')}>{String(index + 1).padStart(2, '0')}</span>
                 <span className="text-sm font-medium tracking-tight">{insight.shortTitle}</span>
                 <span className={cn('ml-auto h-px w-4 transition-all', selectedIndex === index ? 'w-8 bg-signal' : 'bg-border group-hover:bg-foreground')} aria-hidden="true" />
               </button>
@@ -124,23 +149,18 @@ export function ResearchFindings() {
               >
                 <div className="flex min-w-0 flex-col">
                   <div className="flex items-center justify-between gap-5">
-                    <span className="eyebrow text-signal">Finding {selected.number}</span>
-                    <span className="eyebrow tabular text-muted-foreground">{selected.number}/09</span>
+                    <span className="eyebrow text-signal">Finding {String(selectedIndex + 1).padStart(2, '0')}</span>
+                    <span className="eyebrow tabular text-muted-foreground">{String(selectedIndex + 1).padStart(2, '0')}/03</span>
                   </div>
                   <h3 className="mt-4 text-3xl font-semibold leading-[1.08] tracking-[-0.035em]">{selected.title}</h3>
                   <p className="tabular mt-5 text-4xl font-semibold tracking-[-0.045em] text-signal sm:text-5xl">{selected.metric}</p>
                   <p className="mt-3 text-sm leading-6 text-muted-foreground">{selected.finding}</p>
 
-                  <dl className="mt-5 divide-y divide-border border-y border-border">
-                    <div className="py-3">
-                      <dt className="eyebrow text-muted-foreground">What we changed</dt>
-                      <dd className="mt-2 text-sm leading-6">{selected.changed}</dd>
-                    </div>
-                    <div className="py-3">
-                      <dt className="eyebrow text-muted-foreground">Why it matters</dt>
-                      <dd className="mt-2 text-sm leading-6">{selected.matters}</dd>
-                    </div>
-                  </dl>
+                  <div className="mt-5 border-y border-border py-3">
+                    <p className="eyebrow text-muted-foreground">Why it matters</p>
+                    <p className="mt-2 text-sm font-medium leading-6">{selected.matters}</p>
+                  </div>
+
 
                   <div className="mt-auto flex items-center justify-between gap-4 pt-5">
                     <button
@@ -194,7 +214,7 @@ export function ResearchFindings() {
 
         <div className="mt-5 flex flex-col justify-between gap-4 border-t border-border pt-4 sm:flex-row sm:items-center">
           <p className="max-w-3xl text-sm leading-6 text-muted-foreground">
-            These findings shaped Civic Twin: preserve source evidence, quantify measurement uncertainty, distinguish political attention from emotional framing, and distinguish proposals from verified action.
+            These findings shaped Civic Twin: preserve the evidence, understand the context and distinguish recorded signals from real-world change.
           </p>
           <a href="/demo" className="eyebrow inline-flex shrink-0 items-center gap-2 text-signal hover:text-foreground">
             Explore an issue <ChevronRight className="size-4" />
