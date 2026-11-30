@@ -5,7 +5,6 @@ import {
   ArrowLeft,
   ArrowRight,
   Building2,
-  CircleAlert,
   Check,
   Copy,
   Database,
@@ -21,8 +20,8 @@ import {
   X,
 } from 'lucide-react'
 import { ExplorationSequence } from '@/components/demo/ExplorationSequence'
+import { DemocraticGapAnalysis } from '@/components/demo/DemocraticGapAnalysis'
 import { CivicLaunchLink } from '@/components/civic/CivicLaunch'
-import { blindSpots } from '@/data/civic'
 import {
   exploreResponseSchema,
   type DemoEvidence,
@@ -678,7 +677,7 @@ function Workspace(props: WorkspaceProps) {
             </div>
           </section>
 
-          {props.role === 'government' && <DemocraticBlindSpots />}
+          {props.role === 'government' && <DemocraticGapAnalysis />}
 
           <UnavailablePanel unavailable={props.result.unavailable} />
 
@@ -784,39 +783,6 @@ function LayeredSentence({ segments, focus, delay = 0 }: { segments: Array<{ tex
       </motion.span>
     )
   })}</>
-}
-
-function DemocraticBlindSpots() {
-  const rows = [...blindSpots]
-    .map((item) => ({ ...item, gap: item.concern - item.attention }))
-    .filter((item) => item.gap > 0)
-    .sort((a, b) => b.gap - a.gap)
-    .slice(0, 5)
-  return (
-    <section className="mt-14 border-y border-border py-7" aria-labelledby="blind-spots-title">
-      <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-        <div>
-          <p className="eyebrow text-government">Government workspace · illustrative</p>
-          <h2 id="blind-spots-title" className="mt-3 text-3xl font-semibold tracking-tight">Democratic Blind Spots</h2>
-          <p className="mt-2 text-sm text-muted-foreground">Underrepresented societal challenges, flagged for investigation.</p>
-        </div>
-        <span className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground"><FlaskConical className="size-3.5 text-signal" /> Synthetic comparison</span>
-      </div>
-      <div className="mt-7 divide-y divide-border border-y border-border">
-        {rows.map((item, index) => (
-          <motion.div key={item.issue} className="grid gap-4 py-5 sm:grid-cols-[190px_minmax(0,1fr)_150px] sm:items-center" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.08 }}>
-            <div><p className="text-sm font-semibold">{item.issue}</p><p className="mt-1 font-mono text-[9px] uppercase tracking-[0.1em] text-muted-foreground">Flag for investigation</p></div>
-            <div className="relative h-7 bg-grid/70">
-              <motion.span className="absolute inset-y-0 left-0 bg-signal/30" initial={{ width: 0 }} animate={{ width: `${item.concern}%` }} transition={{ delay: 0.2 + index * 0.08, duration: 0.8 }} />
-              <motion.span className="absolute inset-y-0 left-0 bg-foreground" initial={{ width: 0 }} animate={{ width: `${item.attention}%` }} transition={{ delay: 0.35 + index * 0.08, duration: 0.8 }} />
-            </div>
-            <div className="flex justify-between gap-3 font-mono text-[9px] uppercase tracking-[0.08em] text-muted-foreground sm:block sm:text-right"><span>Concern {item.concern}</span><span className="sm:ml-3">Attention {item.attention}</span></div>
-          </motion.div>
-        ))}
-      </div>
-      <div className="mt-5 flex items-start gap-3 text-xs leading-5 text-muted-foreground"><CircleAlert className="mt-0.5 size-4 shrink-0 text-signal" /><p>Illustrative values only. A real flag requires representative public-concern data, complete institutional coverage and aligned time periods; it is never a judgment of government intent.</p></div>
-    </section>
-  )
 }
 
 function EvidenceDrawer({ evidence, onClose }: { evidence: DemoEvidence | null; onClose: () => void }) {
