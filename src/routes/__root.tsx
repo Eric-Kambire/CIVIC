@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import {
   createRootRoute,
   HeadContent,
@@ -42,6 +43,7 @@ function RootComponent() {
     <RootDocument>
       <Outlet />
       <ScrollFan />
+      <Analytics />
     </RootDocument>
   )
 }
