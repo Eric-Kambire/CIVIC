@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
-import { ArrowLeft, Expand, Grid2X2, Minimize2, Pause, Play, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Expand, Grid2X2, Minimize2, Pause, Play, X } from 'lucide-react'
 
 export function AnimatedUnderline({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
   return (
@@ -43,11 +43,15 @@ export function PresentationControls({
   onPausedChange,
   backHref = '/conclusion',
   backLabel = 'Back to conclusion',
+  nextHref,
+  nextLabel = 'Final page',
 }: {
   paused: boolean
   onPausedChange: (paused: boolean) => void
   backHref?: '/conclusion' | '/'
   backLabel?: string
+  nextHref?: '/conclusion/end'
+  nextLabel?: string
 }) {
   const [overviewOpen, setOverviewOpen] = useState(false)
   const [fullscreen, setFullscreen] = useState(false)
@@ -96,7 +100,12 @@ export function PresentationControls({
         <button type="button" onClick={() => void toggleFullscreen()} className="flex h-full items-center gap-2 border-r border-border px-3 font-mono text-[9px] uppercase tracking-[0.1em] hover:bg-background sm:px-4">
           {fullscreen ? <Minimize2 className="size-3.5" /> : <Expand className="size-3.5" />} <span className="hidden sm:inline">{fullscreen ? 'Exit fullscreen' : 'Fullscreen'}</span>
         </button>
-        <span className="ml-auto hidden font-mono text-[9px] uppercase tracking-[0.1em] text-muted-foreground md:block">← previous · next →</span>
+        <span className={`${nextHref ? 'hidden' : 'ml-auto hidden md:block'} font-mono text-[9px] uppercase tracking-[0.1em] text-muted-foreground`}>← previous · next →</span>
+        {nextHref && (
+          <Link to={nextHref} className="ml-auto flex h-full items-center gap-3 bg-foreground px-4 font-mono text-[9px] uppercase tracking-[0.1em] text-primary-foreground transition-colors hover:bg-signal sm:px-6">
+            {nextLabel} <ArrowRight className="size-3.5" />
+          </Link>
+        )}
       </div>
     </footer>
   )

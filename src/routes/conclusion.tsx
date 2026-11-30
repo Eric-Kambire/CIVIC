@@ -1,6 +1,5 @@
 import { useState, type CSSProperties } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowRight } from 'lucide-react'
 import { AnimatedUnderline, PresentationControls, Reveal, useDirectionalNavigation } from '@/components/presentation/ConclusionPresentation'
 
 export const Route = createFileRoute('/conclusion')({
@@ -40,12 +39,8 @@ function ProductConclusion() {
 
         <section className="flex min-h-0 flex-1 flex-col justify-center py-2.5 sm:py-3">
           <Reveal>
-            <div className="grid gap-2 border-b border-border pb-3 sm:grid-cols-[1fr_0.72fr] sm:items-end sm:gap-5">
-              <div>
-                <p className="eyebrow text-signal">Civic Twin · Product conclusion</p>
-                <h1 className="mt-2 max-w-3xl text-[clamp(2rem,6.2vh,4.25rem)] font-semibold leading-[0.94] tracking-[-0.055em]">Public information, made <AnimatedUnderline>legible</AnimatedUnderline>.</h1>
-              </div>
-              <p className="max-w-xl text-[clamp(0.72rem,1.7vh,1rem)] leading-[1.45] text-muted-foreground sm:pb-0.5">Civic Twin separates signal from noise, aligns evidence across time and makes every interpretation inspectable.</p>
+            <div className="border-b border-border pb-3">
+              <h1 className="max-w-4xl text-[clamp(2rem,6.2vh,4.25rem)] font-semibold leading-[0.94] tracking-[-0.055em]">In short, what <AnimatedUnderline>we did</AnimatedUnderline>.</h1>
             </div>
           </Reveal>
 
@@ -76,7 +71,6 @@ function ProductConclusion() {
           <Reveal delay={0.3} className="mt-3 sm:mt-4">
             <div className="flex items-end justify-between gap-5">
               <p className="eyebrow text-muted-foreground">What the product makes possible</p>
-              <Link to="/conclusion/end" className="group hidden items-center gap-5 text-xs font-semibold sm:flex">End presentation <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></Link>
             </div>
               <div className="mt-1.5 grid grid-cols-3 gap-px bg-border sm:mt-2">
                 {capabilities.map(([number, title, body]) => (
@@ -90,7 +84,7 @@ function ProductConclusion() {
           </Reveal>
         </section>
       </div>
-      <PresentationControls paused={paused} onPausedChange={setPaused} backHref="/" backLabel="Back to research" />
+      <PresentationControls paused={paused} onPausedChange={setPaused} backHref="/" backLabel="Back to research" nextHref="/conclusion/end" nextLabel="Final page" />
     </main>
   )
 }
