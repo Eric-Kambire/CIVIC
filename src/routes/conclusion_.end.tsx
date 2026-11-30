@@ -36,7 +36,11 @@ function BeyondLeaderboard() {
             <Reveal delay={0.28}><p>We also realized that AI could potentially do our job better by simply annotating data or reverse-engineering the leaderboard with three submissions.</p></Reveal>
             <Reveal delay={0.46}><p className="border-l border-signal pl-3 text-[clamp(0.85rem,2.3vh,1.8rem)] font-semibold leading-[1.12] tracking-[-0.03em] sm:pl-5">But we decided to <AnimatedUnderline delay={0.3}>understand the problem</AnimatedUnderline>, rather than simply optimize the score.</p></Reveal>
             <Reveal delay={0.68}><p className="font-semibold">Dear fellow competitors,</p></Reveal>
-            <Reveal delay={0.84}><p>No matter what you do today, remember that in one or two years, anyone in the world with a <AnimatedUnderline delay={0.65}>$20 AI subscription</AnimatedUnderline> may be able to do the same thing.</p></Reveal>
+            <Reveal delay={0.84}>
+              <p className="border-l border-signal pl-3 text-[clamp(0.85rem,2.3vh,1.8rem)] font-semibold leading-[1.12] tracking-[-0.03em] sm:pl-5">
+                No matter what you do today, remember that in two to five years at most, anyone in the world with a <span className="text-signal"><AnimatedUnderline delay={0.65}>$20 AI subscription</AnimatedUnderline></span> may be able to do the same thing.
+              </p>
+            </Reveal>
           </div>
 
           <Reveal delay={1.15} className="mt-[clamp(0.5rem,1.5vh,1.25rem)] border-y border-border py-[clamp(0.45rem,1.25vh,1rem)]">
