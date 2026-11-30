@@ -7,9 +7,9 @@ Eric Kambiré · Eric Xu · Vittoria Hu · Serge Duriez · Xiao Zhou
 
 ![Démarche scientifique du projet](public/assets/diagrams/research_pipeline.svg)
 
-Notre point de départ était assez simple : peut-on estimer la valence et l'activation émotionnelle d'un discours politique sans disposer des annotations de la compétition ? La difficulté s'est révélée moins algorithmique que statistique. Un discours de douze mots au Sénat ne présente pas les mêmes caractéristiques qu'une intervention de plusieurs minutes à la Chambre des communes. Une formule de procédure peut contenir un mot fortement chargé sans que le locuteur exprime cette émotion. Et un même discours, mesuré dans sa langue originale ou en anglais, ne produit pas toujours les mêmes signaux rhétoriques.
+Notre point de départ était assez simple : peut-on estimer la valence et l'activation émotionnelle d'un discours politique à partir d'indices linguistiques et contextuels fiables ? La difficulté s'est révélée moins algorithmique que statistique. Un discours de douze mots au Sénat ne présente pas les mêmes caractéristiques qu'une intervention de plusieurs minutes à la Chambre des communes. Une formule de procédure peut contenir un mot fortement chargé sans que le locuteur exprime cette émotion. Et un même discours, mesuré dans sa langue originale ou en anglais, ne produit pas toujours les mêmes signaux rhétoriques.
 
-Nous avons donc commencé par comprendre comment les variables étaient construites, ce qu'elles mesuraient réellement et ce qui pouvait biaiser nos estimations. Cette démarche nous a conduits des premières baselines lexicales aux modèles multi-vues et aux architectures contextuelles HACE. Nous avons conservé les résultats négatifs : certains modèles ont mieux appris la structure des données, sans pour autant mieux discriminer les expressions affectives.
+Nous avons donc commencé par comprendre comment les variables étaient construites, ce qu'elles mesuraient réellement et ce qui pouvait biaiser nos estimations. Cette démarche nous a conduits des premières baselines lexicales aux modèles multi-vues et aux architectures contextuelles HACE, puis à un estimateur d'arousal calibré chambre par chambre. Nous avons conservé les résultats négatifs : certains modèles ont mieux appris la structure des données, sans pour autant mieux discriminer les expressions affectives. Les protocoles sans labels, les calibrations utilisant des labels fournis et les scores officiels sont distingués explicitement.
 
 Ce README retrace nos expériences dans l'ordre logique de la recherche. Les graphiques proviennent des exports des analyses ; les schémas d'architecture ont été redessinés à partir du code. Les résultats officiels, les benchmarks externes et les mesures de reconstruction sont séparés tout au long du document.
 
@@ -36,7 +36,7 @@ Ce README retrace nos expériences dans l'ordre logique de la recherche. Les gra
 
 Le challenge porte sur l'émotionalité de discours parlementaires. Pour chaque texte, nous devons produire deux estimations dans l'intervalle [0, 1] : la **valence** (polarité affective, du désagréable à l'agréable) et l'**arousal** (niveau d'activation). Ces grandeurs ne sont pas équivalentes. Une condamnation virulente et un éloge enthousiaste peuvent tous deux correspondre à une forte activation. Une expression négative peut au contraire être formulée sur un ton très calme.
 
-La cible officielle n'est pas disponible dans les données locales de développement. La présence d'une moyenne NRC VAD n'en fait pas un label de compétition. Nous avons traité les mesures fournies comme des observations imparfaites, susceptibles de contenir du bruit et des effets de domaine. L'objectif est d'estimer une grandeur latente dont le mécanisme exact de construction nous est inconnu.
+L'accès aux cibles n'a pas été uniforme au cours du projet. Les premières explorations n'utilisaient pas de labels officiels et la présence d'une moyenne NRC VAD ne constituait pas un label de compétition. Des expériences ultérieures ont toutefois utilisé des labels fournis : le rapport Arousal sélectionne des variables et leurs signes sur les cibles disponibles, et la méthode Valence utilise 505 labels pour la calibration. La conformité exacte de ces usages aux règles autorisées doit être confirmée avant toute revendication. Dans tous les cas, les mesures fournies restent des observations imparfaites, susceptibles de contenir du bruit et des effets de domaine.
 
 ### Pourquoi le CCC change la manière de travailler
 
@@ -46,7 +46,7 @@ $$\rho_c(y,\hat y)=\frac{2\operatorname{Cov}(y,\hat y)}{\sigma_y^2+\sigma_{\hat 
 
 Le facteur $C_b$ pénalise les différences de moyenne et de dispersion. Un modèle peut bien ordonner les discours mais produire une amplitude trop faible, et obtenir un mauvais CCC. À l'inverse, rendre la distribution plus large ne suffit pas à améliorer la corrélation avec une cible inconnue.
 
-Nous avons donc suivi la corrélation, la concordance, les moments et les distributions, selon la nature du jeu de référence. Une AUC sur des exemples linguistiques ne peut pas être substituée au CCC officiel. Nous n'avons pas utilisé les cibles cachées pour ajuster les modèles. La calibration sans labels reste une hypothèse de moments, pas une identification de la distribution réelle.
+Nous avons donc suivi la corrélation, la concordance, les moments et les distributions, selon la nature du jeu de référence. Une AUC sur des exemples linguistiques ne peut pas être substituée au CCC officiel. Les branches non annotées n'utilisent pas les cibles cachées ; les estimateurs ultérieurs utilisant des labels fournis sont signalés comme tels. Une calibration sans labels reste une hypothèse de moments, pas une identification de la distribution réelle.
 
 ## 2. Audit du corpus
 
@@ -368,7 +368,7 @@ Le poids est construit à partir du nombre de hits et du diagnostic de bruit par
 
 ### 9.3. État d'exécution
 
-Le [test HACE](evidence/Group29_HACE_Test.txt) documente une exécution CPU sur 2 000 lignes réelles de développement et 400 lignes distinctes d'inférence, avec une epoch par phase. Le rechargement du checkpoint donne des prédictions identiques et le CSV respecte les contraintes. Le run complet par défaut (869 896 / 372 812) n'est pas documenté par ce test. Aucun CCC officiel HACE n'a été fourni.
+Le [test HACE](evidence/Group29_HACE_Test.txt) documente une exécution CPU sur 2 000 lignes réelles de développement et 400 lignes distinctes d'inférence, avec une epoch par phase. Le rechargement du checkpoint donne des prédictions identiques et le CSV respecte les contraintes. Le run complet par défaut (869 896 / 372 812) n'est pas documenté par ce test. Les résultats communiqués ensuite pour HACE sont **0,45 en valence** et **0,14 en arousal** ; ils restent distincts de l'estimateur d'arousal chambre par chambre.
 
 ## 10. HACE-Deep
 
@@ -406,10 +406,11 @@ Le [rapport d'exécution HACE-Deep](evidence/Group29_HACE_DEEP_Test.txt) indique
 | Candidat antérieur | 0,35 | 0,31 | Historique communiqué ; fichier à confirmer |
 | Semantic Adaptive | 0,23 | 0,17 | Historique communiqué |
 | FullCorpus | 0,40 | 0,17 | Historique communiqué |
-| HACE | — | — | Pas de résultat officiel fourni |
-| HACE-Deep | — | — | Pas de résultat officiel fourni |
+| HACE | **0,45** | **0,14** | Résultats communiqués par l'équipe |
+| Estimateur chambre par chambre | — | **0,35** | Score Arousal officiel ; CCC interne 0,51, textes uniques 0,46 à K=30 |
+| HACE-Deep | — | — | Score officiel non confirmé ; audit proxy interne uniquement |
 
-Les meilleurs scores indépendants (0,40 et 0,31) ne constituent pas une nouvelle soumission officielle. La préservation d'un bon candidat d'arousal nécessiterait d'identifier son fichier exact et son pipeline d'inférence. Le README ne suppose pas que cette fusion ait été réalisée.
+Les valeurs HACE 0,45/0,14 et l'arousal 0,35 proviennent de soumissions distinctes : elles ne constituent pas un résultat combiné vérifié. L'estimateur d'arousal sélectionne 30 variables signées par chambre à partir de labels fournis ; cet usage doit être confronté aux règles de la compétition. Le rapport mentionne 12 émotions tandis que sa figure de coefficients en affiche 11 : aucun vecteur complet exact n'est revendiqué avant réconciliation. Voir le [rapport Arousal](public/research/arousal-report.pdf), l'[article scientifique](public/research/civic-twin-scientific-paper.pdf) et le [White Book](public/research/civic-twin-white-book.pdf).
 
 ### 11.2. Ne pas mélanger les expériences
 

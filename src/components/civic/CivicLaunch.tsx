@@ -1,5 +1,6 @@
-import { useEffect, useState, type MouseEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useState, type MouseEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import { useNavigate } from '@tanstack/react-router'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { CivicWordmark } from '@/components/civic/CivicWordmark'
 import { cn } from '@/lib/utils'
@@ -21,22 +22,32 @@ export function CivicLaunchLink({
 }) {
   const [launching, setLaunching] = useState(false)
   const reducedMotion = useReducedMotion()
+  const navigate = useNavigate()
+
+  const enterDemo = useCallback(() => {
+    void navigate({ to: '/demo', replace: true }).catch(() => {
+      window.location.replace('/demo')
+    })
+    window.setTimeout(() => {
+      if (window.location.pathname !== '/demo') window.location.replace('/demo')
+    }, 700)
+  }, [navigate])
 
   useEffect(() => {
     if (!launching) return
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    const timer = window.setTimeout(() => window.location.assign('/demo'), 6_800)
+    const timer = window.setTimeout(enterDemo, 6_650)
     return () => {
       window.clearTimeout(timer)
       document.body.style.overflow = previousOverflow
     }
-  }, [launching])
+  }, [enterDemo, launching])
 
   const launch = (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault()
     if (reducedMotion) {
-      window.location.assign('/demo')
+      enterDemo()
       return
     }
     setLaunching(true)
@@ -124,6 +135,16 @@ function CivicLaunchScreen({ inverse }: { inverse: boolean }) {
             </motion.p>
           ))}
         </div>
+
+        <motion.a
+          href="/demo"
+          className="eyebrow mt-7 border-b border-current/25 pb-1 text-muted-foreground transition-colors hover:border-signal hover:text-signal"
+          initial={{ opacity: 0, y: 5 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 5.8, duration: 0.45 }}
+        >
+          Enter workspace →
+        </motion.a>
       </div>
 
       <div className="h-1 bg-current/10"><motion.div className="h-full origin-left bg-signal" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 6.65, ease: 'linear' }} /></div>

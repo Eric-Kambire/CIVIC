@@ -4,6 +4,7 @@ import { BlindSpotsChart, TrendChart } from '@/components/civic/CivicCharts'
 import { FigureNote } from '@/components/civic/FigureNote'
 import { PerspectiveExplorer } from '@/components/civic/PerspectiveExplorer'
 import { PolicyAtlas } from '@/components/civic/PolicyAtlas'
+import { ResearchFindings } from '@/components/civic/ResearchFindings'
 import { SectionLabel } from '@/components/civic/SectionLabel'
 import { TwinField } from '@/components/civic/TwinField'
 import { CivicLaunchLink } from '@/components/civic/CivicLaunch'
@@ -92,6 +93,7 @@ function Home() {
           <NavigationMenu className="hidden md:flex" aria-label="Main navigation">
             <NavigationMenuList>
               {[
+                ['Research', '#research-findings'],
                 ['Perspectives', '#perspectives'],
                 ['Blind spots', '#blind-spots'],
                 ['Atlas', '#atlas'],
@@ -135,8 +137,8 @@ function Home() {
                 <CivicLaunchLink className="group inline-flex h-11 items-center gap-6 rounded-sm bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-signal">
                   Launch Civic Twin <Arrow />
                 </CivicLaunchLink>
-                <a href="#blind-spots" className="eyebrow border-b border-border pb-1 text-muted-foreground transition-colors hover:border-foreground hover:text-foreground">
-                  Inspect the signals
+                <a href="#research-findings" className="eyebrow border-b border-border pb-1 text-muted-foreground transition-colors hover:border-foreground hover:text-foreground">
+                  Explore the findings
                 </a>
               </div>
             </div>
@@ -159,6 +161,8 @@ function Home() {
           </div>
         </div>
       </section>
+
+      <ResearchFindings />
 
       <section id="perspectives" className="scroll-mt-16 bg-card py-20">
         <div className="w-full px-6">
