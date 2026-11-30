@@ -294,8 +294,9 @@ function DemoHeader({ result, historyCount, onHistory }: { result: ExploreRespon
         </div>
         <div className="flex items-center gap-4">
           {result && <span className="hidden font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground md:block">Data / {result.data_version}</span>}
-          <button type="button" onClick={onHistory} className="eyebrow flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"><HistoryIcon className="size-3.5" /> History <span className="tabular text-foreground">{historyCount}</span></button>
-          <Link to="/" className="eyebrow flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"><ArrowLeft className="size-3.5" /> Back to research</Link>
+          <button type="button" onClick={onHistory} className="eyebrow flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"><HistoryIcon className="size-3.5" /> <span className="hidden sm:inline">History</span> <span className="tabular text-foreground">{historyCount}</span></button>
+          <Link to="/conclusion" className="eyebrow flex items-center gap-2 border-b border-foreground pb-1 text-foreground transition-colors hover:border-signal hover:text-signal">Conclusion <ArrowRight className="size-3.5" /></Link>
+          <Link to="/" aria-label="Back to research" className="eyebrow flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"><ArrowLeft className="size-3.5" /> <span className="hidden md:inline">Back to research</span></Link>
         </div>
       </div>
     </header>

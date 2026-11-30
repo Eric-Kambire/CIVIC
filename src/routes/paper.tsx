@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowLeft, ArrowUpRight, FileText } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, FileText } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import rehypeKatex from 'rehype-katex'
 import rehypeSlug from 'rehype-slug'
@@ -44,6 +44,9 @@ function PaperPage() {
           <div className="flex items-center gap-5">
             <Link to="/" className="eyebrow flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground">
               <ArrowLeft className="size-3.5" /> <span className="hidden sm:inline">Research site</span>
+            </Link>
+            <Link to="/conclusion" className="eyebrow flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground">
+              <span className="hidden min-[480px]:inline">Conclusion</span> <ArrowRight className="size-3.5" />
             </Link>
             <CivicLaunchLink className="eyebrow flex items-center gap-2 border-b border-foreground pb-1 text-foreground transition-colors hover:border-signal hover:text-signal">
               Launch demo <ArrowUpRight className="size-3.5" />

@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { useEffect } from 'react'
 import { BlindSpotsChart, TrendChart } from '@/components/civic/CivicCharts'
 import { FigureNote } from '@/components/civic/FigureNote'
@@ -111,6 +111,9 @@ function Home() {
             <a href="/paper" className="eyebrow hidden text-muted-foreground transition-colors hover:text-foreground min-[460px]:inline-flex">
               Paper
             </a>
+            <Link to="/conclusion" className="eyebrow text-muted-foreground transition-colors hover:text-foreground">
+              Conclusion
+            </Link>
             <CivicLaunchLink className="eyebrow group flex items-center gap-2 border-b border-foreground pb-1 text-foreground transition-colors hover:border-signal hover:text-signal">
               Launch demo <Arrow />
             </CivicLaunchLink>
@@ -336,12 +339,13 @@ function Home() {
               <p className="mt-4 font-mono text-[9px] uppercase leading-4 tracking-[0.12em] text-white/35">Concept enquiry only<br />No implied partnership</p>
             </div>
           </div>
-          <footer className="mt-20 grid gap-5 border-t border-white/15 pt-6 sm:grid-cols-3 sm:items-center">
+          <footer className="mt-20 grid gap-5 border-t border-white/15 pt-6 sm:grid-cols-4 sm:items-center">
             <CivicLaunchLink inverse className="flex items-center gap-3 text-white">
               <span className="relative block size-4 border border-white/60"><span className="absolute -bottom-px -right-px size-2 bg-signal" /></span>
               <span className="text-sm font-semibold">CIVIC TWIN</span>
             </CivicLaunchLink>
             <a href="/paper" className="eyebrow text-white/35 transition-colors hover:text-white sm:text-center">Read the research paper</a>
+            <Link to="/conclusion" className="eyebrow text-white/35 transition-colors hover:text-white sm:text-center">View conclusion →</Link>
             <p className="eyebrow text-white/35 sm:text-right">Evidence · context · accountability</p>
           </footer>
         </div>
