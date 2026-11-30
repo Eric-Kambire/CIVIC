@@ -626,6 +626,8 @@ type WorkspaceProps = {
 
 function Workspace(props: WorkspaceProps) {
   const meta = roleMeta[props.role]
+  const [drawerOpen, setDrawerOpen] = useState(true)
+  const selectEvidence = (evidence: DemoEvidence | null) => { props.setSelectedEvidence(evidence); setDrawerOpen(true) }
   return (
     <div>
       <div className="border-b border-border bg-card px-5 py-5 sm:px-7">
@@ -638,14 +640,14 @@ function Workspace(props: WorkspaceProps) {
             </div>
             <p className="mt-2 truncate text-lg font-semibold tracking-tight">{props.result.query}</p>
           </div>
-          <RoleTabs role={props.role} onChange={props.switchRole} compact />
+          <div className="flex flex-wrap items-center gap-3"><RoleTabs role={props.role} onChange={props.switchRole} compact />{!drawerOpen && <button type="button" onClick={() => setDrawerOpen(true)} className="flex items-center gap-2 border border-border px-3 py-2 text-xs font-medium" aria-label="Open evidence drawer"><FileText className="size-4" /> Evidence</button>}</div>
         </div>
       </div>
 
       {props.error && <div className="border-b border-destructive/30 bg-destructive/5 px-5 py-3 text-sm text-destructive sm:px-7" role="alert">{props.error}</div>}
       {props.loading && <div className="border-b border-border px-5 py-3 sm:px-7" aria-live="polite"><span className="eyebrow flex items-center gap-2 text-muted-foreground"><LoaderCircle className="size-3.5 animate-spin" /> Updating evidence view</span></div>}
 
-      <div className="grid min-h-[calc(100svh-8rem)] xl:grid-cols-[270px_minmax(0,1fr)_340px]">
+      <div className={`grid min-h-[calc(100svh-8rem)] ${drawerOpen ? 'xl:grid-cols-[270px_minmax(0,1fr)_340px]' : 'xl:grid-cols-[270px_minmax(0,1fr)]'}`}>
         <aside className="border-b border-border bg-background px-5 py-7 sm:px-7 xl:border-b-0 xl:border-r">
           <div className="xl:sticky xl:top-24">
             <div className="flex items-center justify-between">
@@ -705,7 +707,7 @@ function Workspace(props: WorkspaceProps) {
             {props.result.evidence.length ? (
               <div className="mt-6 divide-y divide-border border-y border-border">
                 {props.result.evidence.map((evidence) => (
-                  <button key={evidence.id} type="button" onClick={() => props.setSelectedEvidence(evidence)} className="group grid w-full gap-4 py-6 text-left sm:grid-cols-[78px_1fr_auto]">
+                  <button key={evidence.id} type="button" onClick={() => selectEvidence(evidence)} className="group grid w-full gap-4 py-6 text-left sm:grid-cols-[78px_1fr_auto]">
                     <div><span className="eyebrow text-signal">#{String(evidence.retrieval.rank).padStart(2, '0')}</span><p className="mt-2 font-mono text-[10px] text-muted-foreground">{evidence.date}</p></div>
                     <div><p className="text-sm font-semibold">{evidence.source}</p><p className="mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground">{evidence.excerpt}{evidence.excerpt_truncated ? '…' : ''}</p></div>
                     <ArrowRight className="mt-1 size-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-foreground" />
@@ -735,7 +737,7 @@ function Workspace(props: WorkspaceProps) {
           </section>
         </section>
 
-        <EvidenceDrawer evidence={props.selectedEvidence} onClose={() => props.setSelectedEvidence(null)} />
+        {drawerOpen && <EvidenceDrawer evidence={props.selectedEvidence} onClose={() => setDrawerOpen(false)} />}
       </div>
     </div>
   )
@@ -812,7 +814,7 @@ function EvidenceDrawer({ evidence, onClose }: { evidence: DemoEvidence | null; 
       <div className="xl:sticky xl:top-24">
         <div className="flex items-center justify-between gap-4">
           <p className="eyebrow text-muted-foreground">Evidence drawer</p>
-          {evidence && <button type="button" onClick={onClose} aria-label="Close evidence record" className="text-muted-foreground hover:text-foreground"><X className="size-4" /></button>}
+          <button type="button" onClick={onClose} aria-label="Retract evidence drawer" className="text-muted-foreground hover:text-foreground"><X className="size-4" /></button>
         </div>
         {evidence ? (
           <div className="mt-7">
