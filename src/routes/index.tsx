@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { useEffect } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { BlindSpotsChart, TrendChart } from '@/components/civic/CivicCharts'
 import { FigureNote } from '@/components/civic/FigureNote'
 import { PerspectiveExplorer } from '@/components/civic/PerspectiveExplorer'
@@ -31,18 +31,38 @@ function Arrow() {
 }
 
 const openingLines = [
-  "Ahead of the 2027 elections, parliamentary speeches are one of the main records of how public issues are debated.",
+  "Hi, we're Team 29 from Hi!ckathon 7…",
+  "Ahead of the 2027 elections,",
+  "parliamentary speeches are one of the main records of how public issues are debated.",
   "Emotional framing shapes how those issues are discussed.",
   "So our question was: can we measure that emotion reliably?",
   "And can we follow how citizens' concerns become debates, proposals, and real decisions?",
+  "One public debate. Three ways to see it.",
 ]
+const openingDurations = [3500, 2500, 6500, 4500, 4500, 6500]
 
 function OpeningSpeech() {
   const reduced = useReducedMotion()
-  return <div className="space-y-[clamp(0.35rem,1.3vh,0.9rem)]">
-    <motion.p initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .6 }} className="text-[clamp(1.05rem,2.5vh,1.65rem)] font-semibold leading-tight tracking-tight">Hi, we're Team 29 from Hi!ckathon 7…</motion.p>
-    <div className="max-w-2xl space-y-[clamp(0.25rem,0.9vh,0.6rem)] text-[clamp(0.88rem,1.95vh,1.2rem)] leading-[1.4] text-muted-foreground">
-      {openingLines.map((line,i)=><motion.p key={line} initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduced ? 0 : .65, delay: reduced ? 0 : 1.1+i*1.35 }} className={i>=2?'font-medium text-foreground':''}>{line}</motion.p>)}
+  const [step, setStep] = useState(0)
+  useEffect(() => {
+    if (reduced) { setStep(openingLines.length - 1); return }
+    if (step >= openingLines.length - 1) return
+    const timer = window.setTimeout(() => setStep(i => i + 1), openingDurations[step])
+    return () => window.clearTimeout(timer)
+  }, [step, reduced])
+  const final = step === openingLines.length - 1
+  const headingClass = "text-[clamp(1.7rem,4.1vw,3.8rem)] font-semibold leading-[1.07] tracking-[-0.045em]"
+  return <div className="relative grid max-w-[760px] items-center">
+    {/* Invisible sizing copies reserve the same space for every frame. */}
+    <div aria-hidden="true" className={'invisible grid select-none ' + headingClass}>
+      {openingLines.map(line => <span key={line} className="col-start-1 row-start-1">{line}</span>)}
+    </div>
+    <div className={'absolute inset-0 flex items-center ' + headingClass}>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.h1 key={step} initial={reduced ? false : { opacity: 0, y: 9 }} animate={{ opacity: 1, y: 0 }} exit={reduced ? undefined : { opacity: 0, y: -9 }} transition={{ duration: reduced ? 0 : .35, ease: 'easeInOut' }}>
+          {final ? <>One public debate. <span className="text-signal">Three ways to see it.</span></> : openingLines[step]}
+        </motion.h1>
+      </AnimatePresence>
     </div>
   </div>
 }
@@ -150,9 +170,6 @@ function Home() {
                 Democratic intelligence / alpha 01
               </div>
               <OpeningSpeech />
-              <h1 className="mt-[clamp(0.5rem,1.4vh,1rem)] max-w-[760px] text-[clamp(1.5rem,4vh,3rem)] font-semibold leading-[1.02] tracking-[-0.055em]">
-                One public debate. <span className="text-signal">Three ways to see it.</span>
-              </h1>
               <div className="fade-up fade-up-delay-2 mt-4 flex flex-wrap items-center gap-4">
                 <CivicLaunchLink className="group inline-flex h-11 items-center gap-6 rounded-sm bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-signal">
                   Launch Civic Twin <Arrow />
