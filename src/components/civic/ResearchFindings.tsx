@@ -16,25 +16,27 @@ const researchLinks = [
 // Keep the full empirical collection in researchFindings.ts; curate only the homepage.
 const featuredFindings = [
   {
-    ...researchInsights[1]!,
-    shortTitle: 'Punctuation needs a passport',
-    title: 'Apparently, even punctuation needs a passport.',
-    finding: 'Among 16–30-word speeches, exclamations appear in 12.79% at the French Senate, 9.54% at the French Assembly and only 0.12% at UK Commons. The US Congress value rounds to zero.',
-    matters: 'Political language needs institutional context. Punctuation alone is not a universal measure of emotion.',
+    ...researchInsights[0]!,
+    shortTitle: 'Short speeches',
+    title: 'Some speeches barely have time to say hello.',
+    metric: '≤ 15 words',
+    finding: 'Half of the speeches in each French chamber are 15 words or fewer. Many are procedural formulas.',
+    matters: 'A short intervention is not necessarily a meaningful emotional signal.',
   },
   {
     ...researchInsights[2]!,
     shortTitle: 'Same speech, different signal',
     title: 'Same speech. Different signal.',
-    finding: 'Native-language and English positive-framing indicators overlap by only 7.3% in the French Assembly, compared with 77.7% in US Congress. This measures indicator agreement, not translation accuracy.',
-    matters: 'Preserve the original evidence when comparing political information across languages.',
+    metric: '7.3%',
+    finding: 'Positive-framing indicators in the original language and English overlap by about 7% in the French National Assembly.',
+    matters: 'Indicator agreement is not translation accuracy. Preserve the original evidence.',
   },
   {
     ...researchInsights[4]!,
     shortTitle: 'A sudden silence',
     title: 'Did parliament suddenly become quieter?',
-    finding: 'Detected audience reactions in the French Assembly fell from 5.98% in 2012 to 0.22% in 2014. The cause is unknown; a recording or extraction change is possible.',
-    matters: 'A change in the recorded signal is not proof of a change in political behaviour.',
+    finding: 'Detected audience reactions in the French National Assembly fell from about 6% in 2012 to 0.22% in 2014.',
+    matters: 'A change in the recorded signal does not prove that behaviour changed.',
   },
 ] as const
 
@@ -87,7 +89,7 @@ export function ResearchFindings() {
               What parliamentary data taught us about measuring emotion.
             </h2>
             <p className="mt-2 max-w-3xl text-sm leading-5 text-muted-foreground">
-              869,896 development speeches · 372,812 test speeches · Four institutions. Three findings shaped our approach.
+              1.2 million speeches · French National Assembly · French Senate · UK House of Commons · US Congress
             </p>
           </div>
           <nav className="flex flex-wrap gap-x-3 gap-y-2 lg:justify-end" aria-label="Research documents">
@@ -157,7 +159,7 @@ export function ResearchFindings() {
                   <p className="mt-2 text-[clamp(0.78rem,1.8vh,0.95rem)] leading-[1.4] text-muted-foreground">{selected.finding}</p>
 
                   <div className="mt-3 border-y border-border py-2">
-                    <p className="eyebrow text-muted-foreground">Why it matters</p>
+                    
                     <p className="mt-1 text-[clamp(0.78rem,1.8vh,0.95rem)] font-medium leading-[1.4]">{selected.matters}</p>
                   </div>
 
@@ -202,7 +204,7 @@ export function ResearchFindings() {
                         </span>
                       </button>
                       <figcaption className="mt-2 shrink-0 font-mono text-[9px] leading-3 tracking-[0.04em] text-muted-foreground">
-                        ※ {figure.caption}
+                        ※ {figure.caption.split(". ")[0]}.
                       </figcaption>
                     </figure>
                   ))}
@@ -214,7 +216,7 @@ export function ResearchFindings() {
 
         <div className="mt-2 flex shrink-0 flex-col justify-between gap-2 border-t border-border pt-2 sm:flex-row sm:items-center">
           <p className="max-w-3xl text-xs leading-4 text-muted-foreground">
-            These findings shaped Civic Twin: preserve the evidence, understand the context and distinguish recorded signals from real-world change.
+            Valence: how positive a speech is. Arousal: how intense it is.
           </p>
           <a href="/demo" className="eyebrow inline-flex shrink-0 items-center gap-2 text-signal hover:text-foreground">
             Explore an issue <ChevronRight className="size-4" />

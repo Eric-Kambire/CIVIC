@@ -31,38 +31,48 @@ function Arrow() {
 }
 
 const openingLines = [
-  "Hi, we're Team 29 from Hi!ckathon 7…",
+  "Hi, we're Team 29 from Hi!ckathon 7, on AI and Democracy.",
   "Ahead of the 2027 elections,",
-  "parliamentary speeches are one of the main records of how public issues are debated.",
+  "parliamentary speeches are one of the main records",
+  "of how public issues are debated.",
   "Emotional framing shapes how those issues are discussed.",
-  "So our question was: can we measure that emotion reliably?",
-  "And can we follow how citizens' concerns become debates, proposals, and real decisions?",
+  "So our question was:",
+  "Can we measure that emotion reliably?",
+  "And can we follow how citizens' concerns",
+  "become debates, proposals, and real decisions?",
   "One public debate. Three ways to see it.",
 ]
-const openingDurations = [3500, 2500, 6500, 4500, 4500, 6500]
 
 function OpeningSpeech() {
   const reduced = useReducedMotion()
   const [step, setStep] = useState(0)
-  useEffect(() => {
-    if (reduced) { setStep(openingLines.length - 1); return }
-    if (step >= openingLines.length - 1) return
-    const timer = window.setTimeout(() => setStep(i => i + 1), openingDurations[step])
-    return () => window.clearTimeout(timer)
-  }, [step, reduced])
+  const [paused, setPaused] = useState(false)
   const final = step === openingLines.length - 1
+  useEffect(() => {
+    if (reduced || paused || final) return
+    const timer = window.setTimeout(() => setStep(i => Math.min(i + 1, openingLines.length - 1)), 4000)
+    return () => window.clearTimeout(timer)
+  }, [step, reduced, paused, final])
   const headingClass = "text-[clamp(1.7rem,4.1vw,3.8rem)] font-semibold leading-[1.07] tracking-[-0.045em]"
-  return <div className="relative grid max-w-[760px] items-center">
-    {/* Invisible sizing copies reserve the same space for every frame. */}
-    <div aria-hidden="true" className={'invisible grid select-none ' + headingClass}>
-      {openingLines.map(line => <span key={line} className="col-start-1 row-start-1">{line}</span>)}
+  return <div className="max-w-[760px]">
+    <div className="relative grid items-center">
+      <div aria-hidden="true" className={'invisible grid select-none ' + headingClass}>
+        {openingLines.map(line => <span key={line} className="col-start-1 row-start-1">{line}</span>)}
+      </div>
+      <div className={'absolute inset-0 flex items-center ' + headingClass}>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.h1 key={step} initial={reduced ? false : { opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={reduced ? undefined : { opacity: 0, y: -7 }} transition={{ duration: reduced ? 0 : .25, ease: 'easeInOut' }}>
+            {final ? <>One public debate. <span className="text-signal">Three ways to see it.</span></> : openingLines[step]}
+          </motion.h1>
+        </AnimatePresence>
+      </div>
     </div>
-    <div className={'absolute inset-0 flex items-center ' + headingClass}>
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.h1 key={step} initial={reduced ? false : { opacity: 0, y: 9 }} animate={{ opacity: 1, y: 0 }} exit={reduced ? undefined : { opacity: 0, y: -9 }} transition={{ duration: reduced ? 0 : .35, ease: 'easeInOut' }}>
-          {final ? <>One public debate. <span className="text-signal">Three ways to see it.</span></> : openingLines[step]}
-        </motion.h1>
-      </AnimatePresence>
+    <div className="mt-4 flex items-center gap-4 border-t border-border pt-2 text-xs text-muted-foreground" aria-label="Opening presentation controls">
+      <button type="button" disabled={step===0} onClick={()=>setStep(i=>Math.max(0,i-1))} className="hover:text-signal disabled:opacity-30" aria-label="Previous opening phrase">←</button>
+      <span className="font-mono tabular">{String(step+1).padStart(2,'0')} / {openingLines.length}</span>
+      <button type="button" disabled={final} onClick={()=>setStep(i=>Math.min(openingLines.length-1,i+1))} className="hover:text-signal disabled:opacity-30" aria-label="Next opening phrase">→</button>
+      {!reduced&&!final&&<button type="button" onClick={()=>setPaused(v=>!v)} className="hover:text-signal">{paused?'Resume':'Pause'}</button>}
+      <button type="button" onClick={()=>{setStep(0);setPaused(false)}} className="hover:text-signal">Replay</button>
     </div>
   </div>
 }
