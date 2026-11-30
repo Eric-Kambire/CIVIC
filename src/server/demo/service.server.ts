@@ -43,10 +43,10 @@ function buildMetrics(evidenceIds: string[], sources: string[], input: ExploreRe
       n: evidenceIds.length,
       denominator: getEvidenceStoreSize(input.data_mode),
       method: isTest
-        ? 'Deterministic retrieval over a labelled synthetic fixture; not a real-world measure.'
+        ? 'Retrieval over simulated data.'
         : 'Deterministic lexical retrieval over the approved Group 29 diagnostic excerpt pack; not a corpus attention measure.',
       evidence_ids: evidenceIds,
-      aggregate_source: isTest ? 'Synthetic civic topic fixtures' : 'Group29_EDA_Report.zip / speech_examples.csv',
+      aggregate_source: isTest ? 'Demo dataset' : 'Group29_EDA_Report.zip / speech_examples.csv',
       model_version: null,
     },
     {
@@ -57,9 +57,9 @@ function buildMetrics(evidenceIds: string[], sources: string[], input: ExploreRe
       value: sources.length,
       n: evidenceIds.length,
       denominator: 4,
-      method: isTest ? 'Distinct fictional sources represented in the synthetic fixture.' : 'Distinct institutions among retrieved approved excerpts.',
+      method: isTest ? 'Distinct simulated sources.' : 'Distinct institutions among retrieved approved excerpts.',
       evidence_ids: evidenceIds,
-      aggregate_source: isTest ? 'Synthetic civic topic fixtures' : 'Group29_EDA_Report.zip / speech_examples.csv',
+      aggregate_source: isTest ? 'Demo dataset' : 'Group29_EDA_Report.zip / speech_examples.csv',
       model_version: null,
     },
   ]
@@ -86,20 +86,20 @@ function deterministicBrief(input: ExploreRequest, evidence: DemoEvidence[], sou
 
   if (input.data_mode === 'synthetic_test') {
     const summaries: Record<DemoRole, string> = {
-      citizen: `Found ${evidenceIds.length} fictional records for this exploration. Inspect their wording and compare the labelled demonstration trends; these records do not establish actual parliamentary action.`,
-      government: `Found ${evidenceIds.length} fictional records. The separate simulated gap analysis illustrates how concern and institutional attention might be compared.`,
-      industry: `Found ${evidenceIds.length} fictional records. These illustrate topic retrieval only, not market or regulatory evidence.`,
+      citizen: `Found ${evidenceIds.length} demo records for this exploration. Inspect their wording and compare the demonstration trends; these records do not establish actual parliamentary action.`,
+      government: `Found ${evidenceIds.length} demo records. The separate simulated gap analysis illustrates how concern and institutional attention might be compared.`,
+      industry: `Found ${evidenceIds.length} demo records. These illustrate topic retrieval only, not market or regulatory evidence.`,
     }
     return {
       summary: summaries[input.role],
       findings: [{
-        claim: `${evidenceIds.length} labelled synthetic record${evidenceIds.length === 1 ? '' : 's'} passed retrieval and citation validation.`,
+        claim: `${evidenceIds.length} simulated record${evidenceIds.length === 1 ? '' : 's'} passed retrieval and citation validation.`,
         evidence_ids: evidenceIds,
         kind: 'observed',
       }],
       next_steps: roleSteps[input.role],
       limitations: [
-        'Every record in this view is synthetic and must not be cited as a real parliamentary statement.',
+        'Demo records are simulated, not parliamentary statements.',
         'The claim/framing split is authored test metadata, not a measured emotionality result.',
         'A real blind-spot assessment requires representative public-concern and institutional-attention datasets.',
       ],
@@ -140,7 +140,7 @@ export async function explore(input: ExploreRequest): Promise<ExploreResponse> {
     to: years.at(-1) ?? null,
     institutions: sources,
     scope: input.data_mode === 'synthetic_test'
-      ? 'Labelled synthetic fixture; not a real parliamentary corpus'
+      ? 'Demo data · simulated'
       : 'Approved Group 29 diagnostic excerpt pack; not the full parliamentary corpus',
   }
 

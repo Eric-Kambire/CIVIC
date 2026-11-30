@@ -196,7 +196,7 @@ export function DemocraticGapAnalysis({query = ''}: {query?: string}) {
         <div className="mt-6 grid gap-4 border-l border-signal pl-4 sm:grid-cols-[auto_1fr] sm:items-start">
           <CircleAlert className="size-4 text-signal" />
           <div>
-            <p className="text-sm font-semibold">Interface fixture — not an analytical result.</p>
+            <p className="text-sm font-semibold">Simulated data</p>
             <p className="mt-2 text-xs leading-5 text-muted-foreground">The values demonstrate the comparison workflow only. Platform queries are opt-in and non-representative. A difference is a signal for investigation, never a judgment about government performance, intention or legitimacy.</p>
           </div>
         </div>

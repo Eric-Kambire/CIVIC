@@ -94,7 +94,7 @@ const presets = [
   {
     label: 'Energy affordability',
     query: 'My electricity bill is becoming too expensive. What is being done about it?',
-    status: 'Synthetic model-path fixture',
+    status: 'Demo data',
     mode: 'synthetic_test' as const,
   },
   {
@@ -112,9 +112,9 @@ const presets = [
 ]
 
 const governmentPresets = [
- {label:'Emerging concerns',query:'Which public concerns receive limited parliamentary attention?',status:'Synthetic gap demonstration',mode:'synthetic_test' as const},
- {label:'Housing gap',query:'Are housing access concerns reflected in parliamentary attention?',status:'Synthetic gap demonstration',mode:'synthetic_test' as const},
- {label:'Healthcare gap',query:'Are rural healthcare concerns being addressed?',status:'Synthetic gap demonstration',mode:'synthetic_test' as const},
+ {label:'Emerging concerns',query:'Which public concerns receive limited parliamentary attention?',status:'Demo data',mode:'synthetic_test' as const},
+ {label:'Housing gap',query:'Are housing access concerns reflected in parliamentary attention?',status:'Demo data',mode:'synthetic_test' as const},
+ {label:'Healthcare gap',query:'Are rural healthcare concerns being addressed?',status:'Demo data',mode:'synthetic_test' as const},
 ]
 const industryPresets = [
  {label:'Packaging',query:'What packaging and recycling regulations should my company track?',status:'Official legal snapshot',mode:'verified' as const},
@@ -388,11 +388,11 @@ function EntryScreen(props: EntryProps) {
               <ShieldCheck className="size-4" />
             </button>
             <button type="button" onClick={() => props.setDataMode('synthetic_test')} className={`flex items-center justify-between gap-4 px-4 py-4 text-left ${props.dataMode === 'synthetic_test' ? 'bg-signal text-white' : 'bg-background'}`}>
-              <span><span className="block text-sm font-semibold">Synthetic LLM test</span><span className={`mt-1 block text-xs ${props.dataMode === 'synthetic_test' ? 'text-white/65' : 'text-muted-foreground'}`}>Exercises synthesis + citations</span></span>
+              <span><span className="block text-sm font-semibold">Demo data</span><span className={`mt-1 block text-xs ${props.dataMode === 'synthetic_test' ? 'text-white/65' : 'text-muted-foreground'}`}>Explore simulated records</span></span>
               <FlaskConical className="size-4" />
             </button>
           </div>
-          {props.dataMode === 'synthetic_test' && <p className="mt-3 font-mono text-[9px] uppercase leading-4 tracking-[0.12em] text-signal">Test records are fictional and visibly labelled throughout the result.</p>}
+          {props.dataMode === 'synthetic_test' && <p className="mt-3 font-mono text-[9px] uppercase leading-4 tracking-[0.12em] text-signal">Simulated data.</p>}
 
           <details className="mt-6 border-y border-border py-4">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold">
@@ -416,8 +416,8 @@ function EntryScreen(props: EntryProps) {
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-start">
             <div>
               <p className="eyebrow text-signal">Data currently loaded</p>
-              <p className="mt-3 text-lg font-semibold">4 approved speech excerpts · 354 fictional test records · official legal snapshot</p>
-              <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">Verified speech records come from the Group 29 EDA artifact. Fictional test records are isolated and labelled.</p>
+              <p className="mt-3 text-lg font-semibold">4 source excerpts · 354 demo records · official legal snapshot</p>
+              <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">Source excerpts and simulated records are kept separate.</p>
             </div>
             <span className="shrink-0 bg-muted px-3 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">Preview dataset</span>
           </div>
@@ -651,14 +651,14 @@ function Workspace(props: WorkspaceProps) {
             </div>
             <p className="mt-2 truncate text-lg font-semibold tracking-tight">{props.result.query}</p>
           </div>
-          <div className="flex flex-wrap items-center gap-3"><RoleTabs role={props.role} onChange={props.switchRole} compact />{!drawerOpen && <button type="button" onClick={() => setDrawerOpen(true)} className="flex items-center gap-2 border border-border px-3 py-2 text-xs font-medium" aria-label="Open evidence drawer"><FileText className="size-4" /> Evidence</button>}</div>
+          <RoleTabs role={props.role} onChange={props.switchRole} compact />
         </div>
       </div>
 
       {props.error && <div className="border-b border-destructive/30 bg-destructive/5 px-5 py-3 text-sm text-destructive sm:px-7" role="alert">{props.error}</div>}
       {props.loading && <div className="border-b border-border px-5 py-3 sm:px-7" aria-live="polite"><span className="eyebrow flex items-center gap-2 text-muted-foreground"><LoaderCircle className="size-3.5 animate-spin" /> Updating evidence view</span></div>}
 
-      <div className={`grid min-h-[calc(100svh-8rem)] ${drawerOpen ? 'xl:grid-cols-[270px_minmax(0,1fr)_340px]' : 'xl:grid-cols-[270px_minmax(0,1fr)]'}`}>
+      <div className={`grid min-h-[calc(100svh-8rem)] ${drawerOpen ? 'xl:grid-cols-[270px_minmax(0,1fr)_340px]' : 'xl:grid-cols-[270px_minmax(0,1fr)_44px]'}`}>
         <aside className="border-b border-border bg-background px-5 py-7 sm:px-7 xl:border-b-0 xl:border-r">
           <div className="xl:sticky xl:top-24">
             <div className="flex items-center justify-between">
@@ -677,7 +677,7 @@ function Workspace(props: WorkspaceProps) {
             <StatusItem label="Evidence" value={`${props.result.evidence.length} records`} />
             <StatusItem label="Coverage" value={props.result.coverage.from ? `${props.result.coverage.from}–${props.result.coverage.to}` : 'Not available'} />
             <StatusItem label="Synthesis" value={props.result.synthesis === 'bedrock' ? 'Bedrock / grounded' : 'Deterministic fallback'} />
-            <StatusItem label="Mode" value={props.result.data_mode === 'synthetic_test' ? 'Synthetic test' : 'Verified records'} />
+            <StatusItem label="Mode" value={props.result.data_mode === 'synthetic_test' ? 'Demo data (simulated)' : 'Verified records'} />
           </div>
 
           <article className="mt-10">
@@ -749,7 +749,16 @@ function Workspace(props: WorkspaceProps) {
           </section>
         </section>
 
-        {drawerOpen && <EvidenceDrawer evidence={props.selectedEvidence} onClose={() => setDrawerOpen(false)} />}
+        {drawerOpen ? <EvidenceDrawer evidence={props.selectedEvidence} onClose={() => setDrawerOpen(false)} /> : (
+          <aside className="border-t border-border bg-card xl:border-l xl:border-t-0" aria-label="Collapsed evidence drawer">
+            <div className="xl:sticky xl:top-24">
+              <button type="button" onClick={() => setDrawerOpen(true)} aria-label="Expand evidence drawer" title="Expand evidence drawer" aria-expanded={false} className="flex w-full items-center justify-center gap-2 px-3 py-3 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground xl:flex-col xl:px-1 xl:py-4">
+                <FileText className="size-4 shrink-0" />
+                <span className="text-xs font-medium xl:[writing-mode:vertical-rl]">Evidence</span>
+              </button>
+            </div>
+          </aside>
+        )}
       </div>
     </div>
   )
@@ -773,7 +782,7 @@ function ClaimFramingSplit({ result }: { result: ExploreResponse }) {
     <motion.section className="mt-14 border-y border-border" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.18, duration: 0.7 }} aria-labelledby="claim-framing-title">
       <div className="flex flex-col justify-between gap-4 border-b border-border bg-muted/45 px-5 py-5 sm:flex-row sm:items-center">
         <div><p className="eyebrow text-muted-foreground">As delivered</p><h2 id="claim-framing-title" className="sr-only">Recorded claim and emotional framing</h2></div>
-        <span className={`font-mono text-[9px] uppercase tracking-[0.12em] ${isTest ? 'text-signal' : 'text-muted-foreground'}`}>{isTest ? `Synthetic authored fixture · ${evidence.date}` : `${evidence.source} · ${evidence.date}`}</span>
+        <span className={`font-mono text-[9px] uppercase tracking-[0.12em] ${isTest ? 'text-signal' : 'text-muted-foreground'}`}>{isTest ? `Demo record · ${evidence.date}` : `${evidence.source} · ${evidence.date}`}</span>
       </div>
       <motion.blockquote className="bg-card px-5 py-7 text-xl font-medium leading-8 tracking-tight sm:px-7 sm:text-2xl" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35, duration: 0.75 }}>
         “<LayeredSentence segments={segments} focus="all" />”
@@ -787,7 +796,7 @@ function ClaimFramingSplit({ result }: { result: ExploreResponse }) {
         <motion.div className="border-l-2 border-signal bg-background px-5 py-7 sm:px-7" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.82, duration: 0.7 }}>
           <p className="eyebrow text-signal">Second ink · emotional framing</p>
           <p className="mt-5 text-lg font-semibold leading-8"><LayeredSentence segments={segments} focus={hasAnnotation ? 'framing' : 'none'} delay={1.08} /></p>
-          <p className="mt-4 text-xs leading-5 text-muted-foreground">{hasAnnotation ? 'Authored test annotation for exercising the interface—not a model score.' : 'Civic Twin does not infer this layer when verified HACE output is absent.'}</p>
+          <p className="mt-4 text-xs leading-5 text-muted-foreground">{hasAnnotation ? 'Illustrative annotation · not a model score.' : 'Civic Twin does not infer this layer when verified HACE output is absent.'}</p>
         </motion.div>
       </div>
     </motion.section>
@@ -926,7 +935,7 @@ function UnavailablePanel({ unavailable }: { unavailable: string[] }) {
         <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">{unavailable.length} data capabilities</span>
       </summary>
       <div className="mt-5 border-t border-border pt-5">
-        <p className="text-sm leading-6 text-muted-foreground">These analytical capabilities stay unavailable. Any labelled synthetic visualization is an interface fixture—not an analytical result.</p>
+        <p className="text-sm leading-6 text-muted-foreground">Additional data required.</p>
         <div className="mt-4 flex flex-wrap gap-2">{unavailable.map((item) => <span key={item} className="bg-muted px-2.5 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">{labels[item] ?? item}</span>)}</div>
       </div>
     </details>

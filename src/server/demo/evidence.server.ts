@@ -96,28 +96,28 @@ const syntheticTestRecords: EvidenceRecord[] = [
   {
     id: 'test-energy-001',
     kind: 'speech',
-    source: 'Synthetic civic test fixture',
+    source: 'Simulated civic record',
     source_key: 'assemblee',
     date: '2022-10-04',
     date_precision: 'day',
     excerpt: 'Households are being crushed by energy bills that rose 112% in two years, and the government must act before winter.',
     excerpt_truncated: false,
     url: null,
-    dataset_reference: 'Synthetic test fixture / energy-affordability-v1 / record 001',
+    dataset_reference: 'Demo data / energy-affordability-v1 / record 001',
     topic_ids: ['energy-affordability'],
     search_text: 'energy electricity bill bills affordability households government winter prices cost',
   },
   {
     id: 'test-energy-002',
     kind: 'speech',
-    source: 'Synthetic civic test fixture',
+    source: 'Simulated civic record',
     source_key: 'uk_commons',
     date: '2022-10-11',
     date_precision: 'day',
     excerpt: 'A temporary household support mechanism should be assessed against its cost, eligibility rules and effect on the next winter billing cycle.',
     excerpt_truncated: false,
     url: null,
-    dataset_reference: 'Synthetic test fixture / energy-affordability-v1 / record 002',
+    dataset_reference: 'Demo data / energy-affordability-v1 / record 002',
     topic_ids: ['energy-affordability'],
     search_text: 'energy household support affordability cost eligibility winter bills policy mechanism',
   },
@@ -132,14 +132,14 @@ for (const topic of civicDemoTopics) {
       syntheticTestRecords.push({
         id: 'fixture-'+topic.id+'-'+index+'-'+institutionIndex,
         kind: 'speech',
-        source: 'Fictional fixture / '+institution,
+        source: 'Simulated record / '+institution,
         source_key: institution,
         date: year+'-'+String(quarter*3+1).padStart(2,'0')+'-15',
         date_precision: 'day',
         excerpt: topic.statements[(index+institutionIndex)%topic.statements.length],
         excerpt_truncated: false,
         url: null,
-        dataset_reference: 'Synthetic demonstration / '+topic.id+' / '+point.period,
+        dataset_reference: 'Demo data / '+topic.id+' / '+point.period,
         topic_ids: [topic.id],
         search_text: topic.terms.join(' '),
       })
@@ -199,7 +199,7 @@ export function searchEvidence(input: ExploreRequest): DemoEvidence[] {
         ...evidence,
         retrieval: {
           method: input.data_mode === 'synthetic_test'
-            ? 'Deterministic lexical retrieval over the labelled synthetic test fixture'
+            ? 'Lexical retrieval · simulated data'
             : 'Deterministic lexical retrieval over the approved Group 29 excerpt pack',
           rank: index + 1,
           matched_terms: matchedTerms,

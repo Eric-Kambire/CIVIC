@@ -27,7 +27,7 @@ const roleLabels: Record<DemoRole, string> = {
 const phases = [
   ['Reading the concern', 'The submitted language leaves the sentence and becomes a spatial object.'],
   ['Semantic cloud', 'Related terms gather around the concern before any interpretation is made.'],
-  ['3D vector space', 'Each token receives a synthetic position across three latent dimensions.'],
+  ['3D vector space', 'Illustrating token positions in three dimensions.'],
   ['PCA · dominant plane', 'The cloud pauses, then compresses toward its clearest two-dimensional projection.'],
   ['CCA · shared direction', 'Two views align around the structure they have in common.'],
   ['Separating interpretation', 'Expression signals and documentary facts move onto distinct planes.'],
@@ -60,7 +60,7 @@ function project3d(point: Pick<SemanticPoint, 'x' | 'y' | 'z'>, angle = 0.38) {
 
 function TokenCloud({ points }: { points: SemanticPoint[] }) {
   return (
-    <motion.div className="absolute inset-0 z-10 overflow-hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, filter: 'blur(10px)' }} transition={{ duration: 0.7 }} aria-label="Synthetic semantic word cloud">
+    <motion.div className="absolute inset-0 z-10 overflow-hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, filter: 'blur(10px)' }} transition={{ duration: 0.7 }} aria-label="Illustrative semantic word cloud">
       <motion.div className="absolute left-1/2 top-1/2 size-[34rem] max-h-[80vw] max-w-[80vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal/5 blur-3xl" animate={{ scale: [0.82, 1.08, 0.92], opacity: [0.35, 0.8, 0.45] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }} />
       {points.map((point, index) => {
         const left = 50 + point.x * 32
@@ -80,7 +80,7 @@ function TokenCloud({ points }: { points: SemanticPoint[] }) {
         )
       })}
       <motion.span className="absolute left-1/2 top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal" animate={{ boxShadow: ['0 0 0 0 color-mix(in oklch, var(--signal) 30%, transparent)', '0 0 0 34px color-mix(in oklch, var(--signal) 0%, transparent)'] }} transition={{ duration: 2.1, repeat: Infinity }} />
-      <p className="absolute bottom-6 left-7 font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">Token proximity is synthetic · cloud is explanatory</p>
+      
     </motion.div>
   )
 }
@@ -107,7 +107,7 @@ function VectorSpace({ points, flatten = false }: { points: SemanticPoint[]; fla
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 1.025 }}
       transition={{ duration: 0.65 }}
-      aria-label={flatten ? 'Synthetic point cloud compressed onto a PCA plane' : 'Synthetic rotating three-dimensional token vector space'}
+      aria-label={flatten ? 'Illustrative point cloud compressed onto a PCA plane' : 'Illustrative rotating three-dimensional token vector space'}
     >
       <defs>
         <filter id="point-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" /></filter>
@@ -182,7 +182,7 @@ function VectorSpace({ points, flatten = false }: { points: SemanticPoint[]; fla
         )
       })}
 
-      <text x="24" y="410" fill="var(--muted-foreground)" fontFamily="JetBrains Mono" fontSize="9" letterSpacing="1.4">{flatten ? 'PCA ILLUSTRATION · z → 0' : 'SYNTHETIC 3D EMBEDDING · CAMERA ORBIT'}</text>
+      <text x="24" y="410" fill="var(--muted-foreground)" fontFamily="JetBrains Mono" fontSize="9" letterSpacing="1.4">{flatten ? 'PCA ILLUSTRATION · z → 0' : '3D VECTOR SPACE · CAMERA ORBIT'}</text>
     </motion.svg>
   )
 }
@@ -190,7 +190,7 @@ function VectorSpace({ points, flatten = false }: { points: SemanticPoint[]; fla
 function CanonicalAlignment({ points }: { points: SemanticPoint[] }) {
   const samples = points.slice(0, 7)
   return (
-    <motion.svg viewBox="0 0 800 440" className="relative z-10 h-full w-full" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} aria-label="Synthetic CCA alignment between expression and evidence views">
+    <motion.svg viewBox="0 0 800 440" className="relative z-10 h-full w-full" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} aria-label="Illustrative CCA alignment between expression and evidence views">
       <motion.path d="M90 315 L320 365 L320 115 L90 65 Z" fill="var(--signal)" fillOpacity="0.045" stroke="var(--signal)" strokeOpacity="0.45" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1 }} />
       <motion.path d="M480 365 L710 315 L710 65 L480 115 Z" fill="var(--foreground)" fillOpacity="0.025" stroke="var(--foreground)" strokeOpacity="0.34" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1 }} />
       <text x="92" y="48" fill="var(--signal)" fontFamily="JetBrains Mono" fontSize="10" letterSpacing="1.4">EXPRESSION VIEW</text>
@@ -291,11 +291,11 @@ export function ExplorationSequence({ visible, query, role }: ExplorationSequenc
                 {phase === 3 && <VectorSpace key="pca" points={points} flatten />}
                 {phase === 4 && <CanonicalAlignment key="cca" points={points} />}
                 {phase === 5 && <SeparationStage key="split" points={points} />}
-                {phase === 6 && <motion.div key="ground" className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.65 }}><ScanSearch className="size-7 text-signal" /><p className="mt-5 text-2xl font-semibold tracking-tight sm:text-4xl">Validating citations</p><p className="mt-3 max-w-lg text-sm leading-6 text-muted-foreground">Synthetic geometry ends here. The next screen uses only retrieved records and explicit coverage limits.</p><motion.span className="mt-7 h-px w-36 origin-left bg-signal" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.25 }} /></motion.div>}
+                {phase === 6 && <motion.div key="ground" className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.65 }}><ScanSearch className="size-7 text-signal" /><p className="mt-5 text-2xl font-semibold tracking-tight sm:text-4xl">Validating citations</p><p className="mt-3 max-w-lg text-sm leading-6 text-muted-foreground">Preparing the retrieved evidence.</p><motion.span className="mt-7 h-px w-36 origin-left bg-signal" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.25 }} /></motion.div>}
               </AnimatePresence>
             </div>
 
-            <div className="mt-4 flex items-center justify-between gap-4"><p className="font-mono text-[9px] uppercase leading-4 tracking-[0.12em] text-muted-foreground">Synthetic geometry for explanation only · not analytical output</p><p className="hidden font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground sm:block">Retrieved facts remain source-bound</p></div>
+            <div className="mt-4 flex items-center justify-between gap-4"><p className="font-mono text-[9px] uppercase leading-4 tracking-[0.12em] text-muted-foreground">Illustrative animation</p><p className="hidden font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground sm:block">Retrieved facts remain source-bound</p></div>
           </div>
         </motion.div>
       )}
