@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
@@ -20,6 +20,7 @@ import {
   X,
 } from 'lucide-react'
 import { ExplorationSequence } from '@/components/demo/ExplorationSequence'
+import { CitizenCharts } from '@/components/demo/CitizenCharts'
 import { IndustryCharts } from '@/components/demo/IndustryCharts'
 import { TopicTracker } from '@/components/demo/TopicTracker'
 import { DemocraticGapAnalysis } from '@/components/demo/DemocraticGapAnalysis'
@@ -110,6 +111,16 @@ const presets = [
   },
 ]
 
+const governmentPresets = [
+ {label:'Emerging concerns',query:'Which public concerns receive limited parliamentary attention?',status:'Synthetic gap demonstration',mode:'synthetic_test' as const},
+ {label:'Housing gap',query:'Are housing access concerns reflected in parliamentary attention?',status:'Synthetic gap demonstration',mode:'synthetic_test' as const},
+ {label:'Healthcare gap',query:'Are rural healthcare concerns being addressed?',status:'Synthetic gap demonstration',mode:'synthetic_test' as const},
+]
+const industryPresets = [
+ {label:'Packaging',query:'What packaging and recycling regulations should my company track?',status:'Official legal snapshot',mode:'verified' as const},
+ {label:'AI transparency',query:'What AI transparency rules affect my company?',status:'Official legal snapshot',mode:'verified' as const},
+ {label:'Energy investment',query:'What energy and building renovation policies should my business track?',status:'Official legal snapshot',mode:'verified' as const},
+]
 type HistoryEntry = {
   id: string
   query: string
@@ -119,6 +130,7 @@ type HistoryEntry = {
 }
 
 function DemoPage() {
+  const requestSequence = useRef(0)
   const [role, setRole] = useState<DemoRole>('citizen')
   const [query, setQuery] = useState('')
   const [institutions, setInstitutions] = useState<string[]>([])
@@ -168,6 +180,7 @@ function DemoPage() {
       return
     }
 
+    const requestId = ++requestSequence.current
     setQuery(nextQuery)
     setLoading(true)
     setError('')
@@ -193,6 +206,7 @@ function DemoPage() {
       ])
 
       const payload: unknown = await response.json()
+      if (requestId !== requestSequence.current) return
       if (!response.ok) {
         const message = typeof payload === 'object' && payload && 'error' in payload ? String(payload.error) : 'The evidence request failed.'
         throw new Error(message)
@@ -203,34 +217,26 @@ function DemoPage() {
       setSelectedEvidence(parsed.data.evidence[0] ?? null)
       rememberQuery(nextQuery)
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : 'The evidence request failed.')
+      if (requestId === requestSequence.current) setError(requestError instanceof Error ? requestError.message : 'The evidence request failed.')
     } finally {
-      setLoading(false)
+      if (requestId === requestSequence.current) setLoading(false)
     }
   }
 
-  const switchRole = async (nextRole: DemoRole) => {
+  const switchRole = (nextRole: DemoRole) => {
+    if (nextRole === role) return
+    ++requestSequence.current
     setRole(nextRole)
-    if (!result) return
-    setLoading(true)
+    setQuery('')
+    setResult(null)
+    setSelectedEvidence(null)
+    setInstitutions([])
+    setFrom('')
+    setTo('')
+    setDataMode('verified')
     setError('')
-    try {
-      const response = await fetch('/api/reframe', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ request_id: result.request_id, role: nextRole }),
-      })
-      const payload: unknown = await response.json()
-      if (!response.ok) throw new Error('The evidence session could not be reframed.')
-      const parsed = exploreResponseSchema.safeParse(payload)
-      if (!parsed.success) throw new Error('The server returned an invalid perspective response.')
-      setResult(parsed.data)
-      setSelectedEvidence((current) => parsed.data.evidence.find((item) => item.id === current?.id) ?? parsed.data.evidence[0] ?? null)
-    } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : 'Perspective change failed.')
-    } finally {
-      setLoading(false)
-    }
+    setLoading(false)
+    setHistoryOpen(false)
   }
 
   const toggleInstitution = (value: string) => {
@@ -238,6 +244,11 @@ function DemoPage() {
   }
 
   const restoreHistory = (entry: HistoryEntry) => {
+    ++requestSequence.current
+    setLoading(false)
+    setInstitutions([])
+    setFrom('')
+    setTo('')
     setRole(entry.role)
     setQuery(entry.query)
     setDataMode(entry.dataMode ?? 'verified')
@@ -270,12 +281,12 @@ function DemoPage() {
           error={error}
           switchRole={switchRole}
           runExplore={() => runExplore()}
-          reset={() => { setResult(null); setSelectedEvidence(null); setError('') }}
+          reset={() => { ++requestSequence.current; setLoading(false); setQuery(''); setResult(null); setSelectedEvidence(null); setError('') }}
         />
       ) : (
         <EntryScreen
           role={role}
-          setRole={setRole}
+          setRole={switchRole}
           query={query}
           setQuery={setQuery}
           institutions={institutions}
@@ -357,14 +368,14 @@ function EntryScreen(props: EntryProps) {
               id="civic-question"
               value={props.query}
               onChange={(event) => props.setQuery(event.target.value)}
-              placeholder="Example: How is social housing access discussed in parliament?"
+              placeholder={props.role === 'government' ? 'Example: Which public concerns receive limited parliamentary attention?' : props.role === 'industry' ? 'Example: What packaging regulations should my company monitor?' : 'Example: What is being done about expensive electricity bills?'}
               className="min-h-28 w-full resize-none bg-transparent py-5 text-xl font-medium leading-8 tracking-tight outline-none placeholder:text-muted-foreground/45 sm:text-2xl"
               maxLength={500}
             />
           </div>
 
           <div className="mt-4 flex flex-wrap gap-2">
-            {presets.map((preset) => (
+            {(props.role === 'government' ? governmentPresets : props.role === 'industry' ? industryPresets : presets).map((preset) => (
               <button key={preset.label} type="button" onClick={() => { props.setQuery(preset.query); props.setDataMode(preset.mode) }} className={`border px-3 py-2 text-left text-xs transition-colors ${props.query === preset.query ? `${props.currentRole.border} ${props.currentRole.text}` : 'border-border text-muted-foreground hover:border-foreground hover:text-foreground'}`} title={preset.status}>
                 {preset.label}
               </button>
@@ -405,8 +416,8 @@ function EntryScreen(props: EntryProps) {
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-start">
             <div>
               <p className="eyebrow text-signal">Data currently loaded</p>
-              <p className="mt-3 text-lg font-semibold">4 approved speech excerpts · separate official legal snapshot · synthetic fixtures</p>
-              <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">Verified records come from the Group 29 EDA artifact. Synthetic fixtures are isolated, visibly labelled and used only to exercise retrieval, synthesis and citation validation.</p>
+              <p className="mt-3 text-lg font-semibold">4 approved speech excerpts · 354 fictional test records · official legal snapshot</p>
+              <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">Verified speech records come from the Group 29 EDA artifact. Fictional test records are isolated and labelled.</p>
             </div>
             <span className="shrink-0 bg-muted px-3 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">Preview dataset</span>
           </div>
@@ -674,7 +685,7 @@ function Workspace(props: WorkspaceProps) {
             <h1 className="mt-4 max-w-3xl text-3xl font-semibold leading-tight tracking-[-0.035em] sm:text-4xl">{props.result.brief.summary}</h1>
             <div className="mt-7 flex items-start gap-3 border-l border-border pl-4">
               <ShieldCheck className="mt-0.5 size-4 shrink-0 text-signal" />
-              <p className="text-sm leading-6 text-muted-foreground">The role changes organization and next steps. Evidence IDs, metrics and coverage remain shared.</p>
+              <p className="text-sm leading-6 text-muted-foreground">Each perspective starts a separate exploration. Facts remain source-bound.</p>
             </div>
           </article>
 
@@ -693,9 +704,10 @@ function Workspace(props: WorkspaceProps) {
             </div>
           </section>
 
+          {props.role === 'citizen' && <CitizenCharts result={props.result} />}
           {props.role === 'industry' && <IndustryCharts query={props.result.query} synthetic={props.result.data_mode === 'synthetic_test'} />}
           <TopicTracker query={props.result.query} role={props.role} synthetic={props.result.data_mode === 'synthetic_test'} />
-          {props.role === 'government' && <DemocraticGapAnalysis query={props.result.query} />}
+          {props.role === 'government' && <DemocraticGapAnalysis key={props.result.request_id} query={props.result.query} />}
 
           <UnavailablePanel unavailable={props.result.unavailable} />
 
@@ -747,7 +759,8 @@ function ClaimFramingSplit({ result }: { result: ExploreResponse }) {
   const evidence = result.evidence[0]
   if (!evidence) return null
   const isTest = result.data_mode === 'synthetic_test'
-  const segments: Array<{ text: string; kind: 'claim' | 'framing' }> = isTest
+  const hasAnnotation = isTest && evidence.id === 'test-energy-001'
+  const segments: Array<{ text: string; kind: 'claim' | 'framing' }> = hasAnnotation
     ? [
         { text: 'Households ', kind: 'claim' },
         { text: 'are being crushed by ', kind: 'framing' },
@@ -773,8 +786,8 @@ function ClaimFramingSplit({ result }: { result: ExploreResponse }) {
         </motion.div>
         <motion.div className="border-l-2 border-signal bg-background px-5 py-7 sm:px-7" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.82, duration: 0.7 }}>
           <p className="eyebrow text-signal">Second ink · emotional framing</p>
-          <p className="mt-5 text-lg font-semibold leading-8"><LayeredSentence segments={segments} focus={isTest ? 'framing' : 'none'} delay={1.08} /></p>
-          <p className="mt-4 text-xs leading-5 text-muted-foreground">{isTest ? 'Authored test annotation for exercising the interface—not a model score.' : 'Civic Twin does not infer this layer when verified HACE output is absent.'}</p>
+          <p className="mt-5 text-lg font-semibold leading-8"><LayeredSentence segments={segments} focus={hasAnnotation ? 'framing' : 'none'} delay={1.08} /></p>
+          <p className="mt-4 text-xs leading-5 text-muted-foreground">{hasAnnotation ? 'Authored test annotation for exercising the interface—not a model score.' : 'Civic Twin does not infer this layer when verified HACE output is absent.'}</p>
         </motion.div>
       </div>
     </motion.section>

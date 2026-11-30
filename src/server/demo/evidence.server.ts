@@ -1,3 +1,4 @@
+import { civicDemoTopics } from '@/data/civicDemoTopics'
 import type { DemoEvidence, DemoTopic, ExploreRequest } from '@/lib/demo-schema'
 
 type EvidenceRecord = Omit<DemoEvidence, 'retrieval'> & {
@@ -122,7 +123,32 @@ const syntheticTestRecords: EvidenceRecord[] = [
   },
 ]
 
+const fixtureInstitutions = ['assemblee','senat','uk_commons','us_congress'] as const
+for (const topic of civicDemoTopics) {
+  for (const [index, point] of topic.series.entries()) {
+    for (const [institutionIndex, institution] of fixtureInstitutions.entries()) {
+      const quarter = index % 4
+      const year = 2024 + Math.floor(index / 4)
+      syntheticTestRecords.push({
+        id: 'fixture-'+topic.id+'-'+index+'-'+institutionIndex,
+        kind: 'speech',
+        source: 'Fictional fixture / '+institution,
+        source_key: institution,
+        date: year+'-'+String(quarter*3+1).padStart(2,'0')+'-15',
+        date_precision: 'day',
+        excerpt: topic.statements[(index+institutionIndex)%topic.statements.length],
+        excerpt_truncated: false,
+        url: null,
+        dataset_reference: 'Synthetic demonstration / '+topic.id+' / '+point.period,
+        topic_ids: [topic.id],
+        search_text: topic.terms.join(' '),
+      })
+    }
+  }
+}
+
 const topicTerms: Record<string, string[]> = {
+  ...Object.fromEntries(civicDemoTopics.map(t=>[t.id,t.terms])),
   'energy-affordability': ['energy', 'electricity', 'electric', 'affordability', 'énergie', 'electricite', 'électricité', 'facture'],
   'housing-access': ['housing', 'house', 'rent', 'social housing', 'logement', 'habitat', 'loyer', 'sru', 'mixité'],
   'public-spending': ['public spending', 'budget', 'funding', 'cost', 'tax', 'vat', 'government spending', 'dépense'],
@@ -138,11 +164,11 @@ function tokens(value: string) {
 
 function detectTopic(query: string) {
   const normalized = normalize(query)
-  return Object.entries(topicTerms).find(([, terms]) => terms.some((term) => normalized.includes(normalize(term))))?.[0]
+  return Object.entries(topicTerms).find(([, terms]) => terms.some((term) => (' '+normalized+' ').includes(normalize(term))))?.[0]
 }
 
 export function searchEvidence(input: ExploreRequest): DemoEvidence[] {
-  const queryTokens = [...new Set(tokens(input.query))]
+  const queryTokens = [...new Set(tokens(input.query).filter(t=>!['the','what','are','how','and','for','about','should','being','which','does','this','that','with','from','have','can','will'].includes(t)))]
   const detectedTopic = detectTopic(input.query)
   const fromYear = input.from ? Number(input.from.slice(0, 4)) : Number.NEGATIVE_INFINITY
   const toYear = input.to ? Number(input.to.slice(0, 4)) : Number.POSITIVE_INFINITY

@@ -46,7 +46,7 @@ function buildMetrics(evidenceIds: string[], sources: string[], input: ExploreRe
         ? 'Deterministic retrieval over a labelled synthetic fixture; not a real-world measure.'
         : 'Deterministic lexical retrieval over the approved Group 29 diagnostic excerpt pack; not a corpus attention measure.',
       evidence_ids: evidenceIds,
-      aggregate_source: isTest ? 'Synthetic test fixture / energy-affordability-v1' : 'Group29_EDA_Report.zip / speech_examples.csv',
+      aggregate_source: isTest ? 'Synthetic civic topic fixtures' : 'Group29_EDA_Report.zip / speech_examples.csv',
       model_version: null,
     },
     {
@@ -59,7 +59,7 @@ function buildMetrics(evidenceIds: string[], sources: string[], input: ExploreRe
       denominator: 4,
       method: isTest ? 'Distinct fictional sources represented in the synthetic fixture.' : 'Distinct institutions among retrieved approved excerpts.',
       evidence_ids: evidenceIds,
-      aggregate_source: isTest ? 'Synthetic test fixture / energy-affordability-v1' : 'Group29_EDA_Report.zip / speech_examples.csv',
+      aggregate_source: isTest ? 'Synthetic civic topic fixtures' : 'Group29_EDA_Report.zip / speech_examples.csv',
       model_version: null,
     },
   ]
@@ -86,9 +86,9 @@ function deterministicBrief(input: ExploreRequest, evidence: DemoEvidence[], sou
 
   if (input.data_mode === 'synthetic_test') {
     const summaries: Record<DemoRole, string> = {
-      citizen: 'In this synthetic test, the recorded statement claims that household energy bills rose sharply over two years. Its urgent language—“being crushed” and “must act before winter”—is rhetorical framing, not additional factual evidence. The fixture lets you inspect how Civic Twin keeps the claim, the framing and the source label separate.',
-      government: 'This synthetic test contains an urgent affordability claim and a second statement about eligibility, cost and timing. Together they demonstrate how Civic Twin can flag a possible gap between public urgency and policy detail for investigation. They do not establish a real democratic blind spot.',
-      industry: 'This synthetic test separates an affordability claim from its urgent framing and identifies cost, eligibility and winter timing as research variables. It demonstrates the workflow only; it is not a market forecast, regulatory signal or legal assessment.',
+      citizen: `Found ${evidenceIds.length} fictional records for this exploration. Inspect their wording and compare the labelled demonstration trends; these records do not establish actual parliamentary action.`,
+      government: `Found ${evidenceIds.length} fictional records. The separate simulated gap analysis illustrates how concern and institutional attention might be compared.`,
+      industry: `Found ${evidenceIds.length} fictional records. These illustrate topic retrieval only, not market or regulatory evidence.`,
     }
     return {
       summary: summaries[input.role],
