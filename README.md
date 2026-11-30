@@ -5,6 +5,9 @@
 
 Eric Kambiré · Eric Xu · Vittoria Hu · Serge Duriez · Xiao Zhou
 
+> **L'Oréal Best Business Award — Hi!ckathon #7**
+> Le Groupe 29 a été sélectionné parmi les 12 finalistes sur 400 participants, a fait partie des six équipes finalistes récompensées et a reçu le **Best Business Award**, remis par **L'Oréal**.
+
 ![Démarche scientifique du projet](public/assets/diagrams/research_pipeline.svg)
 
 Notre point de départ était assez simple : peut-on estimer la valence et l'activation émotionnelle d'un discours politique à partir d'indices linguistiques et contextuels fiables ? La difficulté s'est révélée moins algorithmique que statistique. Un discours de douze mots au Sénat ne présente pas les mêmes caractéristiques qu'une intervention de plusieurs minutes à la Chambre des communes. Une formule de procédure peut contenir un mot fortement chargé sans que le locuteur exprime cette émotion. Et un même discours, mesuré dans sa langue originale ou en anglais, ne produit pas toujours les mêmes signaux rhétoriques.

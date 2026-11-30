@@ -175,9 +175,10 @@ function Home() {
         <div className="grid min-h-[calc(100svh-4rem)] w-full px-6 lg:grid-cols-[1.06fr_0.94fr]">
           <div className="flex flex-col justify-between gap-4 py-6 pr-0 lg:py-[clamp(1rem,3vh,2.5rem)] lg:pr-10">
             <div>
-              <div className="eyebrow mb-3 flex items-center gap-3 text-muted-foreground">
+              <div className="eyebrow mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground">
                 <span className="size-1.5 animate-pulse bg-signal" />
-                Democratic intelligence / alpha 01
+                <span>Hi!ckathon #7 · Final 12 / 400 participants · One of 6 awarded finalists</span>
+                <span className="text-signal">L'Oréal Best Business Award</span>
               </div>
               <OpeningSpeech />
               <div className="fade-up fade-up-delay-2 mt-4 flex flex-wrap items-center gap-4">
