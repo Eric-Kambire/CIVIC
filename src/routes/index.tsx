@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { useEffect, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { useEffect } from 'react'
 import { BlindSpotsChart, TrendChart } from '@/components/civic/CivicCharts'
 import { FigureNote } from '@/components/civic/FigureNote'
 import { PerspectiveExplorer } from '@/components/civic/PerspectiveExplorer'
@@ -30,51 +29,19 @@ function Arrow() {
   )
 }
 
-const openingLines = [
-  "Hi, we're Team 29 from Hi!ckathon 7, on AI and Democracy.",
-  "Ahead of the 2027 elections,",
-  "parliamentary speeches are one of the main records",
-  "of how public issues are debated.",
-  "Emotional framing shapes how those issues are discussed.",
-  "So our question was:",
-  "Can we measure that emotion reliably?",
-  "And can we follow how citizens' concerns",
-  "become debates, proposals, and real decisions?",
-  "One public debate. Three ways to see it.",
-]
-
 function OpeningSpeech() {
-  const reduced = useReducedMotion()
-  const [step, setStep] = useState(0)
-  const [paused, setPaused] = useState(false)
-  const final = step === openingLines.length - 1
-  useEffect(() => {
-    if (reduced || paused || final) return
-    const timer = window.setTimeout(() => setStep(i => Math.min(i + 1, openingLines.length - 1)), 4000)
-    return () => window.clearTimeout(timer)
-  }, [step, reduced, paused, final])
-  const headingClass = "text-[clamp(1.7rem,4.1vw,3.8rem)] font-semibold leading-[1.07] tracking-[-0.045em]"
-  return <div className="max-w-[760px]">
-    <div className="relative grid items-center">
-      <div aria-hidden="true" className={'invisible grid select-none ' + headingClass}>
-        {openingLines.map(line => <span key={line} className="col-start-1 row-start-1">{line}</span>)}
-      </div>
-      <div className={'absolute inset-0 flex items-center ' + headingClass}>
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.h1 key={step} initial={reduced ? false : { opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={reduced ? undefined : { opacity: 0, y: -7 }} transition={{ duration: reduced ? 0 : .25, ease: 'easeInOut' }}>
-            {final ? <>One public debate. <span className="text-signal">Three ways to see it.</span></> : openingLines[step]}
-          </motion.h1>
-        </AnimatePresence>
-      </div>
+  return (
+    <div className="max-w-[780px]">
+      <h1 className="text-[clamp(2rem,4.2vw,4rem)] font-semibold leading-[1.02] tracking-[-0.055em]">
+        Hi!ckathon #7 finalists.<br />
+        Final 12 of 400.<br />
+        <span className="text-signal">L'Oréal Best Business Award.</span>
+      </h1>
+      <p className="mt-4 max-w-xl border-l border-signal pl-4 text-sm leading-6 text-muted-foreground">
+        Group 29 won one of the six prizes awarded at the final.
+      </p>
     </div>
-    <div className="mt-4 flex items-center gap-4 border-t border-border pt-2 text-xs text-muted-foreground" aria-label="Opening presentation controls">
-      <button type="button" disabled={step===0} onClick={()=>setStep(i=>Math.max(0,i-1))} className="hover:text-signal disabled:opacity-30" aria-label="Previous opening phrase">←</button>
-      <span className="font-mono tabular">{String(step+1).padStart(2,'0')} / {openingLines.length}</span>
-      <button type="button" disabled={final} onClick={()=>setStep(i=>Math.min(openingLines.length-1,i+1))} className="hover:text-signal disabled:opacity-30" aria-label="Next opening phrase">→</button>
-      {!reduced&&!final&&<button type="button" onClick={()=>setPaused(v=>!v)} className="hover:text-signal">{paused?'Resume':'Pause'}</button>}
-      <button type="button" onClick={()=>{setStep(0);setPaused(false)}} className="hover:text-signal">Replay</button>
-    </div>
-  </div>
+  )
 }
 
 function Home() {
@@ -177,8 +144,7 @@ function Home() {
             <div>
               <div className="eyebrow mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground">
                 <span className="size-1.5 animate-pulse bg-signal" />
-                <span>Hi!ckathon #7 · Final 12 / 400 participants · One of 6 awarded finalists</span>
-                <span className="text-signal">L'Oréal Best Business Award</span>
+                <span>Group 29 · Hi!ckathon #7 · AI &amp; Democracy</span>
               </div>
               <OpeningSpeech />
               <div className="fade-up fade-up-delay-2 mt-4 flex flex-wrap items-center gap-4">
