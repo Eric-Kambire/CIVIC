@@ -6,7 +6,7 @@
 Eric Kambiré · Eric Xu · Vittoria Hu · Serge Duriez · Xiao Zhou
 
 > **L'Oréal Best Business Award — Hi!ckathon #7**
-> Le Groupe 29 a été sélectionné parmi les 12 finalistes sur 400 participants, a fait partie des six équipes finalistes récompensées et a reçu le **Best Business Award**, remis par **L'Oréal**.
+> Le Groupe 29 a atteint le top 6 parmi 12 finalistes sélectionnés sur 400 participants et a reçu le **Best Business Award**, remis par **L'Oréal**.
 
 ![Démarche scientifique du projet](public/assets/diagrams/research_pipeline.svg)
 

@@ -33,12 +33,12 @@ function OpeningSpeech() {
   return (
     <div className="max-w-[780px]">
       <h1 className="text-[clamp(2rem,4.2vw,4rem)] font-semibold leading-[1.02] tracking-[-0.055em]">
-        Hi!ckathon #7 finalists.<br />
-        Final 12 of 400.<br />
+        Hi!ckathon #7.<br />
+        Final 6 of 12, from 400.<br />
         <span className="text-signal">L'Oréal Best Business Award.</span>
       </h1>
       <p className="mt-4 max-w-xl border-l border-signal pl-4 text-sm leading-6 text-muted-foreground">
-        Group 29 won one of the six prizes awarded at the final.
+        Group 29 reached the final six and received the Best Business Award presented by L'Oréal.
       </p>
     </div>
   )
